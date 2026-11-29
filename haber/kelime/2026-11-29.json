@@ -1,0 +1,319 @@
+{
+ "date": "2026-11-29",
+ "generated_at": "2026-11-29T00:50:40+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "atalet-orani",
+   "term": "Atalet oranı",
+   "en": "Inertia ratio (load-to-motor inertia ratio)",
+   "category": "Tahrik ve hareket",
+   "short": "Atalet oranı, motor miline indirgenmiş yük eylemsizlik momentinin motor rotorunun eylemsizlik momentine oranıdır (J_yük / J_motor); servo ayarının kararlılığını belirler.",
+   "explanation": [
+    "Her dönen kütle hız değişimine direnir; bu direncin ölçüsü eylemsizlik momentidir (J, birimi kg·m²). Servo motorun ivmelenmesi sırasında rotorun kendi J_M değeri ile motorun sürdüğü yükün J_L değeri birlikte hızlanır. Atalet oranı J_L / J_M, yükün motora göre ne kadar ağır olduğunu tek sayıyla söyler (örneğin 3:1).",
+    "Yük motor miline dişli ile bağlıysa yük atalet, dişli oranı i'nin karesine bölünerek motora indirgenir: J_yansıyan = J_L / i². Vidalı mil ile doğrusal hareket veren tablanın karşılığı J_tabla = m · (p / 2π)² formülüyle bulunur (m kütle kg, p hatve m). Dönen silindirik mil için J = (π/32) · ρ · d⁴ · L kullanılır.",
+    "Oran küçükse servo sürücü yükü rahat kontrol eder, yüksek kazanç verilebilir. Oran büyüdükçe motor yükü 'kuyruk sallayan köpek' gibi güçlükle yönetir: aşım, titreşim ve uzun oturma süresi ortaya çıkar. Pratik kural: yüksek dinamikli eksenlerde 3:1 altı, genel CNC eksenlerinde 5:1 civarı hedeflenir; üretici onayıyla 10:1'e kadar çıkılabilir. Kesin sınır için motor kataloğuna bakın.",
+    "Sayısal örnek: Ø32 mm, 800 mm boyunda çelik vidalı mil (ρ = 7850 kg/m³): J = (π/32)·7850·0,032⁴·0,8 ≈ 6,46·10⁻⁴ kg·m². 200 kg'lık tabla, 10 mm hatve: J = 200·(0,010/2π)² ≈ 5,07·10⁻⁴ kg·m². Toplam J_L ≈ 11,53·10⁻⁴ kg·m². Motor rotoru 3,0·10⁻⁴ kg·m² ise oran ≈ 3,8:1. Aynı yükü i = 3 dişli ile bağlarsanız yansıyan atalet 11,53/9 ≈ 1,28·10⁻⁴ kg·m², oran ≈ 0,4:1 olur."
+   ],
+   "analogy": "Küçük bir römorkörün (motor) gemiyi (yük) çekmesi gibi düşünün: gemi römorkörden çok ağırsa römorkör döndüğünde gemi hâlâ eski yönde gider, dümen kırmak geç ve salınımlı olur. Gemi römorkörün 2-3 katıysa çevik manevra yapılır.",
+   "mnemonic": "Atalet = 'ata kal': hareket etme, yerinde kal der. Oran = yükün 'ata kalma' gücü / motorun 'ata kalma' gücü. Yük kuyruğu motor kafasından çok ağırsa kuyruk kafayı sallar.",
+   "etymology": "Atalet, Arapça kökenli 'atâlet' sözcüğünden gelir ve tembellik, hareketsizlik demektir; Latince inertia (iners: tembel, hareketsiz) ile aynı fikirdir. İngilizcesi 'inertia ratio' ya da 'load-to-rotor inertia ratio' olarak servo sürücü kataloglarında geçer.",
+   "example": "Dikey frezenin X ekseninde Ø32 mm, 10 mm hatveli bilyalı vida ve 200 kg'lık tabla var. Hesap J_L ≈ 11,53·10⁻⁴ kg·m²; seçilen servo motorun rotoru 3,0·10⁻⁴ kg·m² ise oran ≈ 3,8:1 çıkar. Bu, 5:1 hedefinin altındadır ve doğrudan kaplin uygundur. Tabla 400 kg olsaydı J_tabla ≈ 10,13·10⁻⁴ olur, oran yaklaşık 5,5:1 çıkıp büyük rotorlu motora ya da redüktöre geçmeniz gerekirdi.",
+   "confusions": [
+    {
+     "term": "Eylemsizlik momenti (J)",
+     "diff": "J tek bir cismin dönmeye direncidir (kg·m²); atalet oranı ise yük J'sinin motor J'sine bölünmesiyle bulunan birimsiz orandır."
+    },
+    {
+     "term": "Moment (tork)",
+     "diff": "Tork dönme etkisi yaratan kuvvet çarpı koldur (N·m); atalet oranı torkla değil, ivmelenmeye karşı direnç oranıyla ilgilidir."
+    },
+    {
+     "term": "Dişli oranı",
+     "diff": "Dişli oranı i hız/tork dönüşümünü verir; atalet oranına etkisi i² ile bölme şeklindedir."
+    }
+   ],
+   "related": [
+    "Eylemsizlik momenti",
+    "Servo motor",
+    "Vidalı mil",
+    "Dişli oranı",
+    "Servo ayarı (kazanç)"
+   ],
+   "figure": {
+    "caption": "Dişli indirmesi: yük ataleti i² kadar azalarak motora yansır; önce 12:1 olan oran i = 3 ile yaklaşık 1,3:1 olur.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<text x=\"200\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Dişli indirmesi atalet oranını i² kadar düşürür</text>\n<rect x=\"15\" y=\"40\" width=\"70\" height=\"50\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"50\" y=\"62\" text-anchor=\"middle\" fill=\"#1f2a37\">Motor</text>\n<text x=\"50\" y=\"78\" text-anchor=\"middle\" fill=\"#1f2a37\">J_M</text>\n<line x1=\"85\" y1=\"65\" x2=\"125\" y2=\"65\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<circle cx=\"145\" cy=\"65\" r=\"20\" fill=\"#fff\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<circle cx=\"190\" cy=\"65\" r=\"38\" fill=\"#fff\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"145\" y=\"69\" text-anchor=\"middle\" fill=\"#1f2a37\">z1</text>\n<text x=\"190\" y=\"69\" text-anchor=\"middle\" fill=\"#1f2a37\">z2</text>\n<line x1=\"228\" y1=\"65\" x2=\"270\" y2=\"65\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<rect x=\"270\" y=\"38\" width=\"80\" height=\"54\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"310\" y=\"62\" text-anchor=\"middle\" fill=\"#fff\">Yük</text>\n<text x=\"310\" y=\"78\" text-anchor=\"middle\" fill=\"#fff\">J_L</text>\n<text x=\"200\" y=\"125\" text-anchor=\"middle\" fill=\"#1f2a37\">i = z2 / z1 = 3</text>\n<text x=\"200\" y=\"145\" text-anchor=\"middle\" fill=\"#e8711a\" font-weight=\"bold\">J_yansıyan = J_L / i² = J_L / 9</text>\n<line x1=\"20\" y1=\"160\" x2=\"380\" y2=\"160\" stroke=\"#1f2a37\" stroke-dasharray=\"4 3\"/>\n<text x=\"20\" y=\"182\" fill=\"#1f2a37\">Önce (doğrudan): J_L = 12 birim, J_M = 1</text>\n<rect x=\"20\" y=\"188\" width=\"240\" height=\"14\" fill=\"#4a90c2\"/>\n<text x=\"270\" y=\"199\" fill=\"#1f2a37\">12:1</text>\n<text x=\"20\" y=\"219\" fill=\"#1f2a37\">Sonra (i = 3): 12 / 9 = 1,33 birim</text>\n<rect x=\"20\" y=\"224\" width=\"26.7\" height=\"10\" fill=\"#e8711a\"/>\n<text x=\"56\" y=\"233\" fill=\"#1f2a37\">1,3:1</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Motor rotoru J_M = 2·10⁻⁴ kg·m², yükün J_L = 18·10⁻⁴ kg·m² değeri doğrudan bağlıyken oran 9:1'dir. i = 3'lük bir dişli kutusu eklenirse yeni oran kaç olur?",
+    "options": [
+     "9:1 (değişmez)",
+     "3:1",
+     "1:1",
+     "27:1"
+    ],
+    "answer": 2,
+    "why": "Yansıyan atalet J_L / i² = 18·10⁻⁴ / 9 = 2·10⁻⁴ kg·m² olur; oran 2/2 = 1:1'dir. (Dişli kutusunun kendi ataletini ihmal ettik.) Bu yüzden 3:1 şıkkı i yerine i² kullanmamaktan, 27:1 ise yanlış yönden çarpmaktan gelir."
+   }
+  },
+  {
+   "id": "takim-magazini",
+   "term": "Takım magazini",
+   "en": "Tool magazine (tool changer magazine)",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "Takım magazini, CNC tezgâhta kullanılacak kesici takımların takım tutucularıyla birlikte saklandığı ve otomatik takım değiştirici (ATC) ile spindle'a getirildiği depodur.",
+   "explanation": [
+    "CNC işleme merkezinde bir parça için matkap, freze, kılavuz, raybalama gibi onlarca takım gerekir. Takımlar magazinde 'göz' denilen yuvalarda, takım tutucu (BT40, SK40/DIN 69871, HSK-A63 gibi) içinde beklenir. Program T5 M06 komutunu verince ATC mevcut takımı magazine bırakır, T5'i alıp spindle'a takar.",
+    "Başlıca tipler: Disk (şemsiye) magazin 12-30 göz civarındadır, basit ve ucuzdur. Zincir magazin 30-60 ve üzeri, büyük makinelerde yüzlerce takım alabilir. Kol tipi (swing arm) ATC takımı iki uçlu kolla hem spindle'dan hem magazinden aynı anda alıp çevirerek değiştirir; bu yöntem hızlıdır. Rastgele (random) hafızalı sistemde takım istediği gözde durur, kontrol hangi takımın nerede olduğunu hatırlar.",
+    "Önemli sınırlar kataloglarda yazar: en büyük takım çapı (komşu gözler dolu iken genellikle yaklaşık 75-80 mm, komşular boş bırakılırsa daha büyük), en büyük takım uzunluğu, takım başına en fazla kütle (BT40 için tipik olarak 6-8 kg civarı) ve toplam magazin yükü. Bu değerler makine modeline göre değişir.",
+    "Sayısal örnek: bir parça 12 takım değişimi gerektiriyor. Elle değişimde (bağlama, boy ölçme dahil) değişim başına ~45 sn alırsa 12·45 = 540 sn = 9 dk eder. ATC ile talaştan talaşa 4 sn ise 12·4 = 48 sn olur. Aradaki fark 492 sn (yaklaşık 8,2 dk) her parçada kazanılır; 100 parçalık seride yaklaşık 13,7 saattir."
+   ],
+   "analogy": "Mutfaktaki şef bıçak setini düşünün: bıçaklar bloktaki yuvalarda diziliyor, şef 'şu bıçak' deyince asistan eline tutuşturuyor. Takım magazini bıçak bloğu, ATC asistan, spindle şefin elidir.",
+   "mnemonic": "Magazin = silahtaki şarjör gibi 'mermi (takım) deposu'. Şarjörden mermi namluya geçer, magazinden takım spindle'a geçer. 'Magazin' kelimesi zaten 'depo' demek.",
+   "etymology": "Arapça 'mahazin' (depolar, mahzenin çoğulu) kelimesinden İtalyanca magazzino, Fransızca magasin ve İngilizce magazine olmuştur; 'depo, ambar' demektir. Takım tezgâhında takımların deposu anlamında 'tool magazine' denir; 'şarjör' ile aynı kökten gelir.",
+   "example": "Üç eksenli dikey işleme merkezinde 24 gözlü disk magazin var. Bir flanş parçası: 1 alın freze (Ø63), 1 merkezleme, 2 matkap (Ø8,5 ve Ø10), 1 M10 kılavuz, 1 kontur freze (Ø16) = 6 takım. 6 takım 24 gözün 6'sını kullanır, kalan 18 göz sonraki işler için ayrılır. Takım Ø63 alın freze komşu gözlere sığmıyorsa, iki yanındaki gözleri boş bırakıp programda bunu tanımlarsınız.",
+   "confusions": [
+    {
+     "term": "Takım değiştirici (ATC)",
+     "diff": "ATC takımı taşıyıp spindle'a takan mekanizmadır; magazin ise takımların bekletildiği depodur."
+    },
+    {
+     "term": "Takım tutucu",
+     "diff": "Takım tutucu kesici takımı kavrayan ve spindle'a bağlanan parçadır (BT40 vb.); magazin bu tutucuları saklar."
+    },
+    {
+     "term": "Revolver kafa (taret)",
+     "diff": "Torna tareti takımları kafa üzerinde taşır ve kafayı döndürür; magazin takımları ayrı bir depoda tutar, ATC ile spindle'a getirir."
+    }
+   ],
+   "related": [
+    "Otomatik takım değiştirici (ATC)",
+    "Takım tutucu (BT40, HSK)",
+    "İşleme merkezi",
+    "Takım ofseti",
+    "M06 komutu"
+   ],
+   "figure": {
+    "caption": "Disk magazin: T5 takım yuvasından alınıp ATC ile spindle'a takılır; boş göz değişim sonrası eski takımı bekler.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<text x=\"200\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Disk tipi takım magazini ve takım değişimi</text>\n<circle cx=\"130\" cy=\"125\" r=\"85\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"130\" cy=\"125\" r=\"18\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"130\" y=\"129\" text-anchor=\"middle\" fill=\"#1f2a37\">Disk</text>\n<circle cx=\"130\" cy=\"58\" r=\"11\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<circle cx=\"177\" cy=\"78\" r=\"11\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<circle cx=\"197\" cy=\"125\" r=\"11\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"177\" cy=\"172\" r=\"11\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<circle cx=\"130\" cy=\"192\" r=\"11\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<circle cx=\"83\" cy=\"172\" r=\"11\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<circle cx=\"63\" cy=\"125\" r=\"11\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-dasharray=\"3 2\"/>\n<circle cx=\"83\" cy=\"78\" r=\"11\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<text x=\"197\" y=\"129\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\">T5</text>\n<text x=\"63\" y=\"129\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"9\">boş</text>\n<text x=\"130\" y=\"62\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"10\">T1</text>\n<line x1=\"208\" y1=\"125\" x2=\"268\" y2=\"125\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<polygon points=\"268,119 280,125 268,131\" fill=\"#e8711a\"/>\n<text x=\"238\" y=\"117\" text-anchor=\"middle\" fill=\"#e8711a\">değişim</text>\n<rect x=\"285\" y=\"60\" width=\"70\" height=\"40\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"320\" y=\"84\" text-anchor=\"middle\" fill=\"#1f2a37\">Spindle</text>\n<rect x=\"308\" y=\"100\" width=\"24\" height=\"46\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"320\" y=\"165\" text-anchor=\"middle\" fill=\"#1f2a37\">Takım T5</text>\n<text x=\"320\" y=\"180\" text-anchor=\"middle\" fill=\"#1f2a37\">(BT40/HSK)</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">Takım takım: yaklaşık 1,5-3 sn; talaştan talaşa: yaklaşık 3-6 sn</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bir işleme merkezinde parça başına 15 takım değişimi var. Talaştan talaşa süre 5 sn ise, tüm değişimler için parça başına toplam süre ne olur?",
+    "options": [
+     "15 sn",
+     "75 sn",
+     "150 sn",
+     "5 sn"
+    ],
+    "answer": 1,
+    "why": "Toplam süre = değişim sayısı x değişim süresi = 15 x 5 sn = 75 sn (1,25 dk). 15 sn ya da 150 sn, işlemi yanlış yapmaktan; 5 sn ise yalnızca tek değişimin süresidir."
+   }
+  },
+  {
+   "id": "su-verme",
+   "term": "Su verme",
+   "en": "Quenching",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "Su verme, çeliği östenit sıcaklığına ısıtıp kritik hızdan daha hızlı soğutarak sert ve gevrek martenzit yapısı elde etme işlemidir.",
+   "explanation": [
+    "Çelik yaklaşık 800-850 °C'ye (C45 için ~840 °C) ısıtılınca karbonu çözen östenit yapısına geçer. Bu sıcaklıkta kesit boyunca eşit ısınması için bekletilir (pratik kural: yaklaşık 1 dk/mm; 40 mm çap için ~40 dk).",
+    "Östenit yavaş soğursa ferrit ve perlite döner, çelik yumuşak kalır. Kritik soğuma hızından hızlı soğutulursa (su, yağ, polimer çözeltisi) karbon atomları dışarı çıkamaz ve östenit, hacim merkezli tetragonal martenzite dönüşür. Martenzit çok sert ama gevrektir.",
+    "Martenzit dönüşümü Ms sıcaklığında (C45 için kabaca 330 °C) başlar. Dönüşüm hacim artışıyla olduğu için iç gerilme, çarpılma ve çatlak riski vardır; bu yüzden su verme çoğu zaman hemen ardından menevişleme (temperleme) ile tamamlanır.",
+    "Sayısal örnek: C45 çelikten Ø40 mm mil 840 °C'de 40 dk bekletilip suda soğutulursa yüzey sertliği yaklaşık 55-58 HRC olur. 450 °C'de menevişlenirse sertlik yaklaşık 40-45 HRC'ye düşer, tokluk artar."
+   ],
+   "analogy": "Kızgın camı buzlu suya atınca anında donması gibi: iç yapı 'dağılıp yerleşemeden' kilitlenir. Kilitlenmiş yapı sert ama gergindir, tıpkı sıkıştırılmış yay gibi.",
+   "mnemonic": "SU VER-me: ateşteki çeliğe 'su ver', çelik de karşılığında 'sert' versin. Hızlı soğut = sertlik al, tokluk ver.",
+   "etymology": "İngilizce 'quench' (söndürmek) sözcüğünden gelir; Eski İngilizce 'cwencan' (söndürmek, bastırmak). Türkçede 'su verme' eskiden demirciler kızgın demiri suya daldırdığı için bu adı almıştır; yağ veya polimerle yapılsa da aynı terim kullanılır.",
+   "example": "Atölyede C45'ten tornalanmış Ø40 x 300 mm bir pimin yüzeyi aşınmaya dayansın isteniyor. Pim 840 °C fırında 40 dk bekletilir, suya verilir (~55 HRC), ardından 450 °C'de 1 saat menevişlenir. Inventor çiziminde 'Isıl işlem: su verme + meneviş, 40-45 HRC' notu yazılır.",
+   "confusions": [
+    {
+     "term": "Menevişleme (temperleme)",
+     "diff": "Su vermeden sonra 150-650 °C'de yapılan, sertliği biraz düşürüp tokluğu artıran işlemdir; su verme ise sertleştirmenin kendisidir."
+    },
+    {
+     "term": "Normalizasyon",
+     "diff": "Östenit sıcaklığından havada soğutmadır; hızı düşük olduğu için martenzit değil ince perlit oluşur, sertleşme sınırlıdır."
+    },
+    {
+     "term": "Tavlama",
+     "diff": "Fırında çok yavaş soğutarak çeliği yumuşatır; su verme ise hızlı soğutarak sertleştirir."
+    }
+   ],
+   "related": [
+    "Martenzit",
+    "Menevişleme",
+    "Östenit",
+    "Yüzey sertleştirme"
+   ],
+   "figure": {
+    "caption": "Soğuma eğrileri: yavaş soğuma perlit (yumuşak), hızlı soğuma Ms'in altına inerek martenzit (sert) verir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#e8711a\"/></marker></defs>\n<line x1=\"45\" y1=\"20\" x2=\"45\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"45\" y1=\"200\" x2=\"380\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"8\" y=\"14\" fill=\"#1f2a37\">Sıcaklık (°C)</text>\n<text x=\"330\" y=\"218\" fill=\"#1f2a37\">Zaman (log)</text>\n<line x1=\"45\" y1=\"50\" x2=\"380\" y2=\"50\" stroke=\"#4a90c2\" stroke-dasharray=\"5,3\"/>\n<text x=\"260\" y=\"44\" fill=\"#4a90c2\">Östenit bölgesi ~840 °C</text>\n<line x1=\"45\" y1=\"140\" x2=\"380\" y2=\"140\" stroke=\"#4a90c2\" stroke-dasharray=\"5,3\"/>\n<text x=\"260\" y=\"156\" fill=\"#4a90c2\">Ms ~330 °C (martenzit başlar)</text>\n<path d=\"M45,50 L110,50 C140,60 150,110 160,140 L200,190\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"168\" y=\"100\" fill=\"#e8711a\">Hızlı soğuma (su)</text>\n<path d=\"M110,50 C170,55 230,90 290,130 C320,160 340,185 370,192\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"300\" y=\"112\" fill=\"#1f2a37\">Yavaş soğuma</text>\n<text x=\"300\" y=\"125\" fill=\"#1f2a37\">(perlit, yumuşak)</text>\n<text x=\"60\" y=\"40\" fill=\"#1f2a37\">Bekletme</text>\n<text x=\"52\" y=\"182\" fill=\"#e8711a\">Martenzit ~55 HRC</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø40 mm C45 mil 840 °C'den suya verildi ve çatlak riski yüzünden hemen kullanılmayacak. Sertlik ~55 HRC, ama tokluk istenen kadar yüksek değil. Bir sonraki doğru adım hangisi?",
+    "options": [
+     "Mili tekrar 840 °C'ye ısıtıp havada soğutmak",
+     "Yaklaşık 450 °C'de menevişlemek",
+     "Mili hemen daha soğuk suya daldırmak",
+     "Mili 1200 °C'ye ısıtıp fırında soğutmak"
+    ],
+    "answer": 1,
+    "why": "Su verme sonrası gevrek martenzit, 150-650 °C aralığında menevişlenerek iç gerilmesi azaltılır ve tokluğu artırılır; 450 °C'de sertlik yaklaşık 40-45 HRC olur. Diğer şıklar ya sertleşmeyi geri alır ya da malzemeyi aşırı ısıtıp bozar."
+   }
+  },
+  {
+   "id": "ozellik-agaci-feature-tree",
+   "term": "Özellik ağacı (feature tree)",
+   "en": "Feature tree",
+   "category": "CAD/CAM/CAE",
+   "short": "Özellik ağacı, parametrik bir CAD modelinde parçanın oluşturulma adımlarını (extrude, delik, pah, kalıp vb.) sırasıyla ve birbirine bağımlılıklarıyla listeleyen yapıdır.",
+   "explanation": [
+    "Parametrik CAD'de (Inventor, SolidWorks, Fusion) parça tek bir 'şekil' olarak değil, sıralı özelliklerin (feature) toplamı olarak saklanır. Her özellik; bir eskizden, bir ölçüden veya önceki özelliğin bir yüzünden türer. Inventor'da bu liste 'Model' tarayıcısında görünür.",
+    "Özellikler arasında ana-yavru (parent-child) ilişkisi vardır. Bir deliği ilk extrude'un üst yüzüne yerleştirdiyseniz delik 'yavru', extrude 'ana' olur. Ana özelliği silerseniz veya yüzü yok ederseniz yavru hata verir. Sıra da sonucu değiştirir: bir kenara verilen fillet, o kenarı kesen bir cepten önce mi sonra mı uygulandığına göre farklı geometri üretir.",
+    "Ağacın sonundaki 'End of Part' (Son) çizgisi yukarı çekilerek model geri sarılır (rollback). Böylece ara bir adıma dönüp ölçü değiştirebilir, sonra çizgiyi tekrar sona alabilirsiniz.",
+    "Sayısal örnek: 100 x 60 x 20 mm plaka (Extrusion1), 80 x 40 mm aralıklı 4 adet Ø9 delik (Hole1 + 2x2 Rectangular Pattern) ve köşelerde R5 fillet. Plaka kalınlığı 20 mm'den 25 mm'ye çıkarılınca delikler ve fillet ağaç sırasıyla otomatik yeniden hesaplanır; hiçbirini yeniden çizmeniz gerekmez."
+   ],
+   "analogy": "Yemek tarifi gibi: önce hamur, sonra sos, sonra peynir. Sırayı bozarsanız ya da hamuru çıkarırsanız tarifin geri kalanı anlamını yitirir. Ağaç, parçanın 'tarifidir'; model de o tarifin sonucudur.",
+   "mnemonic": "FEATURE TREE = 'fi-çır ağacı': dal (ana) kesilirse üstündeki yaprak (yavru) düşer. Önce gövde, sonra dallar.",
+   "etymology": "'Feature' Latince 'factura' (yapma, yapılış) kökünden, Fransızca 'faiture' yoluyla gelir; CAD'de 'öznitelik, özellik' anlamındadır. 'Tree' (ağaç) ise hiyerarşik yapıyı anlatır. Özellik tabanlı parametrik modelleme 1980'lerin sonunda Pro/ENGINEER ile yaygınlaştı.",
+   "example": "Inventor'da 100 x 60 x 20 mm bir flanş plakası modelliyorsunuz. Ağaçta Extrusion1, Hole1 (Ø9), Rectangular Pattern (2x2, 80x40 mm) ve Fillet1 (R5) var. Müşteri 4 deliği Ø11 istiyor: Son çizgisini Hole1'e çekmeye gerek yok, sadece Hole1'in çapını 9'dan 11 mm'ye değiştirirsiniz; pattern ve çizim otomatik güncellenir.",
+   "confusions": [
+    {
+     "term": "Doğrudan modelleme (direct modeling)",
+     "diff": "Geometriyi geçmiş sırası tutmadan doğrudan çekip iter; özellik ağacı ise geçmişi ve bağımlılıkları saklar."
+    },
+    {
+     "term": "Montaj ağacı (assembly tree)",
+     "diff": "Montaj ağacı parçaların ve alt montajların hiyerarşisidir; özellik ağacı tek bir parçanın içindeki işlem adımlarıdır."
+    },
+    {
+     "term": "Eskiz (sketch)",
+     "diff": "Eskiz 2B profil çizimidir; özellik ağacında extrude gibi bir özelliğe girdi olan tek bir kalemdir."
+    }
+   ],
+   "related": [
+    "Parametrik modelleme",
+    "Eskiz kısıtları",
+    "Ana-yavru ilişkisi",
+    "Geri sarma (rollback)"
+   ],
+   "figure": {
+    "caption": "Inventor tarzı özellik ağacı: ana-yavru bağımlılığı, sıra etkisi ve Son (End of Part) çizgisiyle geri sarma.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#1f2a37\"/></marker></defs>\n<rect x=\"10\" y=\"10\" width=\"190\" height=\"220\" fill=\"none\" stroke=\"#1f2a37\"/>\n<text x=\"18\" y=\"28\" fill=\"#1f2a37\" font-weight=\"bold\">Model tarayıcısı</text>\n<rect x=\"20\" y=\"40\" width=\"170\" height=\"24\" fill=\"#4a90c2\" opacity=\"0.25\" stroke=\"#4a90c2\"/>\n<text x=\"28\" y=\"56\" fill=\"#1f2a37\">1 Extrusion1 (100x60x20)</text>\n<rect x=\"34\" y=\"72\" width=\"156\" height=\"24\" fill=\"none\" stroke=\"#4a90c2\"/>\n<text x=\"42\" y=\"88\" fill=\"#1f2a37\">2 Hole1 (Ø9)</text>\n<rect x=\"48\" y=\"104\" width=\"142\" height=\"24\" fill=\"none\" stroke=\"#4a90c2\"/>\n<text x=\"56\" y=\"120\" fill=\"#1f2a37\">3 Rect. Pattern 2x2</text>\n<rect x=\"34\" y=\"136\" width=\"156\" height=\"24\" fill=\"none\" stroke=\"#4a90c2\"/>\n<text x=\"42\" y=\"152\" fill=\"#1f2a37\">4 Fillet1 (R5)</text>\n<line x1=\"20\" y1=\"176\" x2=\"190\" y2=\"176\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"28\" y=\"192\" fill=\"#e8711a\">Son (End of Part)</text>\n<line x1=\"28\" y1=\"64\" x2=\"28\" y2=\"82\" stroke=\"#1f2a37\" marker-end=\"url(#b)\"/>\n<text x=\"215\" y=\"30\" fill=\"#1f2a37\" font-weight=\"bold\">Ana-yavru ilişkisi</text>\n<text x=\"215\" y=\"50\" fill=\"#1f2a37\">Extrusion1 silinirse:</text>\n<text x=\"215\" y=\"66\" fill=\"#e8711a\">Hole1 yüzünü kaybeder</text>\n<text x=\"215\" y=\"82\" fill=\"#e8711a\">Pattern, Hole1'e bağlı</text>\n<text x=\"215\" y=\"108\" fill=\"#1f2a37\" font-weight=\"bold\">Sıra önemlidir</text>\n<text x=\"215\" y=\"126\" fill=\"#1f2a37\">Fillet önce olursa delik</text>\n<text x=\"215\" y=\"142\" fill=\"#1f2a37\">kenarını farklı keser.</text>\n<text x=\"215\" y=\"170\" fill=\"#4a90c2\" font-weight=\"bold\">Geri sarma:</text>\n<text x=\"215\" y=\"186\" fill=\"#1f2a37\">Son çizgisini 2'nin</text>\n<text x=\"215\" y=\"202\" fill=\"#1f2a37\">üstüne çek, 3-4 askıda.</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "100 x 60 x 20 mm plakada Hole1 (Ø9), plakanın Extrusion1 üst yüzündeki eskizden oluşturuldu. Extrusion1'in eskizini silerseniz ne beklersiniz?",
+    "options": [
+     "Hole1 sorunsuz kalır, plaka değişmez",
+     "Extrusion1 hata verir; ona bağlı Hole1 ve pattern de bağımlılık hatası verir veya kaybolur",
+     "Sadece Fillet1 etkilenir",
+     "Delik çapı otomatik olarak 20 mm olur"
+    ],
+    "answer": 1,
+    "why": "Extrusion1'in profili kaybolunca Extrusion1 hesaplanamaz; Hole1 bu özelliğin üst yüzüne bağlı yavru olduğundan referans yüzü kaybolur, Hole1 ve ona bağlı pattern de hata verir. Bu, özellik ağacındaki ana-yavru ilişkisinin sonucudur."
+   }
+  },
+  {
+   "id": "salgi-runout",
+   "term": "Salgı (runout)",
+   "en": "Runout",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Salgı, parça referans ekseni (A-B) etrafında döndürülürken yüzeyin bir komparatörde yaptığı toplam sapmadır (max - min okuma); eksen kaçıklığı ile yüzey form hatasını birlikte sınırlar.",
+   "explanation": [
+    "Salgı, GD&T (ISO 1101 / ASME Y14.5) dönme toleranslarındandır. Parçayı datum eksenine (genelde iki yatak yeri A-B) oturtup bir tam tur çevirirsin; yüzeye değen komparatörün gösterge hareketi (FIM, Full Indicator Movement = en büyük okuma - en küçük okuma) salgı değeridir. Dikkat: komparatör hem eksen kaçıklığını hem de yüzeyin yuvarlaklık/doğrusallık hatasını birlikte okur.",
+    "İki tür vardır. Dairesel salgı (tek ok sembolü): her kesitte ayrı ayrı, komparatör sabit, parça bir tur döner. Toplam salgı (çift ok): parça dönerken komparatör eksen boyunca da kaydırılır, yüzeyin tamamı tek toleransla kontrol edilir; bu yüzden daha sıkı bir şarttır.",
+    "Sayısal örnek: Parçanın ekseni dönme eksenine göre e = 0,01 mm kaçık ve yüzey kusursuz yuvarlak olsun. Bir turda komparatör bir uçta +0,01, karşı uçta -0,01 mm görür; FIM = 0,02 mm. Yani salgı = 2 x eksen kaçıklığı. Bu yüzden 0,02 mm salgı toleransı eksenin en çok 0,01 mm kaçmasına izin verir (form hatası yoksa).",
+    "Tasarımda salgıyı, dönen ve yatağa, contaya veya dişliye oturan yüzeylere (mil yatak yeri, kasnak göbeği, disk yüzü) yazarsın. Disk yüzü gibi eksene dik yüzeylerde de aynı yöntemle (eksenel) salgı ölçülür."
+   ],
+   "analogy": "Hafif eğri bir tekerlek jantını sabit bir parmağın önünde çevirmeyi düşün: parmağın jant kenarına yaklaşıp uzaklaşma farkı salgıdır. Jant hem eksenden kaçıksa hem de yamuksa, fark ikisinin toplamıdır.",
+   "mnemonic": "SALGI = SALlanma + Gidip Gelme İbresi: parça dönerken ibre sallanır; ibrenin toplam sallanma mesafesi salgıdır.",
+   "etymology": "İngilizce run (koşmak, dönmek) + out (dışarı): dönerken eksenin dışına koşan yüzey. Türkçede 'salgı' sallanma, sapma anlamından gelir. Not: Diş açmada ve frezelemede 'thread runout' diye ayrı bir kavram da vardır (diş boşluğu/çıkış bölgesi); burada GD&T salgısı anlatılmıştır.",
+   "example": "Inventor çiziminde Ø40 h6 rulman yatak yeri için A-B ortak datumuna göre dairesel salgı 0,02 mm verilir. Atölyede mil V-bloklara oturtulur, komparatör yatak yerine dayanır, mil bir tur çevrilir: okuma +0,03 ile -0,02 arasında değişiyorsa FIM = 0,05 mm olur ve parça ret edilir.",
+   "confusions": [
+    {
+     "term": "Eş eksenlilik (koaksiyellik)",
+     "diff": "Eş eksenlilik yalnızca ekseni sınırlar; salgı eksen kaçıklığı ile yüzey form hatasını birlikte sınırlar ve komparatörle kolayca ölçülür."
+    },
+    {
+     "term": "Dairesel salgı - Toplam salgı",
+     "diff": "Dairesel salgı her kesiti ayrı kontrol eder; toplam salgı komparatör kaydırılarak yüzeyin tamamını (silindiriklik ve eş eksenlilik etkisiyle) kontrol eder."
+    },
+    {
+     "term": "Yuvarlaklık",
+     "diff": "Yuvarlaklık yüzeyin kendi ideal çemberinden sapmasıdır, bir datuma bağlı değildir; salgı ise datum eksenine bağlıdır."
+    }
+   ],
+   "related": [
+    "Eş eksenlilik (koaksiyellik)",
+    "Yuvarlaklık",
+    "Datum (referans)"
+   ],
+   "figure": {
+    "caption": "Mil A-B ekseninde dönerken komparatör okuması; uç görünüşte eksen kaçıklığı e salgıyı 2e yapar.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"10\" y=\"20\" fill=\"#1f2a37\" font-weight=\"bold\">Yan görünüş: mil iki ucundan (A-B) tutulu</text>\n<rect x=\"20\" y=\"95\" width=\"30\" height=\"50\" fill=\"#4a90c2\" opacity=\"0.35\" stroke=\"#1f2a37\"/>\n<rect x=\"50\" y=\"85\" width=\"170\" height=\"70\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"220\" y=\"95\" width=\"30\" height=\"50\" fill=\"#4a90c2\" opacity=\"0.35\" stroke=\"#1f2a37\"/>\n<line x1=\"10\" y1=\"120\" x2=\"260\" y2=\"120\" stroke=\"#4a90c2\" stroke-dasharray=\"8 3 2 3\"/>\n<text x=\"25\" y=\"165\" fill=\"#4a90c2\">A</text><text x=\"232\" y=\"165\" fill=\"#4a90c2\">B</text>\n<text x=\"262\" y=\"124\" fill=\"#4a90c2\">A-B ekseni</text>\n<rect x=\"115\" y=\"38\" width=\"22\" height=\"30\" fill=\"#e8711a\" stroke=\"#1f2a37\"/>\n<line x1=\"126\" y1=\"68\" x2=\"126\" y2=\"85\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"145\" y=\"52\" fill=\"#1f2a37\">komparatör</text>\n<path d=\"M95 175 A40 14 0 0 0 175 175\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"100\" y=\"198\" fill=\"#e8711a\">1 tam devir</text>\n<text x=\"10\" y=\"222\" fill=\"#1f2a37\">Okuma farkı (max - min) = FIM = salgı değeri</text>\n<circle cx=\"335\" cy=\"170\" r=\"45\" fill=\"none\" stroke=\"#4a90c2\" stroke-dasharray=\"4 3\"/>\n<circle cx=\"341\" cy=\"170\" r=\"45\" fill=\"#ffffff\" fill-opacity=\"0.6\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"335\" cy=\"170\" r=\"2.5\" fill=\"#4a90c2\"/><circle cx=\"341\" cy=\"170\" r=\"2.5\" fill=\"#e8711a\"/>\n<text x=\"285\" y=\"236\" fill=\"#1f2a37\">e: eksen kaçıklığı</text>\n<text x=\"290\" y=\"108\" fill=\"#1f2a37\">Uç görünüş</text>\n<text x=\"290\" y=\"122\" fill=\"#e8711a\">salgı = 2e</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bir mil için dairesel salgı toleransı 0,04 mm'dir. Mil A-B ekseninde bir tur çevrilirken komparatör +0,03 ile -0,02 mm arasında okuma veriyor. Karar nedir?",
+    "options": [
+     "Kabul: en büyük okuma 0,03 mm, tolerans içinde",
+     "Ret: FIM = 0,03 + 0,02 = 0,05 mm, tolerans 0,04 mm'yi aşıyor",
+     "Kabul: okumaların ortalaması 0,005 mm",
+     "Ret: negatif okuma olduğu için parça her zaman hatalıdır"
+    ],
+    "answer": 1,
+    "why": "Salgı değeri en büyük ve en küçük okuma farkıdır (FIM): 0,03 - (-0,02) = 0,05 mm. Bu değer 0,04 mm toleransı aştığından parça ret edilir."
+   }
+  },
+  {
+   "id": "kum-dokum",
+   "term": "Kum döküm",
+   "en": "Sand casting",
+   "category": "İmalat teknikleri",
+   "short": "Kum döküm, erimiş metalin model etrafında sıkıştırılmış kum kalıbın boşluğuna dökülüp katılaşmasıyla parça elde edilen, tek seferlik kalıp kullanan en yaygın döküm yöntemidir.",
+   "explanation": [
+    "Önce istenen parçanın modeli (ahşap, alüminyum veya reçine) yapılır. Model iki parçalı kalıp kutusuna (üst yarı cope, alt yarı drag) konup etrafına bağlayıcılı kum (yaş kum: kum + bentonit kili + su) sıkıştırılır. Model çıkarılınca geriye parça şeklinde bir boşluk kalır; boşluğa yolluktan sıvı metal dökülür, çıkıcı (besleyici) katılaşma çekmesini besler. Katılaşınca kalıp kırılır, yolluk ve çıkıcı kesilir, parça temizlenir. Kalıp tek kullanımlıktır; model tekrar kullanılır.",
+    "Model ölçüleri parçadan farklıdır: metal soğurken küçüldüğü için model, çekme payı kadar büyük yapılır (yaklaşık: alüminyum %1,3, gri dökme demir %1, çelik %2). Ayrıca işlenecek yüzeylere talaş payı (kum dökümde tipik 3-5 mm) ve modelin kalıptan çıkması için eğim (genelde 1-3 derece) eklenir.",
+    "Sayısal örnek: Alüminyum parçanın bitmiş ölçüsü 200 mm ve iki yüzünden 3'er mm işlenecek. Döküm ölçüsü = 200 + 2 x 3 = 206 mm. Model ölçüsü = 206 x 1,013 = 208,7 mm. Eğim örneği: 100 mm yüksekliğindeki dik yüzeye 1 derece eğim, 100 x tan(1 derece) = 1,75 mm fark yaratır.",
+    "Avantajı: düşük kalıp maliyeti, çok büyük ve karmaşık parça, hemen her alaşım, az adet için ekonomik. Dezavantajı: yüzey pürüzlü (Ra yaklaşık 12,5-25 mikrometre), ölçü toleransı geniş (ISO 8062'ye göre tipik CT11-CT13), gözeneklilik riski. Hassas ölçü gereken yüzeyler sonradan talaşlı işlenir."
+   ],
+   "analogy": "Sahilde ıslak kumda ayağının izini bırakıp o boşluğa alçı dökmeye benzer: kum izi (kalıp) bir kez kullanılır, ayağın (model) ise başka iz için tekrar kullanılır.",
+   "mnemonic": "KUM = Kalıp Usta Modeli: kum kalıp modeli takip eder; model büyük yapılır (çekme payı) çünkü metal soğuyunca küçülür.",
+   "etymology": "İngilizce sand casting; cast (dökmek) kökü eski Norsçe kasta'dan gelir. 'Kum' kalıp malzemesini, 'döküm' de sıvı metali kalıba akıtma işlemini anlatır. Cope/drag kalıp yarılarının İngilizce atölye adlarıdır.",
+   "example": "Pompa gövdesi gri dökme demirden (EN-GJL-250) 5 adet isteniyor. Metal kalıp pahalı kalacağından kum döküm seçilir. Inventor çiziminde döküm ve işlenmiş ölçüler ayrı katmanda verilir: flanş yüzeyine 4 mm talaş payı, dış yüzeylere 2 derece eğim, model yapımcısına %1 çekme payı bildirilir. 300 mm'lik işlenmeyen ölçü için model 303 mm yapılır.",
+   "confusions": [
+    {
+     "term": "Basınçlı döküm",
+     "diff": "Basınçlı dökümde sıvı metal kalıcı çelik kalıba yüksek basınçla basılır; hassas ve pürüzsüzdür ama kalıp pahalıdır, kum dökümde kalıp tek kullanımlık ve ucuzdur."
+    },
+    {
+     "term": "Kokil döküm",
+     "diff": "Kokil döküm kalıcı metal kalıba yer çekimiyle döker; kum döküm tek kullanımlık kum kalıp kullanır, daha pürüzlüdür ama daha büyük parça yapılabilir."
+    },
+    {
+     "term": "Hassas (kayıp mum) döküm",
+     "diff": "Hassas dökümde mum model seramik kabukla kaplanıp mum eritilir; ölçü doğruluğu çok daha iyidir ama küçük parçalarda ve daha pahalıdır."
+    }
+   ],
+   "related": [
+    "Çekme payı",
+    "Talaş payı",
+    "Basınçlı döküm"
+   ],
+   "figure": {
+    "caption": "İki parçalı kum kalıp: yolluk, kalıp boşluğu, çıkıcı ve ayırma yüzeyi.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"10\" y=\"18\" fill=\"#1f2a37\" font-weight=\"bold\">Kum kalıp kesiti</text>\n<rect x=\"40\" y=\"30\" width=\"250\" height=\"80\" fill=\"#e8d9b8\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"40\" y=\"110\" width=\"250\" height=\"90\" fill=\"#d9c79c\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"46\" y=\"48\" fill=\"#1f2a37\">Üst yarı (cope)</text>\n<text x=\"46\" y=\"192\" fill=\"#1f2a37\">Alt yarı (drag)</text>\n<line x1=\"30\" y1=\"110\" x2=\"300\" y2=\"110\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"6 3\"/>\n<text x=\"303\" y=\"114\" fill=\"#4a90c2\">ayırma yüzeyi</text>\n<path d=\"M110 85 L110 150 L240 150 L240 85 Z\" fill=\"#e8711a\" opacity=\"0.45\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"140\" y=\"124\" fill=\"#1f2a37\">kalıp boşluğu</text>\n<text x=\"132\" y=\"140\" fill=\"#1f2a37\">(model + çekme payı)</text>\n<rect x=\"68\" y=\"30\" width=\"16\" height=\"85\" fill=\"#ffffff\" stroke=\"#1f2a37\"/>\n<text x=\"42\" y=\"75\" fill=\"#1f2a37\" font-size=\"11\">yolluk</text>\n<path d=\"M84 100 L84 112 L110 112\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<rect x=\"252\" y=\"30\" width=\"22\" height=\"80\" fill=\"#ffffff\" stroke=\"#1f2a37\"/>\n<path d=\"M240 110 L252 110\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"246\" y=\"25\" fill=\"#1f2a37\" font-size=\"11\">çıkıcı</text>\n<text x=\"10\" y=\"222\" fill=\"#1f2a37\">Model kalıptan çıksın diye yan yüzeylere eğim (1-3 derece) verilir.</text>\n<rect x=\"310\" y=\"140\" width=\"70\" height=\"40\" fill=\"#e8d9b8\" stroke=\"#1f2a37\"/>\n<text x=\"318\" y=\"164\" fill=\"#1f2a37\" font-size=\"11\">kum+bağlayıcı</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Gri dökme demirden (çekme payı yaklaşık %1) kum döküm parçanın işlenmeyecek bir ölçüsü 300 mm olacaktır. Modelde bu ölçü kaç mm yapılmalıdır?",
+    "options": [
+     "297 mm",
+     "300 mm",
+     "330 mm",
+     "303 mm"
+    ],
+    "answer": 3,
+    "why": "Metal soğurken küçüleceği için model büyük yapılır: 300 x 1,01 = 303 mm. Küçük yapmak (297) veya payı ihmal etmek (300) parçayı eksik ölçülü, 330 mm ise %10 pay demektir ve yanlıştır."
+   }
+  }
+ ]
+}
