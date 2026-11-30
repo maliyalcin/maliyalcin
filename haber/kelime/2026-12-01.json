@@ -1,0 +1,324 @@
+{
+ "date": "2026-12-01",
+ "generated_at": "2026-11-30T22:39:46+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "kritik-devir",
+   "term": "Kritik devir",
+   "en": "Critical speed",
+   "category": "Tahrik ve hareket",
+   "short": "Kritik devir, dönen bir milin devrinin, milin kendi doğal frekansıyla çakıştığı ve titreşim genliğinin tehlikeli biçimde büyüdüğü (rezonans) devirdir; sürekli çalışma bu devirden uzak seçilir.",
+   "explanation": [
+    "Her mil, üzerindeki disk, dişli veya kasnak kütlesiyle birlikte bir yay-kütle sistemi gibi davranır ve belirli bir doğal frekansta titreşmeye eğilimlidir. Mil dönerken kütle merkezi eksenden bir miktar kaçıktır (balans hatası); bu kaçıklık her turda mili bir kez uyarır. Uyarı frekansı (devir/60) milin doğal frekansına eşitlenince rezonans olur ve genlik hızla büyür. O devre kritik devir denir.",
+    "Tek kütleli basit modelde doğal açısal frekans ω = √(k/m) (rad/s) olur; k mil rijitliği (N/m), m kütle (kg). Kritik devir n_kr = ω·60/(2π) ≈ 9,55·ω (dev/dk). Rijitlik arttıkça (kalın mil, kısa yatak aralığı) n_kr yükselir; kütle arttıkça düşer.",
+    "Sayısal örnek: m = 20 kg, k = 8·10^6 N/m. ω = √(8·10^6 / 20) = √(4·10^5) ≈ 632 rad/s. n_kr = 632 × 9,55 ≈ 6040 dev/dk (f ≈ 100 Hz). Pratik kuralda çalışma devri 0,7·n_kr altında (≈ 4230 dev/dk) ya da 1,3·n_kr üstünde (≈ 7850 dev/dk) seçilir. 3000 dev/dk'lık bir motor bu milde güvenlidir (oran 0,50).",
+    "Kritik devirler tek değildir: her titreşim modunun kendi kritik devri vardır (1., 2., ... mod). Rijit (altkritik) miller 1. kritik devrin altında, esnek (süperkritik) miller üstünde çalışır; üstünde çalışanlar kritik devri hızlıca geçmelidir. Burulma ve yanal titreşim kritik devirleri ayrı hesaplanır."
+   ],
+   "analogy": "Salıncakta çocuğu doğru anda itmek gibi: itme ritmi salıncağın kendi ritmine denk gelince küçük itmeler bile salıncağı çok yükseğe çıkarır. Mil için o ritim kritik devirdir.",
+   "mnemonic": "KRİTİK DEVİR = 'Kritik Rezonans, İşte Tehlike İçin Kaçın'. Aklında kalsın: 0,7'nin altı, 1,3'ün üstü.",
+   "etymology": "İngilizce 'critical speed'. Critical, Yunanca 'krites' (hüküm veren, ayırt eden) kökünden gelir; yani davranışın değiştiği eşik devir. Türkçede 'kritik' + 'devir' (dönme sayısı) denir.",
+   "example": "Inventor'da 40 mm çaplı, 1,2 m yatak aralıklı bir fan milini tasarlıyorsun; ortada 20 kg'lık çark var. Frame Generator/Stress Analysis modal analizi 1. modu yaklaşık 100 Hz (6000 dev/dk) veriyor. Fan 2900 dev/dk'da çalışacaksa oran 0,48 olduğundan 0,7 sınırının altında ve güvenli; devri 4500 dev/dk'ya çıkarırsan oran 0,75 olur, mili kalınlaştırman veya yatak aralığını kısaltman gerekir.",
+   "confusions": [
+    {
+     "term": "Maksimum (nominal) devir",
+     "diff": "Maksimum devir motor veya yatağın izin verdiği üst sınırdır; kritik devir ise milin dinamik davranışından çıkan ve çalışma devrinin uzak durması gereken rezonans devridir."
+    },
+    {
+     "term": "Doğal frekans",
+     "diff": "Doğal frekans Hz cinsinden milin serbest titreşim frekansıdır; kritik devir bunun dev/dk karşılığıdır (n_kr = 60·f_n), yani aynı olgunun dönme hızı cinsinden ifadesidir."
+    },
+    {
+     "term": "Balans (dengeleme)",
+     "diff": "Balans kaçıklığı azaltarak titreşim genliğini düşürür ama kritik devri değiştirmez; kritik devri değiştirmek için rijitlik veya kütle değişmelidir."
+    }
+   ],
+   "related": [
+    "Doğal frekans",
+    "Rezonans",
+    "Balans (dinamik dengeleme)",
+    "Mil rijitliği",
+    "Modal analiz"
+   ],
+   "figure": {
+    "caption": "Genlik-devir eğrisi: kritik devirde tepe oluşur; 0,7·n_kr ile 1,3·n_kr arası kaçınılacak bölgedir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#1f2a37\"/></marker></defs><rect x=\"40\" y=\"20\" width=\"115\" height=\"180\" fill=\"#4a90c2\" fill-opacity=\"0.15\"/><rect x=\"155\" y=\"20\" width=\"100\" height=\"180\" fill=\"#e8711a\" fill-opacity=\"0.18\"/><rect x=\"255\" y=\"20\" width=\"120\" height=\"180\" fill=\"#4a90c2\" fill-opacity=\"0.15\"/><line x1=\"40\" y1=\"200\" x2=\"385\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/><line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"12\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/><path d=\"M45,190 C120,186 165,170 190,110 C197,60 200,35 205,35 C210,35 213,60 220,110 C245,170 290,186 370,190\" stroke=\"#1f2a37\" stroke-width=\"2.5\" fill=\"none\"/><line x1=\"205\" y1=\"35\" x2=\"205\" y2=\"200\" stroke=\"#e8711a\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><text x=\"205\" y=\"30\" text-anchor=\"middle\" fill=\"#e8711a\" font-weight=\"bold\">n_kr (rezonans)</text><text x=\"97\" y=\"60\" text-anchor=\"middle\" fill=\"#1f2a37\">Guvenli</text><text x=\"97\" y=\"74\" text-anchor=\"middle\" fill=\"#1f2a37\">n &lt; 0,7 n_kr</text><text x=\"205\" y=\"150\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"10\">KACIN</text><text x=\"315\" y=\"60\" text-anchor=\"middle\" fill=\"#1f2a37\">Guvenli</text><text x=\"315\" y=\"74\" text-anchor=\"middle\" fill=\"#1f2a37\">n &gt; 1,3 n_kr</text><text x=\"155\" y=\"214\" text-anchor=\"middle\" fill=\"#1f2a37\">0,7 n_kr</text><text x=\"255\" y=\"214\" text-anchor=\"middle\" fill=\"#1f2a37\">1,3 n_kr</text><text x=\"212\" y=\"230\" text-anchor=\"middle\" fill=\"#1f2a37\">Devir n (dev/dk)</text><text x=\"14\" y=\"110\" fill=\"#1f2a37\" transform=\"rotate(-90 14 110)\" text-anchor=\"middle\">Titresim genligi</text><text x=\"380\" y=\"230\" text-anchor=\"end\" fill=\"#4a90c2\" font-size=\"10\">n_kr=6040 : 4230 / 7850</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir milin 1. kritik devri 4000 dev/dk hesaplandı. 0,7·n_kr kuralına göre sürekli çalışma için hangi devir seçilmelidir?",
+    "options": [
+     "3900 dev/dk",
+     "3500 dev/dk",
+     "2600 dev/dk",
+     "4100 dev/dk"
+    ],
+    "answer": 2,
+    "why": "Güvenli sınır 0,7 × 4000 = 2800 dev/dk'nın altıdır; yalnızca 2600 dev/dk bunu sağlar. 3500 (oran 0,875), 3900 ve 4100 dev/dk kritik devre çok yakındır."
+   }
+  },
+  {
+   "id": "malzeme-listesi-bom",
+   "term": "Malzeme listesi (BOM)",
+   "en": "Bill of Materials (BOM)",
+   "category": "CAD/CAM/CAE",
+   "short": "Malzeme listesi (BOM), bir ürünü oluşturan tüm parça, alt montaj ve hammaddelerin kod, tanım, adet ve ölçü bilgileriyle sıralandığı yapılandırılmış listedir.",
+   "explanation": [
+    "BOM, ürünün 'tarifi'dir: hangi parçadan kaç adet gerektiği, hangi alt montajın içinde olduğu ve her kalemin malzeme/ölçü bilgisi. CAD'de montaj modelinden otomatik üretilir; böylece çizim, satın alma ve imalat aynı kaynaktan beslenir ve elle listeleme hatası azalır.",
+    "İki temel görünüm vardır. Yapısal (Structured/çok seviyeli) BOM montaj ağacını korur: üst montaj, alt montajlar ve içindeki parçalar kademeli görünür, her alt montajın adedi kendi seviyesindedir. Düz (Parts Only/tek seviyeli) BOM ise ağacı düzleştirip aynı parçaları toplar; satın alma için toplam adedi verir.",
+    "Sayısal örnek: bir konveyör ünitesinde 6 braket var; her braket 4 adet M8x25 cıvata, 4 adet M8 somun ve 8 adet M8 rondela ile bağlanıyor. Düz BOM'da cıvata = 6 × 4 = 24 adet, somun = 24 adet, rondela = 6 × 8 = 48 adet görünür. Yapısal BOM'da ise braket satırı 6, her braketin altında cıvata 4, somun 4, rondela 8 görünür.",
+    "BOM'un doğruluğu ürün maliyetini, tedarik süresini ve montaj hatalarını doğrudan etkiler. Eksik bir kalem montaj durdurur; fazla kalem stok maliyeti yaratır. Bu yüzden parça numarası, malzeme, miktar birimi (adet, kg, m) ve revizyon bilgileri tutarlı tutulmalıdır."
+   ],
+   "analogy": "Yemek tarifindeki malzeme listesi gibi: 'altı yumurta, dört bardak un' yazmazsa alışverişe çıkamazsın. Yapısal BOM tarifin bölümlü hali (hamur, krema), düz BOM ise market alışveriş listesidir.",
+   "mnemonic": "BOM = 'Bütün Olan Malzeme'. Boom diye okunur: parçaları toplayıp 'patlatınca' (exploded) ortaya çıkan liste.",
+   "etymology": "İngilizce 'Bill of Materials'. 'Bill' Latince 'bulla' (yazılı belge, mühür) kökünden gelir ve burada 'liste, fatura' anlamındadır; 'materials' malzemeler. Sektörde kısaca BOM (bom) denir.",
+   "example": "Inventor'da 6 braketli konveyör montajını açıp BOM Editor'e girersin; görünümü Structured'dan Parts Only'e çevirince M8x25 cıvata satırında Qty = 24 görürsün. Listeyi Excel'e aktarıp satın almaya gönderirsin; %10 yedekle 24 × 1,1 ≈ 26,4, yani 27 adet (pratikte 30 adet) sipariş edilir.",
+   "confusions": [
+    {
+     "term": "Parça listesi (Parts List)",
+     "diff": "Parts List, teknik resim üzerindeki pozisyon numaralı tablodur; BOM ise modelin veritabanındaki tam listedir ve resimdeki tablo ondan türetilebilir."
+    },
+    {
+     "term": "Kesim listesi (Cut List)",
+     "diff": "Cut List yalnızca profil, sac gibi kesilecek hammaddelerin boy/adet listesidir; BOM bütün satın alınan ve üretilen kalemleri kapsar."
+    },
+    {
+     "term": "Rota / iş emri (Routing)",
+     "diff": "BOM ne ve kaç adet gerektiğini söyler; rota ise bunların hangi tezgahta, hangi sırayla işleneceğini söyler."
+    }
+   ],
+   "related": [
+    "Montaj ağacı (Assembly tree)",
+    "Parça numarası",
+    "Parts List",
+    "Cut List",
+    "PDM/PLM",
+    "ERP/MRP"
+   ],
+   "figure": {
+    "caption": "Aynı ürün iki görünümde: yapısal BOM ağacı korur, düz BOM adetleri toplar (6 × 4 = 24, 6 × 8 = 48).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\"><text x=\"100\" y=\"16\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Yapisal (agac)</text><text x=\"305\" y=\"16\" text-anchor=\"middle\" fill=\"#e8711a\" font-weight=\"bold\">Duz BOM (toplam)</text><rect x=\"30\" y=\"24\" width=\"140\" height=\"28\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"100\" y=\"42\" text-anchor=\"middle\" fill=\"#1f2a37\">Konveyor unitesi (1)</text><line x1=\"100\" y1=\"52\" x2=\"100\" y2=\"68\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"68\" width=\"140\" height=\"28\" fill=\"#4a90c2\" fill-opacity=\"0.2\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"100\" y=\"86\" text-anchor=\"middle\" fill=\"#1f2a37\">Braket x 6</text><line x1=\"100\" y1=\"96\" x2=\"100\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"108\" x2=\"150\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"108\" x2=\"50\" y2=\"124\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"108\" x2=\"100\" y2=\"124\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"108\" x2=\"150\" y2=\"124\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><rect x=\"10\" y=\"124\" width=\"80\" height=\"40\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"50\" y=\"140\" text-anchor=\"middle\" fill=\"#1f2a37\">Civata M8x25</text><text x=\"50\" y=\"156\" text-anchor=\"middle\" fill=\"#e8711a\">4 / braket</text><rect x=\"95\" y=\"124\" width=\"52\" height=\"40\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"121\" y=\"140\" text-anchor=\"middle\" fill=\"#1f2a37\">Somun</text><text x=\"121\" y=\"156\" text-anchor=\"middle\" fill=\"#e8711a\">4</text><rect x=\"152\" y=\"124\" width=\"58\" height=\"40\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"181\" y=\"140\" text-anchor=\"middle\" fill=\"#1f2a37\">Rondela</text><text x=\"181\" y=\"156\" text-anchor=\"middle\" fill=\"#e8711a\">8</text><text x=\"100\" y=\"190\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"10\">Her braket kendi alt listesini tasir</text><line x1=\"215\" y1=\"100\" x2=\"245\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/><defs><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#e8711a\"/></marker></defs><text x=\"230\" y=\"92\" text-anchor=\"middle\" fill=\"#e8711a\" font-size=\"10\">x 6</text><rect x=\"250\" y=\"30\" width=\"140\" height=\"22\" fill=\"#1f2a37\"/><text x=\"262\" y=\"45\" fill=\"#fff\">Kalem</text><text x=\"378\" y=\"45\" text-anchor=\"end\" fill=\"#fff\">Adet</text><rect x=\"250\" y=\"52\" width=\"140\" height=\"22\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"262\" y=\"67\" fill=\"#1f2a37\">Braket</text><text x=\"378\" y=\"67\" text-anchor=\"end\" fill=\"#1f2a37\">6</text><rect x=\"250\" y=\"74\" width=\"140\" height=\"22\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"262\" y=\"89\" fill=\"#1f2a37\">Civata M8x25</text><text x=\"378\" y=\"89\" text-anchor=\"end\" fill=\"#e8711a\" font-weight=\"bold\">24</text><rect x=\"250\" y=\"96\" width=\"140\" height=\"22\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"262\" y=\"111\" fill=\"#1f2a37\">Somun M8</text><text x=\"378\" y=\"111\" text-anchor=\"end\" fill=\"#e8711a\" font-weight=\"bold\">24</text><rect x=\"250\" y=\"118\" width=\"140\" height=\"22\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"262\" y=\"133\" fill=\"#1f2a37\">Rondela M8</text><text x=\"378\" y=\"133\" text-anchor=\"end\" fill=\"#e8711a\" font-weight=\"bold\">48</text><text x=\"320\" y=\"160\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"10\">6 x 4 = 24 ; 6 x 8 = 48</text><text x=\"200\" y=\"222\" text-anchor=\"middle\" fill=\"#4a90c2\" font-size=\"10\">Satin alma ve imalat toplam adedi okur</text></svg>"
+   },
+   "quiz": {
+    "q": "Üst montajda 3 adet alt montaj var; her alt montajda 8 adet M6 cıvata bulunuyor, üst montajda ayrıca 4 adet aynı M6 cıvata var. Parts Only (düz) BOM'da M6 cıvata miktarı kaçtır?",
+    "options": [
+     "12",
+     "24",
+     "32",
+     "28"
+    ],
+    "answer": 3,
+    "why": "Düz BOM adetleri toplar: 3 × 8 = 24 alt montaj cıvatası + 4 üst montaj cıvatası = 28 adet. 12 yalnızca 8+4, 24 yalnızca alt montajlar, 32 ise hatalı toplamdır."
+   }
+  },
+  {
+   "id": "dfa",
+   "term": "DFA",
+   "en": "Design for Assembly (DFA)",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "DFA (montaj için tasarım), ürünü parça sayısını azaltarak ve parçaları kolay, tek yönlü, hatasız takılacak biçimde tasarlama yaklaşımıdır.",
+   "explanation": [
+    "DFA, tasarım aşamasında 'bu ürün nasıl monte edilecek?' sorusunu cevaplamaktır. Montaj maliyetinin büyük kısmı tasarım kararlarıyla belirlendiği için en ucuz iyileştirme masa başında yapılır. En güçlü kural: her parça bir maliyet, bir hata ve bir montaj adımı demektir; mümkünse parçayı ortadan kaldır.",
+    "Boothroyd-Dewhurst yöntemi her parça için üç soru sorar: (1) Diğer parçaya göre hareket ediyor mu? (2) Farklı malzeme olmak zorunda mı? (3) Montaj/sökme için ayrı olmak zorunda mı? Üçüne de 'hayır' ise parça kuramsal olarak gereksizdir. Zorunlu parça sayısına Nmin denir. Montaj verimliliği: E = 3·Nmin / t. Burada 3 s, ideal bir parçanın ortalama montaj süresidir; t ise gerçek toplam montaj süresidir (s).",
+    "Sayısal örnek: Gövde, kapak, 6 vida ve 6 pul olan bir kutuda 14 parça vardır. Nmin = 2 (gövde, kapak), parça başına ortalama 8 s ile t = 112 s olur; E = 3·2/112 = %5,4. Kapak 2 vidayla bağlanır, pullar flanşlı vidayla birleştirilirse 4 parça ve parça başına 6 s ile t = 24 s olur; E = 3·2/24 = %25. Montaj süresi yaklaşık 4,7 kat azalmıştır.",
+    "Diğer temel kurallar: parçalar yalnızca tek yönden (genelde yukarıdan) takılsın; kendi kendini hizalasın (alın pahı, konik uç); yanlış takılması imkânsız olsun (asimetri, poka-yoke); tutması kolay olsun, birbirine dolanmasın. Tolerans burada da önemlidir: Ø10 H7 delik (0/+0,015 mm) ile Ø10 g6 mil (-0,005/-0,014 mm) arasında 0,005–0,029 mm boşluk kalır; 1×45° alın pahı olmadan bu takım robotla veya elle zor takılır."
+   ],
+   "analogy": "Mobilya kolisi: iyi tasarlanmış rafı tek bir Allen anahtarıyla 4 vidada kurarsın; kötü tasarlanmışta 60 farklı vida, 3 farklı anahtar ve yanlış takılabilen paneller vardır. DFA, ilkini tasarlamaktır.",
+   "mnemonic": "D-F-A: 'Daha az parça, Farksız yön (hep yukarıdan), Alt-üst karışmasın' — parçayı azalt, tek yönden tak, yanlış takılamasın.",
+   "etymology": "İngilizce 'Design for Assembly'. 1970-80'lerde Geoffrey Boothroyd ve Peter Dewhurst sistematik yöntemi geliştirdi; 'assembly' Eski Fransızca 'assembler' (bir araya getirmek), o da Latince 'ad + simul' (birlikte) kökünden gelir. Sektörde DFM ile birlikte DFMA olarak anılır.",
+   "example": "Inventor'da 14 parçalı bir sac kutu montajını açıp Bill of Materials'a bakıyorsun: 6 M5 vida + 6 pul var. Kapağı 2 adet flanşlı M5 vida ve gövdede 2 mm'lik kılavuz tırnaklarla bağlayıp 14 parçayı 4'e indiriyorsun. Atölyede montaj süresi 112 s'den 24 s'ye düşüyor.",
+   "confusions": [
+    {
+     "term": "DFM (Design for Manufacturing)",
+     "diff": "DFM tek tek parçanın imal edilebilirliğini, DFA ise parçaların bir araya getirilmesini iyileştirir."
+    },
+    {
+     "term": "Poka-yoke",
+     "diff": "Poka-yoke yanlış montajı engelleyen bir tekniktir; DFA ise bunu da içeren daha geniş bir tasarım yaklaşımıdır."
+    },
+    {
+     "term": "DFMA",
+     "diff": "DFMA, DFM ile DFA'nın birlikte yürütülmesidir; DFA yalnızca montaj tarafıdır."
+    }
+   ],
+   "related": [
+    "DFM (imalata uygun tasarım)",
+    "Poka-yoke",
+    "Boşluklu geçme (H7/g6)",
+    "Alın pahı",
+    "Tolerans zinciri"
+   ],
+   "figure": {
+    "caption": "Aynı kutu: 14 parçalı tasarım (E=%5,4) ile 4 parçalı DFA tasarımı (E=%25).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"100\" y=\"20\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">ÖNCE: 14 parça</text>\n<text x=\"300\" y=\"20\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">SONRA: 4 parça</text>\n<rect x=\"40\" y=\"130\" width=\"120\" height=\"50\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"40\" y=\"100\" width=\"120\" height=\"14\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<g stroke=\"#1f2a37\" fill=\"#e8711a\"><rect x=\"48\" y=\"50\" width=\"8\" height=\"30\"/><rect x=\"72\" y=\"50\" width=\"8\" height=\"30\"/><rect x=\"96\" y=\"50\" width=\"8\" height=\"30\"/><rect x=\"120\" y=\"50\" width=\"8\" height=\"30\"/><rect x=\"144\" y=\"50\" width=\"8\" height=\"30\"/></g>\n<text x=\"100\" y=\"200\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">gövde + kapak + 6 vida + 6 pul</text>\n<text x=\"100\" y=\"216\" font-size=\"11\" text-anchor=\"middle\" fill=\"#e8711a\">t = 112 s, E = %5,4</text>\n<line x1=\"180\" y1=\"120\" x2=\"220\" y2=\"120\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<rect x=\"240\" y=\"130\" width=\"120\" height=\"50\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"240\" y=\"100\" width=\"120\" height=\"14\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<g stroke=\"#1f2a37\" fill=\"#e8711a\"><rect x=\"256\" y=\"50\" width=\"8\" height=\"30\"/><rect x=\"336\" y=\"50\" width=\"8\" height=\"30\"/></g>\n<text x=\"300\" y=\"200\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">gövde + kapak + 2 vida</text>\n<text x=\"300\" y=\"216\" font-size=\"11\" text-anchor=\"middle\" fill=\"#e8711a\">t = 24 s, E = %25</text>\n<text x=\"200\" y=\"236\" font-size=\"10\" text-anchor=\"middle\" fill=\"#4a90c2\">E = 3·Nmin / t</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bir üründe 10 parça var, Boothroyd-Dewhurst'e göre kuramsal en az parça sayısı Nmin = 4, toplam montaj süresi 60 s. Montaj verimliliği E = 3·Nmin/t kaçtır?",
+    "options": [
+     "%6,7",
+     "%20",
+     "%40",
+     "%66,7"
+    ],
+    "answer": 1,
+    "why": "E = 3·4/60 = 12/60 = 0,20 yani %20. Diğer şıklar Nmin ya da 3 s sabiti yanlış kullanılarak çıkar."
+   }
+  },
+  {
+   "id": "su-jeti-ile-kesme",
+   "term": "Su jeti ile kesme",
+   "en": "Waterjet cutting",
+   "category": "İmalat teknikleri",
+   "short": "Su jeti ile kesme, yaklaşık 300-600 MPa basınca çıkarılmış suyun (genellikle içine granat gibi aşındırıcı katılarak) ince bir jet halinde malzemeyi ısıtmadan aşındırarak kesmesidir.",
+   "explanation": [
+    "Yüksek basınç pompası suyu 300-600 MPa (3000-6000 bar) basınca çıkarır. Su, yaklaşık 0,1-0,4 mm çaplı bir elmas/safir deliğinden (orifis) geçerek çok yüksek hızlı bir jete dönüşür. Bernoulli ile ideal hız v = √(2p/ρ) olur; p = 400 MPa = 4×10⁸ Pa ve ρ = 1000 kg/m³ için v = √(8×10⁵) ≈ 894 m/s'dir (gerçekte daha düşüktür).",
+    "Saf su jeti yumuşak malzemeleri (köpük, kauçuk, gıda) keser. Metal, taş, cam ve kompozit için karışım tüpünde jete yaklaşık 80 mesh granat kumu karıştırılır; kesmeyi asıl yapan aşındırıcı tanelerdir. Karışım tüpü çapı genelde 0,76-1,0 mm olduğundan kesik genişliği (kerf) yaklaşık 1 mm olur.",
+    "Debi örneği: 0,25 mm orifis alanı A = π/4·0,25² = 0,049 mm². Q = A·v = 0,049×10⁻⁶ m² × 894 m/s = 4,4×10⁻⁵ m³/s ≈ 2,6 L/dak (ideal); debi katsayısı Cd ≈ 0,7 ile yaklaşık 1,8 L/dak. Yani su tüketimi düşüktür.",
+    "En büyük avantaj ısıdan etkilenmiş bölgenin (ITAB) olmamasıdır: sertleşme, çarpılma, renk değişimi yoktur; titanyum, alüminyum, taş, cam ve kompozit aynı makinede kesilir. Dezavantaj: jet çıkışta açılır, kesik yüzeyi V biçimli (taper) olur; tipik tolerans ±0,1 mm civarındadır ve kesme hızı lazerden düşüktür. Örnek: 20 mm kalın çelikte 60 mm/dak hızla 400 mm'lik çevre yaklaşık 400/60 ≈ 6,7 dak sürer (hız malzemeye ve kalite sınıfına göre değişir)."
+   ],
+   "analogy": "Çok ince, çok hızlı bir kumlama tabancası: odaklanmış, suyla taşınan kum bir çizgi boyunca malzemeyi aşındırarak ilerler. Isı yok, sadece aşınma var.",
+   "mnemonic": "SU-Jeti: 'Soğuk kesim, Uzak ısıdan' — su soğuk taşır, malzemeyi yakmaz; jet çıkışta açılır (taper) diye alt yüzü kontrol et.",
+   "etymology": "İngilizce 'waterjet' (water + jet); 'jet' Fransızca 'jeter' (fırlatmak) kökünden gelir. Saf su jeti 1970'lerde, aşındırıcılı su jeti ise 1980'lerde sanayide yaygınlaştı; sektörde 'AWJ' (abrasive water jet) denir.",
+   "example": "Inventor'da 25 mm kalın bir alüminyum flanşın DXF'ini hazırlıyorsun: dış Ø300 mm, 8 adet Ø12 mm delik. Su jeti ısı etkisi olmadığı için çarpılma yaratmaz. Hassas deliklerde (Ø12 H7) önce Ø11 mm kesip sonra raybalamak gerekir; çünkü jet deliği konik bırakır ve toleransı ±0,1 mm civarındadır. Başlangıç delmesi (pierce) parça dışında yapılmalıdır.",
+   "confusions": [
+    {
+     "term": "Lazer kesme",
+     "diff": "Lazer ışıkla eriterek keser ve ısıl bölge bırakır; su jeti soğuk aşındırmadır, kalın ve yansıtıcı malzemelerde de çalışır."
+    },
+    {
+     "term": "Plazma kesme",
+     "diff": "Plazma iletken metalleri ark ile eritir (ısı etkili); su jeti iletkenlik gerektirmez ve ısıtmaz."
+    },
+    {
+     "term": "Tel erozyon (EDM)",
+     "diff": "Tel erozyon elektrik kıvılcımıyla yalnızca iletken malzemeyi yüksek hassasiyetle keser; su jeti daha hızlı ama daha az hassastır."
+    }
+   ],
+   "related": [
+    "Lazer kesme",
+    "Plazma kesme",
+    "Tel erozyon",
+    "Taper (konik kesik)",
+    "ITAB (ısıdan etkilenmiş bölge)"
+   ],
+   "figure": {
+    "caption": "Aşındırıcılı su jeti kesiti: nozuldan çıkan jet kerf oluşturur, çıkışta açılarak V biçimli (taper) yüzey bırakır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"200\" y=\"18\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Aşındırıcılı su jeti kesimi (kesit)</text>\n<rect x=\"170\" y=\"30\" width=\"60\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"200\" y=\"49\" font-size=\"10\" text-anchor=\"middle\" fill=\"#ffffff\">Nozul</text>\n<text x=\"240\" y=\"45\" font-size=\"10\" fill=\"#1f2a37\">Su 400 MPa + granat</text>\n<polygon points=\"196,60 204,60 203,100 197,100\" fill=\"#4a90c2\"/>\n<rect x=\"60\" y=\"100\" width=\"100\" height=\"60\" fill=\"#d0d5db\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"240\" y=\"100\" width=\"100\" height=\"60\" fill=\"#d0d5db\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<polygon points=\"160,100 240,100 232,160 168,160\" fill=\"#ffffff\" stroke=\"#e8711a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n<text x=\"200\" y=\"135\" font-size=\"10\" text-anchor=\"middle\" fill=\"#e8711a\">kerf ≈ 1 mm</text>\n<line x1=\"200\" y1=\"105\" x2=\"200\" y2=\"156\" stroke=\"#4a90c2\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"110\" y=\"180\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">Parça (ısıdan etkilenmez)</text>\n<text x=\"290\" y=\"180\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">Hurda</text>\n<text x=\"200\" y=\"205\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">Jet çıkışta açılır: üst geniş, alt dar (taper)</text>\n<text x=\"200\" y=\"225\" font-size=\"10\" text-anchor=\"middle\" fill=\"#4a90c2\">v = √(2p/ρ) ≈ 894 m/s (ideal)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Su jeti ile kesilen kalın bir parçadaki Ø20 H7 deliğin tüm boyunca dar toleransta olması gerekiyor. Jet çıkışta açıldığı için delik konik çıkıyor. En uygun çözüm hangisidir?",
+    "options": [
+     "Basıncı 600 MPa'dan 100 MPa'ya düşürmek",
+     "Deliği Ø20 H7 olarak çizmek ve hiç işlem yapmamak",
+     "Deliği küçük keserek sonradan raybalamak veya eğilebilir kafayla taper'ı telafi etmek",
+     "Aşındırıcıyı çıkarıp saf su kullanmak"
+    ],
+    "answer": 2,
+    "why": "Taper, jetin çıkışta açılmasından kaynaklanır. Hassas delikler ya payla kesilip rayba/tornada bitirilir ya da 5 eksenli eğilebilir kafa ile taper telafi edilir. Basıncı düşürmek kesimi bozar, saf su metali kesmez."
+   }
+  },
+  {
+   "id": "conta",
+   "term": "Conta",
+   "en": "Gasket",
+   "category": "Makine elemanları",
+   "short": "Conta, birbirine cıvatalarla sıkılan iki durgun yüzey arasındaki boşluğu doldurup sıvı veya gaz sızıntısını önleyen, sıkışarak sızdırmazlık sağlayan ince elemandır.",
+   "explanation": [
+    "Conta, iki parçanın (flanş, kapak, karter) birleşme yüzeyleri arasına konur. Yüzeyler işlenmiş de olsa mikroskobik pürüzler içerir; sıkıldığında conta bu pürüzlere akarak boşlukları kapatır. Hareketli yüzeyler için kullanılan salmastra, keçe ve O-ring ile karıştırılmamalıdır; conta durgun (statik) birleşimdedir.",
+    "Sızdırmazlık için cıvata kuvvetinin conta yüzeyinde yeterli ama aşırı olmayan bir basınç yaratması gerekir: σ = F / A (F: toplam cıvata kuvveti [N], A: conta alanı [mm²], σ: [MPa = N/mm²]). Çok az basınç sızdırır, çok fazla ise contayı ezer veya keser.",
+    "Sayısal örnek: dış çapı 120 mm, iç çapı 100 mm halka conta için A = π/4·(120² − 100²) = π/4·4400 ≈ 3456 mm². 4 cıvata, her biri 20 kN ise toplam F = 80 kN = 80 000 N; σ = 80 000 / 3456 ≈ 23 MPa. Bu değer, kullanılan conta malzemesinin üretici tarafından verilen sınırları içinde kalmalıdır.",
+    "Malzeme seçimi akışkana ve sıcaklığa göre yapılır: kâğıt/fiber ve kauçuk (düşük basınç), grafit ve spiral sargılı (yüksek sıcaklık/basınç), metal conta (çok yüksek basınç)."
+   ],
+   "analogy": "Konserve kavanozunun lastik halkası gibi: kapak sıkılınca lastik ezilir, kapakla cam arasındaki görünmez boşluğu doldurur ve hava girmez.",
+   "mnemonic": "CONTA: iki yüzeyin arasına konan 'ezilen yastık'. Sızıntı 'ConTA' kalsın: ezilince boşluk kapanır.",
+   "etymology": "Türkçede 'conta' sözcüğü Fransızca 'joint' ile birlikte kullanılan teknik bir terimdir (kesin kökeni tartışmalıdır); Almanca karşılığı 'Dichtung', İngilizcesi 'gasket'tir.",
+   "example": "DN100 flanşta 2,0 mm kalınlığında fiber conta kullanıyorsun; 4 adet M12 cıvata sıktıktan sonra conta 1,6 mm'ye düşüyor (%20 sıkışma). Inventor'da conta kalınlığını 2,0 mm modelleyip montaj sonrası aralığı 1,6 mm kabul ederek cıvata boyunu ve flanş aralığını kontrol edersin.",
+   "confusions": [
+    {
+     "term": "O-ring",
+     "diff": "O-ring yuvaya oturan yuvarlak kesitli elastomer halkadır; conta ise iki düz yüzey arasında ezilen düz levhadır."
+    },
+    {
+     "term": "Salmastra",
+     "diff": "Salmastra mil gibi dönen/kayan parçanın etrafında sızdırmazlık sağlar; conta durgun yüzeyler içindir."
+    },
+    {
+     "term": "Keçe (radyal mil keçesi)",
+     "diff": "Keçe dönen mil ile gövde arasını tek dudakla sızdırmaz yapar; conta flanş yüzeyleri arasındadır."
+    }
+   ],
+   "related": [
+    "Flanş",
+    "Cıvata ön gerilmesi",
+    "O-ring",
+    "Yüzey pürüzlülüğü"
+   ],
+   "figure": {
+    "caption": "Conta sıkılmadan önce 2,0 mm, cıvata kuvvetiyle sıkıldıktan sonra 1,6 mm kalınlığa ezilir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<text x=\"100\" y=\"18\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Önce (cıvata gevşek)</text>\n<text x=\"300\" y=\"18\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Sonra (sıkılmış)</text>\n<rect x=\"30\" y=\"40\" width=\"140\" height=\"40\" fill=\"#dfe6ee\" stroke=\"#1f2a37\"/>\n<rect x=\"30\" y=\"122\" width=\"140\" height=\"40\" fill=\"#dfe6ee\" stroke=\"#1f2a37\"/>\n<rect x=\"30\" y=\"80\" width=\"140\" height=\"42\" fill=\"#e8711a\" fill-opacity=\"0.35\" stroke=\"#e8711a\"/>\n<text x=\"100\" y=\"105\" text-anchor=\"middle\" fill=\"#1f2a37\">Conta 2,0 mm</text>\n<line x1=\"185\" y1=\"80\" x2=\"185\" y2=\"122\" stroke=\"#1f2a37\"/><text x=\"190\" y=\"104\" fill=\"#1f2a37\">2,0</text>\n<rect x=\"230\" y=\"40\" width=\"140\" height=\"40\" fill=\"#dfe6ee\" stroke=\"#1f2a37\"/>\n<rect x=\"230\" y=\"114\" width=\"140\" height=\"40\" fill=\"#dfe6ee\" stroke=\"#1f2a37\"/>\n<rect x=\"230\" y=\"80\" width=\"140\" height=\"34\" fill=\"#e8711a\" fill-opacity=\"0.6\" stroke=\"#e8711a\"/>\n<text x=\"300\" y=\"101\" text-anchor=\"middle\" fill=\"#1f2a37\">Conta 1,6 mm</text>\n<line x1=\"300\" y1=\"22\" x2=\"300\" y2=\"38\" stroke=\"#4a90c2\" stroke-width=\"2\"/><polygon points=\"295,34 305,34 300,40\" fill=\"#4a90c2\"/>\n<line x1=\"300\" y1=\"196\" x2=\"300\" y2=\"156\" stroke=\"#4a90c2\" stroke-width=\"2\"/><polygon points=\"295,160 305,160 300,154\" fill=\"#4a90c2\"/>\n<text x=\"300\" y=\"212\" text-anchor=\"middle\" fill=\"#4a90c2\">Cıvata kuvveti F</text>\n<text x=\"200\" y=\"232\" text-anchor=\"middle\" fill=\"#1f2a37\">Sıkma: 2,0 → 1,6 mm = %20 sıkışma; conta yüzey pürüzünü doldurur</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Halka conta alanı 3456 mm², 4 cıvatanın her biri 20 kN ön gerilme veriyor. Conta yüzey basıncı yaklaşık kaç MPa'dır?",
+    "options": [
+     "≈ 2,3 MPa",
+     "≈ 230 MPa",
+     "≈ 23 MPa",
+     "≈ 2300 MPa"
+    ],
+    "answer": 2,
+    "why": "Toplam kuvvet 4×20 = 80 kN = 80 000 N; σ = 80 000 / 3456 ≈ 23 N/mm² = 23 MPa."
+   }
+  },
+  {
+   "id": "takim-celigi-1-2379",
+   "term": "Takım çeliği 1.2379",
+   "en": "Tool steel 1.2379 (X153CrMoV12, AISI D2)",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "1.2379, yaklaşık %1,55 karbon ve %12 krom içeren, sertleştirilince çok aşınma dirençli olan yüksek alaşımlı soğuk iş takım çeliğidir (X153CrMoV12, AISI D2).",
+   "explanation": [
+    "1.2379, kesme, delme ve şekil verme kalıplarında (zımba, matris, bıçak) kullanılan soğuk iş takım çeliğidir. Kimyasal bileşimi yaklaşık: C %1,55; Cr %12; Mo %0,8; V %0,9. Yüksek karbon ve krom, sert krom karbürler oluşturur; aşınma direnci buradan gelir.",
+    "Isıl işlem: yaklaşık 1020-1040 °C'de östenitlenir, havada (veya yağda) soğutulur, ardından genellikle iki kez menevişlenir (temper). 180-200 °C'de menevişle yaklaşık 58-62 HRC sertlik elde edilir; kaplama veya nitrürleme gerekiyorsa yüksek sıcaklıkta (~500-520 °C) menevişlenir.",
+    "Sayısal örnek: yoğunluk yaklaşık 7,7 g/cm³ olduğundan 100×50×20 mm blok için hacim 100 000 mm³ = 100 cm³; kütle ≈ 100 × 7,7 = 770 g. Isıl işlemde küçük boyut değişimi olduğundan, işlenecek parçaya taşlama payı bırakılır.",
+    "Sınırı: çok yüksek aşınma direnci karşılığında tokluğu düşüktür ve işlenmesi zordur; darbeli, ince kesitli parçalarda çatlama riski vardır. Sıcak işte kullanılmaz."
+   ],
+   "analogy": "Çok sert ama kırılgan bir cam seramik bıçak gibi: kesme kenarı uzun süre keskin kalır, ama yan tarafa vurursan kırılır.",
+   "mnemonic": "D2 = 'Dayanıklı' + 2 kat sert: %12 krom ve %1,55 karbon, 12'de 1,5'u hatırla: 1.2379 = D2 = X153CrMoV12.",
+   "etymology": "'1.2379' Alman Werkstoffnummer (malzeme numarası) sistemidir: 1 = çelik, .2xxx = alaşımlı takım çelikleri grubu. Kısa adı X153CrMoV12: X = yüksek alaşımlı, 153 = karbonun yüzde 100 katı (%1,53), sonrası alaşım elementleri. AISI/ASTM adı D2'dir (D = die, kalıp).",
+   "example": "3 mm kalınlıkta paslanmaz sac için zımba-matris takımı tasarlıyorsun: matris 1.2379, 60 HRC. Inventor'da matris bloğunu 100×50×20 mm modeller, ısıl işlem sonrası taşlama için 0,3 mm pay bırakır, çiziminde malzeme alanına '1.2379, 58-60 HRC' yazarsın.",
+   "confusions": [
+    {
+     "term": "1.2344 (H13)",
+     "diff": "1.2344 sıcak iş çeliğidir (%5 Cr), tok ve sıcaklığa dayanıklıdır; 1.2379 soğuk iş çeliğidir, aşınma direnci yüksektir ama daha kırılgandır."
+    },
+    {
+     "term": "1.2842 (O2)",
+     "diff": "1.2842 yağda sertleşen, daha ucuz ve düşük kromlu çeliktir; 1.2379'un aşınma direncine ulaşamaz."
+    },
+    {
+     "term": "1.2363 (A2)",
+     "diff": "1.2363 %5 Cr'lu havada sertleşen çeliktir; 1.2379'a göre daha tok, daha az aşınma dirençlidir."
+    }
+   ],
+   "related": [
+    "Menevişleme",
+    "Sertlik (HRC)",
+    "Soğuk iş takım çeliği",
+    "Zımba ve matris"
+   ],
+   "figure": {
+    "caption": "1.2379 ısıl işlem döngüsü: ~1030 °C östenitleme, havada soğuma, iki kez ~200 °C menevişleme; sonuç 58-62 HRC.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<line x1=\"50\" y1=\"200\" x2=\"380\" y2=\"200\" stroke=\"#1f2a37\"/><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"30\" stroke=\"#1f2a37\"/>\n<text x=\"215\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">Zaman →</text>\n<text x=\"12\" y=\"120\" fill=\"#1f2a37\" transform=\"rotate(-90 12 120)\">Sıcaklık (°C)</text>\n<text x=\"46\" y=\"204\" text-anchor=\"end\" fill=\"#1f2a37\">20</text>\n<text x=\"46\" y=\"54\" text-anchor=\"end\" fill=\"#1f2a37\">1030</text>\n<text x=\"46\" y=\"154\" text-anchor=\"end\" fill=\"#1f2a37\">200</text>\n<path d=\"M50 200 L120 54 L190 54 L215 200 L225 200 L245 152 L275 152 L295 200 L305 200 L325 152 L355 152 L375 200\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2.5\"/>\n<text x=\"155\" y=\"46\" text-anchor=\"middle\" fill=\"#1f2a37\">Östenitleme ~1030 °C</text>\n<text x=\"230\" y=\"120\" fill=\"#4a90c2\">Hava ile soğuma</text>\n<text x=\"260\" y=\"145\" text-anchor=\"middle\" fill=\"#1f2a37\">Temper 1</text>\n<text x=\"340\" y=\"145\" text-anchor=\"middle\" fill=\"#1f2a37\">Temper 2</text>\n<text x=\"215\" y=\"80\" fill=\"#1f2a37\">Sonuç: 58-62 HRC</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Kalın sacı soğuk kesen, çok yüksek aşınma direnci isteyen bir zımba için aşağıdakilerden hangisi en uygundur?",
+    "options": [
+     "1.2344 (H13) sıcak iş çeliği",
+     "1.2379 sertleştirilmiş, ~60 HRC",
+     "S235 yapı çeliği, sertleştirilmeden",
+     "Alüminyum 6082"
+    ],
+    "answer": 1,
+    "why": "1.2379, %12 Cr ve %1,55 C ile çok sert krom karbürler içerir; sertleştirilince 58-62 HRC ve yüksek aşınma direnci sağlar. H13 sıcak iş içindir, S235 ve alüminyum sertleştirilemez veya yeterince sert değildir."
+   }
+  }
+ ]
+}
