@@ -1,0 +1,319 @@
+{
+ "date": "2026-12-03",
+ "generated_at": "2026-12-02T22:40:03+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "step-motor",
+   "term": "Step motor",
+   "en": "Stepper motor",
+   "category": "Tahrik ve hareket",
+   "short": "Step motor, her kontrol darbesinde rotorunu sabit bir açı (ör. 1,8°) döndüren, konumu geri besleme olmadan sayılan darbeyle belirleyen elektrik motorudur.",
+   "explanation": [
+    "Step motor sürekli dönmek yerine adım adım ilerler. Sürücü (driver) bir darbe gönderdiğinde sargılardaki akım yön değiştirir ve rotor bir sonraki mıknatıs kutbuna kilitlenir. Yaygın motorlarda adım açısı 1,8°'dir; yani tam tur 360° / 1,8° = 200 adımdır.",
+    "Konum, gönderilen darbe sayısıyla; hız ise darbe frekansıyla belirlenir. Örnek: 600 dev/dk = 10 dev/s ise 10 × 200 = 2000 adım/s (2 kHz) gerekir. Sürücüde 16 mikro adım (microstepping) seçilirse tur başına 200 × 16 = 3200 darbe olur ve adım 0,1125°'ye iner.",
+    "Vidalı mille birleşince çözünürlük hesaplanır: hatve 5 mm ise tam adımda 5 mm / 200 = 0,025 mm/adım yol alınır. Moment birimi N·m'dir (ör. 1,2 N·m tutma momenti); moment hız arttıkça düşer.",
+    "Sınırı: açık çevrimde çalışır. Yük momenti motorun momentini aşarsa adım kaçar ve kontrol bunu fark etmez. Hassas ve yüklü işte enkoderli (kapalı çevrim) sistem ya da servo tercih edilir."
+   ],
+   "analogy": "Merdiven çıkmak gibi: her darbe bir basamak. Basamakları saydığın sürece nerede olduğunu bilirsin; ama bir basamağı atlarsan (adım kaçırma) fark etmezsin.",
+   "mnemonic": "STEP = ayak adımı: bir darbe, bir adım. 200 adım = 1 tur (1,8° x 200 = 360°).",
+   "etymology": "İngilizce 'step' (adım) + 'motor'. Latince 'motor' (hareket ettiren) kökünden. Adım adım döndüğü için bu adı alır.",
+   "example": "Küçük bir CNC eksenini düşün: 5 mm hatveli vidalı mil, 1,8°'lik step motor, 16 mikro adım. Tur başına 3200 darbe gelir; 5 / 3200 = 0,0016 mm/darbe teorik çözünürlük. 100 mm gitmek için 100 / 5 × 3200 = 64 000 darbe gönderilir.",
+   "confusions": [
+    {
+     "term": "Servo motor",
+     "diff": "Servo enkoderle konumu geri besler ve hatayı düzeltir; step motor genelde geri besleme olmadan darbe sayar."
+    },
+    {
+     "term": "Fırçasız DC (BLDC) motor",
+     "diff": "BLDC sürekli ve akıcı döner, adım-adım konumlama için tasarlanmamıştır; step motor çok kutuplu olup duruşta bile konumda tutar."
+    }
+   ],
+   "related": [
+    "Servo motor",
+    "Enkoder",
+    "Vidalı mil",
+    "Mikro adım (microstepping)"
+   ],
+   "figure": {
+    "caption": "Sürücüden gelen her darbe rotoru 1,8° döndürür; 200 adım bir tur eder.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"200\" y=\"20\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Step motor: 1 darbe = 1 adim = 1,8°</text>\n<circle cx=\"110\" cy=\"125\" r=\"70\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"110\" cy=\"125\" r=\"22\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<line x1=\"110\" y1=\"125\" x2=\"110\" y2=\"62\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<line x1=\"110\" y1=\"125\" x2=\"147\" y2=\"66\" stroke=\"#e8711a\" stroke-width=\"3\" stroke-dasharray=\"4 3\"/>\n<path d=\"M118,85 A42,42 0 0 1 135,92\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"150\" y=\"88\" fill=\"#e8711a\">1,8°</text>\n<text x=\"110\" y=\"215\" text-anchor=\"middle\" fill=\"#1f2a37\">Rotor (200 adim = 360°)</text>\n<rect x=\"230\" y=\"50\" width=\"150\" height=\"26\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"305\" y=\"68\" text-anchor=\"middle\" fill=\"#1f2a37\">Surucu: darbe + yon</text>\n<line x1=\"305\" y1=\"76\" x2=\"305\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<rect x=\"230\" y=\"102\" width=\"150\" height=\"26\" fill=\"#fff\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"305\" y=\"120\" text-anchor=\"middle\" fill=\"#1f2a37\">Sargi akimi (A, B)</text>\n<line x1=\"305\" y1=\"128\" x2=\"305\" y2=\"152\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<rect x=\"230\" y=\"154\" width=\"150\" height=\"26\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"305\" y=\"172\" text-anchor=\"middle\" fill=\"#1f2a37\">Rotor 1,8° doner</text>\n<text x=\"305\" y=\"205\" text-anchor=\"middle\" fill=\"#1f2a37\">Geri besleme yok (acik cevrim)</text></svg>"
+   },
+   "quiz": {
+    "q": "1,8°'lik step motor 5 mm hatveli vidalı milde tam adımla çalışıyor. 40 mm ilerlemek için kaç darbe gerekir?",
+    "options": [
+     "800",
+     "1000",
+     "1600",
+     "8000"
+    ],
+    "answer": 2,
+    "why": "Tur başına 200 adım ve 5 mm yol var; 40 mm = 8 tur = 8 × 200 = 1600 darbe."
+   }
+  },
+  {
+   "id": "cakisma-kontrolu-interference",
+   "term": "Çakışma kontrolü (interference)",
+   "en": "Interference check",
+   "category": "CAD/CAM/CAE",
+   "short": "Çakışma kontrolü, bir montajdaki parçaların aynı hacmi kaplayıp kaplamadığını, yani birbirinin içine girip girmediğini bulan CAD analizidir.",
+   "explanation": [
+    "Gerçekte iki katı cisim aynı yerde olamaz. CAD'de ise parçalar ayrı modellendiği için yanlış ölçü ya da hatalı konumlama yüzünden iç içe geçebilirler. Çakışma kontrolü bu ortak hacmi hesaplar ve gösterir.",
+    "Inventor'da Assemble (Montaj) sekmesinde Analyze Interference ile çalıştırılır. Parça setlerini seçersiniz; sonuçta çakışan hacim (mm³) ve çakışan bölge listelenir. Örnek: Ø20 mm mil Ø19,98 mm deliğe girerse çap farkı 0,02 mm, yani 0,01 mm'lik halka kalınlığında bir çakışma çıkar.",
+    "Her çakışma hata değildir. Preste geçme gibi bilinçli sıkı geçmelerde çakışma tasarım gereğidir. Örnek: Ø20 H7/p6 geçmede delik +0,021/0 mm, mil +0,035/+0,022 mm; en az sıkılık 0,022 − 0,021 = 0,001 mm, en çok sıkılık 0,035 mm olur. Burada kontrolün çakışma göstermesi beklenir.",
+    "Kontrol statik konumu inceler; hareket sırasında çarpışma için hareket/kontakt analizi gerekir. Cıvata-delik, kapak-gövde, boru-sac geçişi gibi yerlerde imalattan önce yapmak pahalı hurdayı önler."
+   ],
+   "analogy": "Valizi dolaba koymak gibi: iki eşya aynı yeri kaplıyorsa biri sığmıyordur. Kontrol, 'burada ikisi birden duruyor' uyarısını verir.",
+   "mnemonic": "Inter-FERE: araya (inter) karışmak. İki parça birbirinin işine karışıyorsa interference vardır.",
+   "etymology": "İngilizce 'interference' < Fransızca 'entreferir' (birbirine vurmak); Latince inter (arasında) + ferire (vurmak). Makinede 'sıkı geçme' de bu sözcükle anılır.",
+   "example": "Bir yatak yuvası Ø52 mm, rulman dış çapı Ø52,05 mm modellenmiş. Analiz 0,05 mm çakışma bildirir. Bilinçli preste geçme değilse yuva toleransı (ör. Ø52 H7) ya da rulman ölçüsü düzeltilir; aksi halde atölyede rulman girmez.",
+   "confusions": [
+    {
+     "term": "Çarpışma (collision) algılama",
+     "diff": "Çarpışma hareket sırasında temas anını yakalar; çakışma kontrolü montajın durağan haldeki ortak hacmine bakar."
+    },
+    {
+     "term": "Boşluk (clearance)",
+     "diff": "Boşlukta parçalar arasında aralık vardır (+), çakışmada ortak hacim vardır (−)."
+    }
+   ],
+   "related": [
+    "Geçme toleransı (H7/p6)",
+    "Montaj kısıtı",
+    "Boşluklu geçme",
+    "Hareket simülasyonu"
+   ],
+   "figure": {
+    "caption": "Mil deliğe sığmıyorsa kırmızı halka çakışan hacmi gösterir; boşluklu geçme ile karşılaştırma.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><text x=\"200\" y=\"20\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Cakisma kontrolu: mil Ø20 / delik Ø19,98</text>\n<text x=\"100\" y=\"45\" text-anchor=\"middle\" fill=\"#1f2a37\">Delik (parca A)</text>\n<rect x=\"30\" y=\"55\" width=\"140\" height=\"130\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"100\" cy=\"120\" r=\"48\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"100\" cy=\"120\" r=\"50\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"100\" y=\"124\" text-anchor=\"middle\" fill=\"#1f2a37\">Mil</text>\n<text x=\"100\" y=\"205\" text-anchor=\"middle\" fill=\"#e8711a\">Kirmizi halka = ortusen hacim</text>\n<text x=\"300\" y=\"45\" text-anchor=\"middle\" fill=\"#1f2a37\">Karsilastirma</text>\n<rect x=\"230\" y=\"60\" width=\"140\" height=\"50\" fill=\"#fff\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<text x=\"300\" y=\"80\" text-anchor=\"middle\" fill=\"#1f2a37\">Bosluk (+)</text><text x=\"300\" y=\"98\" text-anchor=\"middle\" fill=\"#1f2a37\">Mil Ø19,95 / delik Ø20</text>\n<rect x=\"230\" y=\"125\" width=\"140\" height=\"50\" fill=\"#fff\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"300\" y=\"145\" text-anchor=\"middle\" fill=\"#1f2a37\">Gecme / cakisma (-)</text><text x=\"300\" y=\"163\" text-anchor=\"middle\" fill=\"#1f2a37\">Mil Ø20 / delik Ø19,98</text>\n<text x=\"300\" y=\"205\" text-anchor=\"middle\" fill=\"#1f2a37\">Preste gecme: bilincli cakisma</text></svg>"
+   },
+   "quiz": {
+    "q": "Ø20 H7/p6 preste geçmede Inventor çakışma gösteriyor. En doğru yorum hangisidir?",
+    "options": [
+     "Model hatalıdır, mutlaka düzeltilmelidir",
+     "Bilinçli sıkılık olduğu için beklenen bir sonuçtur",
+     "Parçalar arasında boşluk vardır",
+     "Analiz yalnızca hareketli parçalarda çalışır"
+    ],
+    "answer": 1,
+    "why": "p6 mil deliğe göre 0,001–0,035 mm sıkılık verir; bu bilinçli çakışmadır, hata değil."
+   }
+  },
+  {
+   "id": "talas-derinligi",
+   "term": "Talaş derinliği",
+   "en": "Depth of cut (ap)",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "Talaş derinliği (ap), kesici takımın bir pasoda iş parçası yüzeyinden kesmeye daldığı kalınlıktır; tornalamada işlenmemiş ile işlenmiş yüzey arasındaki radyal mesafe, yani çap farkının yarısıdır.",
+   "explanation": [
+    "Talaş derinliği, bir pasoda malzemenin ne kadar kalın bir katmanının kesileceğini söyler. Birimi mm'dir ve genellikle ap sembolüyle gösterilir. Tornalamada ap, ham çap ile işlenmiş çap farkının yarısıdır: ap = (D1 − D2) / 2. Çünkü kesici iş parçasının bir yanından girer ve çap iki yandan küçülür.",
+    "Frezelemede ap eksen yönündeki kesme derinliğidir (takımın Z'de ne kadar daldığı). Takımın yanal olarak ne kadar bindiği ise ae (radyal kesme genişliği) diye ayrı bir değerdir. İki değer çoğu zaman karıştırılır.",
+    "Talaş derinliği, ilerleme (f) ve kesme hızı (vc) ile birlikte talaş kaldırma hacmini belirler: Q = ap · f · vc. Kesme kuvveti yaklaşık olarak ap ile doğru orantılı artar: Fc = kc · ap · f. Yani ap iki katına çıkarsa kuvvet ve güç ihtiyacı da yaklaşık iki katına çıkar. Bu yüzden kaba işlemede ap büyük, finişte küçük seçilir.",
+    "Sayısal örnek: Ø60 mm çelik mil Ø56 mm'ye tek pasoda tornalanıyor: ap = (60 − 56) / 2 = 2 mm. vc = 200 m/min ve f = 0,25 mm/dev ise devir n = 1000 · 200 / (π · 60) ≈ 1061 dev/dk, Q = 2 · 0,25 · 200 = 100 cm³/min olur. kc ≈ 2000 N/mm² alınırsa Fc = 2000 · 2 · 0,25 = 1000 N bulunur."
+   ],
+   "analogy": "Havuç soyarken soyacağın kabuğun kalınlığıdır: ince soyarsan çok geçiş gerekir, kalın soyarsan bıçağı zorlarsın ve elin yorulur.",
+   "mnemonic": "ap = 'a-pas': bir paso'da alınan kalınlık. Çap değil yarıçap farkı: 'çapın yarısı' diye hatırla.",
+   "etymology": "Sembol İngilizce 'axial depth of cut' veya 'back engagement' ifadesinden gelir (ISO 3002: ap, 'a' = kesme derinliği, 'p' = passive/back). Türkçede 'talaş' (Türkçe kökenli, kesilip ayrılan parça) + 'derinlik' birleşimidir.",
+   "example": "Atölyede Ø80 mm St52 mili Ø74 mm'ye tornalıyorsun. Ap = (80 − 74) / 2 = 3 mm. Tezgâh gücü yetmiyorsa bunu iki pasoya böl: 2 mm + 1 mm. Inventor'da bu fark, ham ölçü ile nihai ölçü arasındaki işleme payının yarısıdır.",
+   "confusions": [
+    {
+     "term": "İlerleme (f)",
+     "diff": "İlerleme takımın her devirde (veya diş başına) ilerleme miktarıdır, talaş derinliği ise takımın malzemeye dalma kalınlığıdır."
+    },
+    {
+     "term": "Kesme hızı (vc)",
+     "diff": "Kesme hızı kesici kenarın malzemeye göre m/min cinsinden hızıdır; ap ise mm cinsinden bir kalınlıktır."
+    },
+    {
+     "term": "Radyal kesme genişliği (ae)",
+     "diff": "Frezede ap takımın eksenel dalışı, ae takımın yanal bindirmesidir."
+    },
+    {
+     "term": "Çap azalması",
+     "diff": "Tornalamada çap ap'nin iki katı kadar azalır."
+    }
+   ],
+   "related": [
+    "İlerleme",
+    "Kesme hızı",
+    "Talaş kaldırma oranı",
+    "Kesme kuvveti"
+   ],
+   "figure": {
+    "caption": "Ø60 mm'den Ø56 mm'ye tornalama: talaş derinliği yarıçaptaki fark olan 2 mm'dir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"200\" y=\"20\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Tornalama: parçanın ucundan bakış (kesit)</text>\n<circle cx=\"130\" cy=\"130\" r=\"80\" fill=\"#dbe9f4\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<circle cx=\"130\" cy=\"130\" r=\"64\" fill=\"#f4f4f4\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"130\" y=\"134\" text-anchor=\"middle\" fill=\"#1f2a37\">işlenmiş yüzey</text>\n<text x=\"130\" y=\"148\" text-anchor=\"middle\" fill=\"#1f2a37\">Ø56 mm</text>\n<line x1=\"130\" y1=\"130\" x2=\"130\" y2=\"50\" stroke=\"#1f2a37\" stroke-dasharray=\"3,3\"/>\n<text x=\"136\" y=\"62\" fill=\"#1f2a37\">R30</text>\n<line x1=\"130\" y1=\"68\" x2=\"130\" y2=\"52\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<rect x=\"116\" y=\"50\" width=\"28\" height=\"16\" fill=\"#e8711a\" opacity=\"0.35\"/>\n<text x=\"290\" y=\"64\" text-anchor=\"middle\" fill=\"#e8711a\" font-weight=\"bold\">ap = 2 mm</text>\n<line x1=\"230\" y1=\"60\" x2=\"145\" y2=\"58\" stroke=\"#e8711a\" stroke-width=\"1\"/>\n<text x=\"290\" y=\"100\" text-anchor=\"middle\" fill=\"#1f2a37\">Ham: Ø60 mm</text>\n<text x=\"290\" y=\"118\" text-anchor=\"middle\" fill=\"#1f2a37\">Son: Ø56 mm</text>\n<text x=\"290\" y=\"140\" text-anchor=\"middle\" fill=\"#1f2a37\">ap = (60 − 56) / 2</text>\n<text x=\"290\" y=\"158\" text-anchor=\"middle\" fill=\"#1f2a37\">= 2 mm (yarıçapta)</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#4a90c2\">Çapta 4 mm iner, talaş derinliği 2 mm'dir</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø80 mm'lik mil tek pasoda Ø74 mm'ye tornalanacaktır. Talaş derinliği (ap) kaç mm'dir?",
+    "options": [
+     "6 mm",
+     "1,5 mm",
+     "3 mm",
+     "74 mm"
+    ],
+    "answer": 2,
+    "why": "ap = (D1 − D2) / 2 = (80 − 74) / 2 = 3 mm. 6 mm çap farkıdır, ap'nin iki katıdır."
+   }
+  },
+  {
+   "id": "nitrurleme",
+   "term": "Nitrürleme",
+   "en": "Nitriding",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "Nitrürleme, çelik parçanın yaklaşık 500-580 °C'de azot ile zenginleştirilerek su vermeden çok sert, aşınmaya ve yorulmaya dayanıklı bir yüzey tabakası elde edilen ısıl işlemdir.",
+   "explanation": [
+    "Nitrürlemede parça azot veren ortamda (amonyak gazı, tuz banyosu veya plazma) tutulur. Azot atomları yüzeyden içeri yayılır ve demir ile alaşım elementleri (Cr, Al, Mo, V) ile sert nitrürler oluşturur. Yüzeyde ince bir bileşik tabaka (beyaz tabaka, tipik 5-20 µm) ve altında difüzyon tabakası oluşur.",
+    "Sıcaklık östenit dönüşümünün altında kaldığı için su verme gerekmez; parça ferritik halde kalır. Bu yüzden çarpılma çok azdır ve işlenmiş parçaya son aşamada uygulanabilir. Çekirdek sertliği değişmez, yani önceden yapılan bonifiye (su verme + yüksek menevişleme) korunur. Nitrürleme sıcaklığı bonifiye menevişinden düşük olmalıdır.",
+    "Tipik değerler: yüzey sertliği 600-1200 HV (çeliğe göre), nitrürleme derinliği 0,1-0,6 mm, gaz nitrürlemede süre 20-80 saat, tuz banyosunda 1-3 saat. Derinlik kabaca süreyle yavaş (kök ile) artar: süre 4 katına çıkarsa derinlik yaklaşık 2 katına çıkar. Karbürlemeden farkı: karbürleme yaklaşık 900 °C'de karbon verir ve su verme gerektirir.",
+    "Sayısal örnek: Ø40 mm, 42CrMo4 bonifiye mil (meneviş 600 °C) 520 °C'de 40 saat gaz nitrürlenir. Yüzey yaklaşık 700-800 HV, derinlik yaklaşık 0,3 mm, çekirdek yaklaşık 300 HV olur. Çapta yaklaşık 10-20 µm büyüme görülür, bu h6 toleransının (Ø40 için 16 µm) önemli bir kısmına denk gelir."
+   ],
+   "analogy": "Ekmeğin yüzeyini kızartmadan, kabuğa çok sert bir 'zırh' giydirmek gibi: içi yumuşak kalır, dışı çizilmez.",
+   "mnemonic": "Nitrür = 'Nitro' azot: Azotlu ve soğuk-lu sertleştirme; su vermeye gerek yok, 'N' = Nazik ısıl işlem.",
+   "etymology": "Latince 'nitrum' (güherçile/soda) ve Yunanca 'nitron' kökünden, 'nitrogen' (azot) sözcüğüne ve 'nitriding' eylemine geçmiştir. Türkçede Fransızca 'nitrurer' üzerinden 'nitrürleme' denir.",
+   "example": "Plastik enjeksiyon kalıbının Ø40 mm itici pimleri taşlandıktan sonra gaz nitrürlenir. Çizimde 'nitrürleme derinliği 0,3 mm, yüzey sertliği min. 700 HV' yazılır. Büyümeyi hesaba katmak için pim Ø40 h6 son ölçüsünden yaklaşık 10-15 µm küçük taşlanır.",
+   "confusions": [
+    {
+     "term": "Karbürleme (sementasyon)",
+     "diff": "Karbürleme yaklaşık 900 °C'de karbon ekler ve su verme ister, nitrürleme yaklaşık 520 °C'de azot ekler ve su vermeden sertleştirir."
+    },
+    {
+     "term": "Su verme (sertleştirme)",
+     "diff": "Su vermede çelik östenite ısıtılıp hızlı soğutulur ve bütün kesit sertleşir, nitrürlemede yalnızca yüzey sertleşir."
+    },
+    {
+     "term": "Karbonitrürleme",
+     "diff": "Karbonitrürlemede yüzeye karbon ve azot birlikte verilir ve su verme gerekir, nitrürlemede yalnızca azot verilir."
+    },
+    {
+     "term": "Menevişleme",
+     "diff": "Menevişleme sertleştirilmiş çeliği yumuşatır ve tokluğu arttırır, nitrürleme yüzeyi sertleştirir."
+    }
+   ],
+   "related": [
+    "Karbürleme",
+    "Bonifiye",
+    "Sertlik (HV)",
+    "Beyaz tabaka"
+   ],
+   "figure": {
+    "caption": "Nitrürlenmiş yüzeyin kesiti: ince beyaz tabaka, difüzyon tabakası ve çekirdek; sertlik yüzeyde en yüksektir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<text x=\"200\" y=\"20\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Nitrürlenmiş yüzeyin kesiti ve sertlik profili</text>\n<rect x=\"20\" y=\"40\" width=\"150\" height=\"14\" fill=\"#e8711a\"/>\n<rect x=\"20\" y=\"54\" width=\"150\" height=\"76\" fill=\"#4a90c2\" opacity=\"0.55\"/>\n<rect x=\"20\" y=\"130\" width=\"150\" height=\"80\" fill=\"#dbe9f4\"/>\n<rect x=\"20\" y=\"40\" width=\"150\" height=\"170\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"25\" y=\"51\" fill=\"#1f2a37\" font-size=\"10\">beyaz tabaka 5-20 µm</text>\n<text x=\"95\" y=\"96\" text-anchor=\"middle\" fill=\"#1f2a37\">difüzyon tabakası</text>\n<text x=\"95\" y=\"112\" text-anchor=\"middle\" fill=\"#1f2a37\">~0,3 mm</text>\n<text x=\"95\" y=\"172\" text-anchor=\"middle\" fill=\"#1f2a37\">çekirdek</text>\n<text x=\"95\" y=\"188\" text-anchor=\"middle\" fill=\"#1f2a37\">(bonifiye, ~300 HV)</text>\n<line x1=\"215\" y1=\"45\" x2=\"215\" y2=\"205\" stroke=\"#1f2a37\"/>\n<line x1=\"215\" y1=\"205\" x2=\"385\" y2=\"205\" stroke=\"#1f2a37\"/>\n<text x=\"300\" y=\"225\" text-anchor=\"middle\" fill=\"#1f2a37\">Sertlik (HV) →</text>\n<text x=\"205\" y=\"125\" fill=\"#1f2a37\" font-size=\"10\" text-anchor=\"end\">derinlik</text>\n<path d=\"M375,45 L345,70 L300,110 L260,150 L235,190 L232,205\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"378\" y=\"62\" text-anchor=\"end\" fill=\"#e8711a\" font-size=\"10\">~800 HV</text>\n<text x=\"262\" y=\"198\" fill=\"#1f2a37\" font-size=\"10\">~300 HV</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bonifiye edilmiş ve taşlanmış hassas bir mil, çarpılma olmadan yüzey sertleştirilmek isteniyor. Hangi işlem uygundur?",
+    "options": [
+     "900 °C'de karbürleme, ardından su verme",
+     "520 °C'de gaz nitrürleme",
+     "850 °C'ye ısıtıp suda soğutma",
+     "Yalnızca 200 °C'de meneviş"
+    ],
+    "answer": 1,
+    "why": "Nitrürleme yaklaşık 520 °C'de yapılır ve su vermez, bu yüzden çarpılma çok azdır ve çekirdek sertliği korunur. Karbürleme ve su verme yüksek sıcaklık ve hızlı soğutma nedeniyle çarpıtır, meneviş ise yüzeyi sertleştirmez."
+   }
+  },
+  {
+   "id": "gergi-makarasi",
+   "term": "Gergi makarası",
+   "en": "Belt tensioner pulley",
+   "category": "Makine elemanları",
+   "short": "Gergi makarası, kayış veya zincir tahrikinde gevşek kola bastırarak ön gerilmeyi sabit tutan ve sarma açısını artıran, ayarlanabilir veya yaylı makaradır.",
+   "explanation": [
+    "Kayış tahrikinde iletilebilen kuvvet, kayışın kasnağa yeterince bastırılmasına bağlıdır. Kayış uzar, aşınır veya merkez mesafesi sabit değilse ön gerilme düşer ve kayış kayar. Gergi makarası bu ön gerilmeyi mekanik olarak geri kazandırır: gevşek kola yan yönde bastırır, kayış yolunu uzatır ve kasnak üzerindeki sarma açısını büyütür.",
+    "Kayış sürtünmesi Euler-Eytelwein bağıntısıyla verilir: T1/T2 = e^(μ·α). Burada T1 gergin kol, T2 gevşek kol kuvveti (N), μ sürtünme katsayısı, α sarma açısıdır (radyan). İletilen çevre kuvveti Fu = T1 − T2 olur. Sarma açısı büyüdükçe T1/T2 oranı artar, yani aynı ön gerilmeyle daha fazla kuvvet iletilir.",
+    "Sayısal örnek: μ = 0,3 ve α = 180° (π rad) için e^(0,3·π) = e^0,942 ≈ 2,57. İletilecek Fu = 300 N ise T2 = Fu/(2,57 − 1) ≈ 191 N ve T1 = T2 + Fu ≈ 491 N bulunur. Gergi makarası gevşek kolu θ = 20° saptırırsa makaraya gelen yanal kuvvet F = 2·T2·sin(θ/2) = 2·191·sin 10° ≈ 66 N olur. Yay veya vida ayarı bu kuvveti sağlamalıdır.",
+    "Tasarım notu: gergi makarasını gevşek kola koyun, çünkü orada kuvvet düşüktür ve kayış tek yönde eğilir. Gergin kola koymak yatak yükünü ve kayış yorulmasını artırır. Zaman kayışlarında otomatik (yaylı veya hidrolik) gergi, V kayışlarında ayarlanabilir eksantrik veya vidalı gergi kullanılır."
+   ],
+   "analogy": "Gitar teli akort burgusu gibi: tel gevşediğinde ses (iletim) kaybolur, burguyu çevirince tel gerilir ve doğru çalışır. Gergi makarası kayışın burgusudur.",
+   "mnemonic": "GERGİ = GEvşek kolu GERer, Gücü İletir. Gevşek kola, Gergi.",
+   "etymology": "İngilizce 'tensioner' sözcüğü Latince 'tendere' (germek) kökünden gelir. 'Makara' İtalyanca 'macara' kökenlidir ve oluklu, dönen tekerlek anlamında kullanılır. Türkçede 'gergi' germe işlevinden türetilmiştir.",
+   "example": "Bir konveyör tahrikinde Ø120 mm motor kasnağı ve Ø240 mm tahrik edilen kasnak, 3 adet SPA kayışıyla bağlı. Merkez mesafesi sabit olduğundan Inventor montajında gevşek kola Ø80 mm gergi makarası ve 20 mm strok verilen vidalı ayar plakası eklenir. Kayışlar 3 mm uzayınca makara 1,5 mm ilerletilerek gerilim geri kazanılır.",
+   "confusions": [
+    {
+     "term": "Avara (kılavuz) makara",
+     "diff": "Avara makara yalnızca kayışın yolunu yönlendirir; gergi makarası ise yay veya ayarla kayışa kuvvet uygulayıp gerilimi belirler."
+    },
+    {
+     "term": "Tahrik kasnağı",
+     "diff": "Tahrik kasnağı motordan güç alıp kayışa iletir; gergi makarası güç iletmez, yalnızca gerilimi sağlar."
+    },
+    {
+     "term": "Zincir gergisi",
+     "diff": "Zincir gergisi aynı işi zincir dişlisi veya kızakla yapar; gergi makarası düz veya oluklu bir makara olarak kayışa temas eder."
+    }
+   ],
+   "related": [
+    "Sarma açısı",
+    "Ön gerilme",
+    "Euler-Eytelwein formülü",
+    "Avara makara"
+   ],
+   "figure": {
+    "caption": "Kayış tahrikinde gergi makarası gevşek kola yay kuvvetiyle bastırır; gergin kol T1, gevşek kol T2 taşır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<line x1=\"100\" y1=\"70\" x2=\"300\" y2=\"55\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<path d=\"M100,130 L200,146 L300,145\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<circle cx=\"100\" cy=\"100\" r=\"30\" fill=\"#f3f6f9\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"300\" cy=\"100\" r=\"45\" fill=\"#f3f6f9\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"100\" cy=\"100\" r=\"4\" fill=\"#1f2a37\"/><circle cx=\"300\" cy=\"100\" r=\"4\" fill=\"#1f2a37\"/>\n<circle cx=\"200\" cy=\"132\" r=\"14\" fill=\"#fde9d9\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<circle cx=\"200\" cy=\"132\" r=\"3\" fill=\"#e8711a\"/>\n<line x1=\"200\" y1=\"88\" x2=\"200\" y2=\"114\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"206\" y=\"96\" fill=\"#e8711a\">F (yay)</text>\n<text x=\"60\" y=\"52\" fill=\"#1f2a37\">Tahrik kasnağı</text>\n<text x=\"262\" y=\"165\" fill=\"#1f2a37\">Tahrik edilen</text>\n<text x=\"150\" y=\"40\" fill=\"#4a90c2\" font-weight=\"bold\">Gergin kol (T1)</text>\n<text x=\"60\" y=\"190\" fill=\"#4a90c2\" font-weight=\"bold\">Gevşek kol (T2)</text>\n<text x=\"150\" y=\"212\" fill=\"#e8711a\" font-weight=\"bold\">Gergi makarası: gevşek kola</text>\n<text x=\"150\" y=\"226\" fill=\"#1f2a37\">F = 2·T2·sin(θ/2)</text>\n<path d=\"M70,70 A40,40 0 0 1 130,70\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\" marker-end=\"url(#a)\" transform=\"translate(0,-8)\"/>\n</svg>"
+   },
+   "quiz": {
+    "q": "Kayış tahrikinde kayış kayıyor ve merkez mesafesi sabit. Gergi makarası eklenecekse nereye ve nasıl konmalıdır?",
+    "options": [
+     "Gergin kola, kuvvetin büyük olduğu yere, kayışı dışarıdan bastırarak",
+     "Gevşek kola, yay veya ayarla kayışa bastırarak sarma açısını artıracak şekilde",
+     "Tahrik edilen kasnağın miline, kasnakla birlikte dönecek şekilde",
+     "Kayışı gevşetmek için kasnaklar arasına, kuvvet uygulamadan"
+    ],
+    "answer": 1,
+    "why": "Gevşek kolda kuvvet düşüktür; makara oraya bastırınca ön gerilme geri gelir ve sarma açısı artar (T1/T2 = e^(μα) büyür). Gergin kola koymak yatak yükünü ve kayış yorulmasını artırır."
+   }
+  },
+  {
+   "id": "asal-gerilme",
+   "term": "Asal gerilme",
+   "en": "Principal stress",
+   "category": "Mukavemet ve analiz",
+   "short": "Asal gerilmeler, bir noktada kayma gerilmesinin sıfır olduğu özel düzlemlerdeki normal gerilmelerdir; o noktadaki en büyük (σ1) ve en küçük (σ2) normal gerilmelerdir.",
+   "explanation": [
+    "Bir parçadaki bir noktada gerilme durumu eksen seçimine göre değişir. Eksenler döndürüldükçe normal gerilme ve kayma gerilmesi değerleri değişir. Kayma gerilmesinin tam sıfır olduğu özel yönler vardır; bu yönlerdeki normal gerilmelere asal gerilme, yönlere asal doğrultu denir. Düzlem gerilme halinde iki asal gerilme σ1 ≥ σ2 bulunur ve birbirine diktir.",
+    "Formül (MPa = N/mm²): σ1,2 = (σx + σy)/2 ± √[((σx − σy)/2)² + τxy²]. Asal doğrultu tan(2θp) = 2·τxy/(σx − σy) ile bulunur. Maksimum kayma gerilmesi τmax = (σ1 − σ2)/2 olur. Mohr dairesinde merkez (σx+σy)/2, yarıçap ise kök ifadesidir.",
+    "Sayısal örnek: σx = 80 MPa, σy = 20 MPa, τxy = 40 MPa. Merkez = 50 MPa, yarıçap = √(30² + 40²) = 50 MPa. Sonuç σ1 = 100 MPa, σ2 = 0 MPa, τmax = 50 MPa. tan(2θp) = 80/60 = 1,333, 2θp = 53,13°, θp = 26,57°. Kontrol: Von Mises = √(σ1² − σ1σ2 + σ2²) = 100 MPa; doğrudan √(σx² − σxσy + σy² + 3τxy²) = √10000 = 100 MPa ile aynıdır.",
+    "Neden önemli: gevrek malzemeler (dökme demir, seramik) en büyük asal gerilmeye göre, sünek malzemeler (çelik) ise Von Mises veya Tresca ölçütüne göre değerlendirilir; ikisi de asal gerilmelerden hesaplanır. Sonlu elemanlar analizinde '1. asal gerilme' haritası çatlak başlama bölgesini gösterir."
+   ],
+   "analogy": "Bir lastik bandı çaprazlama çekerken kopacağı yön, çekme doğrultusunda hizalanır. Asal doğrultu, gerilmenin sadece 'saf çekme veya basma' olarak hissedildiği, yan kaymanın hiç olmadığı yöndür.",
+   "mnemonic": "ASAL = 'Asıl' gerilme: kayma (τ) sıfırlanır, geriye gerçek ASıl normal gerilme kalır. σ1 en büyük, σ2 ondan küçük.",
+   "etymology": "İngilizce 'principal stress' sözcüğündeki 'principal' Latince 'princeps' (baş, birinci) kökünden gelir. Türkçede 'asal', 'başlıca, temel' anlamındadır. Mohr dairesi Alman mühendis Otto Mohr'dan adını alır.",
+   "example": "Inventor Stress Analysis'te bir çelik dirsek braketinin yüzeyinde bir noktada σx = 80 MPa, σy = 20 MPa, τxy = 40 MPa okunuyor. Hesap σ1 = 100 MPa verir; akma sınırı 250 MPa olan St37 için Von Mises tabanlı emniyet katsayısı yaklaşık 250/100 = 2,5 olur. 1. asal gerilme haritası ise çatlağın hangi yöne dik ilerleyeceğini gösterir.",
+   "confusions": [
+    {
+     "term": "Von Mises gerilmesi",
+     "diff": "Von Mises, asal gerilmelerden hesaplanan tek bir eşdeğer skaler değerdir; asal gerilme ise gerçek bir normal gerilme bileşenidir ve yönü vardır."
+    },
+    {
+     "term": "Maksimum kayma gerilmesi",
+     "diff": "τmax = (σ1 − σ2)/2 olup asal düzlemlere 45° eğik düzlemde oluşur; asal düzlemlerde kayma sıfırdır."
+    },
+    {
+     "term": "Eksenel (normal) gerilme σx",
+     "diff": "σx seçilen koordinat ekseni yönündeki bileşendir; asal gerilme eksen seçiminden bağımsız ve ekstremdir."
+    }
+   ],
+   "related": [
+    "Mohr dairesi",
+    "Von Mises gerilmesi",
+    "Maksimum kayma gerilmesi",
+    "Düzlem gerilme"
+   ],
+   "figure": {
+    "caption": "Mohr dairesi: merkez 50 MPa, yarıçap 50 MPa; σ1 = 100 MPa, σ2 = 0, τmax = 50 MPa, θp = 26,57°.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f2a37\"/></marker></defs>\n<rect width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<line x1=\"40\" y1=\"125\" x2=\"335\" y2=\"125\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<line x1=\"70\" y1=\"235\" x2=\"70\" y2=\"12\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<text x=\"338\" y=\"129\" fill=\"#1f2a37\">σ</text><text x=\"76\" y=\"20\" fill=\"#1f2a37\">τ</text>\n<circle cx=\"160\" cy=\"125\" r=\"90\" fill=\"#eef5fb\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<line x1=\"214\" y1=\"53\" x2=\"106\" y2=\"197\" stroke=\"#1f2a37\" stroke-width=\"1.5\" stroke-dasharray=\"5,3\"/>\n<circle cx=\"214\" cy=\"53\" r=\"4\" fill=\"#1f2a37\"/><circle cx=\"106\" cy=\"197\" r=\"4\" fill=\"#1f2a37\"/>\n<text x=\"220\" y=\"50\" fill=\"#1f2a37\">A (80; 40)</text>\n<text x=\"40\" y=\"214\" fill=\"#1f2a37\">B (20; −40)</text>\n<circle cx=\"250\" cy=\"125\" r=\"5\" fill=\"#e8711a\"/><circle cx=\"70\" cy=\"125\" r=\"5\" fill=\"#e8711a\"/>\n<text x=\"228\" y=\"144\" fill=\"#e8711a\" font-weight=\"bold\">σ1=100</text>\n<text x=\"74\" y=\"144\" fill=\"#e8711a\" font-weight=\"bold\">σ2=0</text>\n<circle cx=\"160\" cy=\"35\" r=\"4\" fill=\"#4a90c2\"/>\n<text x=\"166\" y=\"32\" fill=\"#4a90c2\">τmax=50</text>\n<text x=\"124\" y=\"118\" fill=\"#1f2a37\">merkez 50</text>\n<text x=\"262\" y=\"180\" fill=\"#1f2a37\">Mohr dairesi</text>\n<text x=\"262\" y=\"196\" fill=\"#1f2a37\">σx=80, σy=20,</text>\n<text x=\"262\" y=\"210\" fill=\"#1f2a37\">τxy=40 (MPa)</text>\n<text x=\"262\" y=\"226\" fill=\"#e8711a\">θp = 26,57°</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bir milin yüzeyinde saf kayma durumu var: σx = σy = 0, τxy = 40 MPa. Asal gerilmeler ve doğrultuları nedir?",
+    "options": [
+     "σ1 = 80 MPa, σ2 = 0; eksenler doğrultusunda",
+     "σ1 = σ2 = 40 MPa; her yönde eşit",
+     "σ1 = +40 MPa, σ2 = −40 MPa; eksenlere 45° eğik",
+     "σ1 = σ2 = 0, çünkü normal gerilme bileşeni yok"
+    ],
+    "answer": 2,
+    "why": "σ1,2 = 0 ± √(0² + 40²) = ±40 MPa. tan(2θp) = 2·40/0 sonsuz olduğundan 2θp = 90°, θp = 45°. Saf kayma, 45° eğik düzlemde eşit büyüklükte çekme ve basmaya dönüşür."
+   }
+  }
+ ]
+}
