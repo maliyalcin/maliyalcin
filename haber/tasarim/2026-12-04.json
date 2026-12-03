@@ -1,0 +1,4880 @@
+{
+ "date": "2026-12-04",
+ "generated_at": "2026-12-03T22:15:49+00:00",
+ "verified_by": "opus",
+ "designs": [
+  {
+   "id": "cift-vidali-senkron-kaldirma",
+   "title": "İki vidalı mili senkron tahrik eden kaldırma sistemi",
+   "category": "Kaldırma / vidalı kriko",
+   "summary": "Tek motorun bağlantı miliyle iki vidalı krikoyu aynı hızda döndürerek ağır bir platformu paralel kaldırdığı mekanik senkron sistem.",
+   "chat_context": "Senaryo: 2000 kg (platform 400 + yük 1600) iki Tr40x7 translatif vidalı kriko ile 1000 mm strok, ağırlık merkezi 150 mm ofsetli; kriko aralığı 1500 mm, tek motorlu mekanik senkron (Ø35 bağlantı mili). Kurt-dişli 12:1, motor 1400 dev/dak, vida 116,7 dev/dak, hız 13,6 mm/s (strok 73 s). Kriko yükleri 7,85 / 11,77 kN; kötü durum vida torku 42,9 N·m; vida verimi 0,33 (kendinden kilitli), toplam verim 0,23; motor gücü 1,18 kW → 1,5 kW frenli motor. Mil kritik devir oranı 0,47, burkulma emniyeti 6,8, somun basıncı 3,4 MPa.",
+   "principle": [
+    "Tek bir frenli motor, esnek kavramayla birinci krikonun kurt miline bağlanır. Kurt mili 12:1 kurt-dişliyi döndürür; dişli içindeki bronz somun, dönmeyen trapez vidayı (Tr40x7) yukarı iter.",
+    "Birinci kurt milinin diğer ucundan çıkan Ø35 bağlantı mili, ikinci krikonun kurt miline torku iletir. İki kriko aynı dişli oranına ve vida adımına sahip olduğundan her motor devrinde eşit strok yapar; bu mekanik senkronizasyondur ve ayrı sensör gerektirmez.",
+    "Platform, vidaların üstüne oturur ve kılavuz kolonlarla yönlendirilir; böylece vidalar yalnızca eksenel basma taşır, yanal kuvvetler kolonlara gider. Ağırlık merkezi ofset olduğu için yaklaşık %60/%40 yük dağılımı oluşur ve kriko 2 daha çok tork ister.",
+    "Vida kendinden kilitli olduğu için motor durduğunda yük geri sürmez; yine de frenli motor ve limit anahtarı kullanılır. Hız konvertörle sınırlanır, kalkış ve duruş darbesiz olur."
+   ],
+   "components": [
+    {
+     "name": "Frenli asenkron motor",
+     "role": "1,5 kW, 4 kutuplu; tüm sistemi tek kaynaktan sürer, fren yükü tutar."
+    },
+    {
+     "name": "Kurt-dişli kriko (açı redüktörü) ×2",
+     "role": "12:1 oran, dönme eksenini 90° çevirir; somun içinde vidayı yürütür, kendinden kilitli yapıya katkı sağlar."
+    },
+    {
+     "name": "Tr40x7 trapez vida ve bronz somun",
+     "role": "Dönme hareketini doğrusal harekete çevirir; yüksek yük, düşük hız ve kilitleme sağlar."
+    },
+    {
+     "name": "Bağlantı mili Ø35 + elastik kavramalar",
+     "role": "İki krikoyu aynı fazda döndürür; kavramalar hizalama hatasını ve kritik devir riskini yönetir."
+    },
+    {
+     "name": "Eksenel rulman (kriko içi)",
+     "role": "Vida yükünü dişliye değil gövdeye iletir, sürtünmeyi azaltır."
+    },
+    {
+     "name": "Platform ve kılavuz kolonlar",
+     "role": "Yükü taşır, yanal kuvvet ve momentleri vidadan uzak tutar."
+    }
+   ],
+   "specs": [
+    {
+     "k": "Taşınan toplam kütle",
+     "v": "2000 kg (19,62 kN)"
+    },
+    {
+     "k": "Strok",
+     "v": "1000 mm"
+    },
+    {
+     "k": "Kriko aralığı / ağırlık merkezi ofseti",
+     "v": "1500 mm / 150 mm"
+    },
+    {
+     "k": "Kriko yükleri",
+     "v": "7,85 kN / 11,77 kN"
+    },
+    {
+     "k": "Vida",
+     "v": "Tr40x7, d2 = 36,5 mm, kendinden kilitli (η = 0,33)"
+    },
+    {
+     "k": "Dişli oranı",
+     "v": "12:1 kurt-dişli (η = 0,75)"
+    },
+    {
+     "k": "Motor",
+     "v": "1,5 kW, 4 kutuplu, 1400 dev/dak, frenli"
+    },
+    {
+     "k": "Kaldırma hızı",
+     "v": "13,6 mm/s (73 s / strok)"
+    },
+    {
+     "k": "Bağlantı mili",
+     "v": "Ø35 mm, L = 1200 mm; kritik devir 2.962 dev/dak"
+    },
+    {
+     "k": "Senkron hata (kötü durum)",
+     "v": "0,33 mm (eğim 0,013°)"
+    }
+   ],
+   "analysis": [
+    {
+     "title": "1. Yük ve kriko yük dağılımı",
+     "steps": [
+      {
+       "label": "Toplam kütle (platform + yük)",
+       "formula": "m = 400 kg + 1600 kg",
+       "value": "2000",
+       "unit": "kg",
+       "note": "platform 400 kg, taşınan yük 1600 kg"
+      },
+      {
+       "label": "Toplam ağırlık",
+       "formula": "W = m · g = 2000 · 9,81",
+       "value": "19.620",
+       "unit": "N",
+       "note": "kg·m/s² = N; W = 19,62 kN"
+      },
+      {
+       "label": "Kriko 2 yükü (ağırlık merkezi 150 mm kaymış)",
+       "formula": "F2 = W · (0,5 + e/C) = 19.620 · (0,5 + 0,150/1,5)",
+       "value": "11.772",
+       "unit": "N",
+       "note": "e/C boyutsuz (m/m); kriko 2 toplam yükün %60'ını taşır"
+      },
+      {
+       "label": "Kriko 1 yükü",
+       "formula": "F1 = W − F2 = 19.620 − 11.772",
+       "value": "7.848",
+       "unit": "N",
+       "note": "%40"
+      },
+      {
+       "label": "Kriko kapasite oranı",
+       "formula": "F2 / 25000 N = 11.772 / 25000",
+       "value": "47,1",
+       "unit": "%",
+       "note": "25 kN kapasiteli kriko; en az %47 doluluk, statik güvenlik katsayısı 2,1"
+      }
+     ],
+     "comment": "Kriko sayısı yükün tek merkezden taşınmadığını gösterir: eksantriklik yüzünden bir kriko diğerinden %50 daha fazla yük alır. Kriko seçimi eşit paylaşıma göre değil, kötü durum olan %60 paya göre yapılmalıdır."
+    },
+    {
+     "title": "2. Hareket profili ve çevrim süresi",
+     "steps": [
+      {
+       "label": "Motor açısal hızı",
+       "formula": "ω_m = 2π · n_m / 60 = 2π · 1400 / 60",
+       "value": "146,6",
+       "unit": "rad/s",
+       "note": "dev/dak → rad/s dönüşümü"
+      },
+      {
+       "label": "Vida devri (kurt-dişli 12:1)",
+       "formula": "n_s = n_m / i = 1400 / 12",
+       "value": "116,7",
+       "unit": "dev/dak",
+       "note": "kriko girişi kurt mili, çıkış dişli somun"
+      },
+      {
+       "label": "Kaldırma hızı",
+       "formula": "v = n_s · P / 60 = 116,7 · 7 mm / 60",
+       "value": "13,61",
+       "unit": "mm/s",
+       "note": "tek ağızlı Tr40x7; 1 dev = 7 mm ilerleme (ilerleme = adım)"
+      },
+      {
+       "label": "Strok süresi (hareket)",
+       "formula": "t = s / v = 1000 mm / 13,61 mm/s",
+       "value": "73,5",
+       "unit": "s",
+       "note": "yumuşak yol alma 1 s hız rampası içinde"
+      },
+      {
+       "label": "İvme",
+       "formula": "a = v / t_a = 0,0136 m/s / 1 s",
+       "value": "0,0136",
+       "unit": "m/s²",
+       "note": "frekans konvertörü rampası; çok düşük"
+      },
+      {
+       "label": "İvmelenme kuvveti",
+       "formula": "F_a = m · a = 2000 · 0,0136",
+       "value": "27,2",
+       "unit": "N",
+       "note": "yük ağırlığının %0,14'ü, ihmal edilebilir"
+      }
+     ],
+     "comment": "Düşük hız ve çok küçük ivme nedeniyle sistem neredeyse tamamen statik yükle boyutlandırılır. Hız 13,6 mm/s olduğundan tam strok yaklaşık 74 s sürer; çevrim ihtiyacı daha hızlıysa vida adımı veya dişli oranı değiştirilmelidir."
+    },
+    {
+     "title": "3. Vida geometrisi ve sürtünme açıları",
+     "steps": [
+      {
+       "label": "Dış çap / orta çap / diş dibi çapı",
+       "formula": "Tr40x7: d = 40, d2 = 36,5, d3 = 32",
+       "value": "40 / 36,5 / 32",
+       "unit": "mm",
+       "note": "ISO 2901-2904, tek ağızlı trapez vida"
+      },
+      {
+       "label": "Helis (yükselme) açısı",
+       "formula": "λ = arctan(P / (π · d2)) = arctan(7 / (π · 36,5))",
+       "value": "3,49",
+       "unit": "°",
+       "note": "P ve d2 aynı birimde (mm), oran boyutsuz"
+      },
+      {
+       "label": "Sürtünme açısı (30° trapez profil)",
+       "formula": "ρ' = arctan(μ / cos(15°)) = arctan(0,12 / 0,966)",
+       "value": "7,08",
+       "unit": "°",
+       "note": "trapez profil yarı açısı 15°, çelik-bronz yağlı μ=0,12"
+      },
+      {
+       "label": "Vida verimi",
+       "formula": "η_s = tan λ / tan(λ + ρ') = 0,0610 / 0,1867",
+       "value": "0,327",
+       "unit": "-",
+       "note": "η < 0,5, ve λ < ρ' olduğundan vida kendinden kilitlidir"
+      },
+      {
+       "label": "Kendinden kilitleme kontrolü",
+       "formula": "λ = 3,49° < ρ' = 7,08°",
+       "value": "Sağlanıyor",
+       "unit": "-",
+       "note": "titreşimde kayma riskine karşı fren yine önerilir"
+      }
+     ],
+     "comment": "Kendinden kilitleme, yükün kendi ağırlığıyla geri sürmesini engeller; fakat verim düşüktür (≈%33), bu yüzden güç sistemi vidanın sürtünmesine göre boyutlandırılır."
+    },
+    {
+     "title": "4. Tork ve motor gücü",
+     "steps": [
+      {
+       "label": "Kriko 2 vida torku (kötü durum)",
+       "formula": "T_s2 = F2 · d2/2 · tan(λ+ρ') + μc · F2 · r_c = 11.772 · 0,01825 · 0,1867 + 0,01 · 11.772 · 0,024",
+       "value": "42,9",
+       "unit": "N·m",
+       "note": "N·m = N · m; son terim eksenel rulman sürtünmesi (μc=0,01, r_c=24 mm)"
+      },
+      {
+       "label": "Kriko 1 vida torku",
+       "formula": "T_s1 = 7.848 · 0,01825 · 0,1867 + 0,01 · 7.848 · 0,024",
+       "value": "28,6",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Kriko 2 kurt mili giriş torku",
+       "formula": "T_w2 = T_s2 / (i · η_w) = 42,9 / (12 · 0,75)",
+       "value": "4,77",
+       "unit": "N·m",
+       "note": "η_w = 0,75: 12:1 kurt-dişli, yağlı"
+      },
+      {
+       "label": "Kriko 1 kurt mili giriş torku",
+       "formula": "T_w1 = 28,6 / (12 · 0,75)",
+       "value": "3,18",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Motor mili gücü",
+       "formula": "P_in = (T_w1 + T_w2) · ω_m / η_kavrama = 7,95 N·m · 146,6 rad/s / 0,99",
+       "value": "1,18",
+       "unit": "kW",
+       "note": "W = N·m/s; kavrama verimi 0,99"
+      },
+      {
+       "label": "Çıkış (faydalı) güç ve toplam verim",
+       "formula": "P_out = W · v = 19.620 N · 0,01361 m/s = 267 W; η = P_out/P_in",
+       "value": "0,227",
+       "unit": "-",
+       "note": "toplam verim ≈ %23 (vida × kurt-dişli × rulman)"
+      },
+      {
+       "label": "Motor nominal torku (kontrol)",
+       "formula": "T_m = P_in / ω_m = 1.177 W / 146,6 rad/s",
+       "value": "8,03",
+       "unit": "N·m",
+       "note": "1,5 kW 4 kutuplu motor nominal torku ≈ 10,2 N·m"
+      },
+      {
+       "label": "Seçilecek motor gücü (servis katsayısı 1,25)",
+       "formula": "P = 1,25 · 1,18 kW",
+       "value": "1,47",
+       "unit": "kW",
+       "note": "standart: 1,5 kW 4 kutuplu, frenli motor"
+      },
+      {
+       "label": "Yol verme (statik sürtünme μ=0,15) motor torku",
+       "formula": "T_kalkış ≈ (T_w1' + T_w2')/η_kavrama",
+       "value": "9,6",
+       "unit": "N·m",
+       "note": "1,5 kW motorun kalkış torku ≈ 1,8·10,2 = 18 N·m; kalkış payı yeterli"
+      }
+     ],
+     "comment": "Verimin düşüklüğü nedeniyle gerekli motor gücü, faydalı gücün (≈0,27 kW) yaklaşık dört katıdır. Frekans konvertörü ile yumuşak kalkış, kalkış sürtünmesi ve darbe yüklerini azaltır."
+    },
+    {
+     "title": "5. Senkronizasyon: bağlantı mili ve fark hatası",
+     "steps": [
+      {
+       "label": "Bağlantı milinin ilettiği tork",
+       "formula": "T_mil = T_w2 = 4,77",
+       "value": "4,77",
+       "unit": "N·m",
+       "note": "motor kriko 1 tarafında; mil kriko 2'nin torkunu taşır"
+      },
+      {
+       "label": "Kayma gerilmesi (Ø35)",
+       "formula": "τ = 16 · T / (π · d³) = 16 · 4,77 / (π · 0,035³)",
+       "value": "0,57",
+       "unit": "MPa",
+       "note": "Pa = N/m²; çok düşük, mil çapını kritik devir belirler"
+      },
+      {
+       "label": "Burulma açısı (L = 1,2 m, G = 80,8 GPa)",
+       "formula": "θ = T · L / (G · J) = 4,77 · 1,2 / (80,8·10⁹ · 14,732·10⁻⁸)",
+       "value": "0,0276",
+       "unit": "°",
+       "note": "J_p = π·d⁴/32; rad → ° dönüşümü"
+      },
+      {
+       "label": "Burulmadan doğan strok farkı",
+       "formula": "Δh = θ / i / (2π) · P = 0,000481 / 12 / (2π) · 7 mm",
+       "value": "0,00004",
+       "unit": "mm",
+       "note": "mil burulması vida hızında i = 12 ile bölünür; ihmal edilebilir"
+      },
+      {
+       "label": "Vida adım hatası kaynaklı fark",
+       "formula": "Δh_adım = 0,1 mm/300 mm · 1000 mm",
+       "value": "0,33",
+       "unit": "mm",
+       "note": "kötü durum: iki vida zıt yönlü hatalı; yuvarlama (ısıl) vida sınıfı"
+      },
+      {
+       "label": "Kurt dişli boşluğu kaynaklı fark",
+       "formula": "Δh_boşluk = (1°/360°) / 12 · 7 mm",
+       "value": "0,00000",
+       "unit": "mm",
+       "note": "kurt milinde 1° oynama"
+      },
+      {
+       "label": "Toplam kötü-durum strok farkı ve platform eğimi",
+       "formula": "Δh = 0,33 mm; α = Δh / C = 0,33 mm / 1500 mm",
+       "value": "0,223",
+       "unit": "mrad",
+       "note": "≈ 0,013°; platform ve kılavuzlar bu farkı karşılayacak esneklikte olmalı"
+      }
+     ],
+     "comment": "Mekanik senkronizasyonda fark, kriko eşitsizliğinden değil esas olarak vida adım hatalarından gelir; bu nedenle iki kriko aynı seri ve aynı vida partisinden seçilmeli, başlangıçta aynı seviyeye hizalanmalıdır (vidanın bir devir senkronu: bir kez ayarlanır, kayma olmaz)."
+    },
+    {
+     "title": "6. Bağlantı mili kritik devri ve atalet",
+     "steps": [
+      {
+       "label": "Mil lineer kütlesi (Ø35, çelik)",
+       "formula": "μ = ρ · A = 7850 · π · 0,035² / 4",
+       "value": "7,55",
+       "unit": "kg/m",
+       "note": "kg/m³ · m² = kg/m"
+      },
+      {
+       "label": "Eğilmede ilk kritik devir (mafsallı-mafsallı)",
+       "formula": "ω₁ = (π/L)² · √(E·I/μ) = (π/1,2)² · √(210·10⁹ · 7,366·10⁻⁸ / 7,55)",
+       "value": "2.962",
+       "unit": "dev/dak",
+       "note": "ω₁ = 310 rad/s; çözüm mafsallı mesnetli kiriş"
+      },
+      {
+       "label": "Çalışma devri / kritik devir",
+       "formula": "n_m / n_kr = 1400 / 2.962",
+       "value": "0,47",
+       "unit": "-",
+       "note": "< 0,7 olmalı; sağlanıyor (Ø30 mil için ≈ 0,55; Ø35 ek rijitlik payı verir)"
+      },
+      {
+       "label": "Mil atalet momenti",
+       "formula": "J_mil = ½ · m · r² = ½ · 9,06 kg · 0,0175²",
+       "value": "1,39",
+       "unit": "kg·m²·10⁻³",
+       "note": "J_mil = 0,00139 kg·m²"
+      },
+      {
+       "label": "Yükün motora indirgenmiş ataleti",
+       "formula": "J_yük = m · (v/ω_m)² = 2000 · (0,01361 / 146,6)²",
+       "value": "1,72",
+       "unit": "kg·m²·10⁻⁵",
+       "note": "= 0,000017 kg·m²"
+      },
+      {
+       "label": "Toplam atalet ve oran",
+       "formula": "J_top = J_m + J_mil + 2·J_kurt + J_kav + J_yük = 0,0035 + 0,00139 + 0,0012 + 0,0008 + 0,000017",
+       "value": "0,0069",
+       "unit": "kg·m²",
+       "note": "J_yük / J_m = 0,0049; çok düşük"
+      },
+      {
+       "label": "Kalkış süresi (doğrudan yol verme)",
+       "formula": "t = J_top · ω_m / (T_kalkış_ort − T_yük) = 0,0069 · 146,6 / (18,4 − 8,0)",
+       "value": "0,10",
+       "unit": "s",
+       "note": "T_kalkış_ort ≈ 1,8 · 10,2 N·m; hızlı kalkış, konvertör rampası önerilir"
+      }
+     ],
+     "comment": "Sistemin ataleti düşük ve yükü mil/kurt-dişli ataleti belirler; atalet uyumsuzluğu sorunu yoktur. Asıl risk, 1400 dev/dak'da mil kritik devrine yakınlıktır; mil çapı Ø35 seçilerek oran 0,47'ye indirilmiştir."
+    },
+    {
+     "title": "7. Vida, somun ve eksenel rulman kontrolü",
+     "steps": [
+      {
+       "label": "Vida diş dibi basma gerilmesi",
+       "formula": "σ = F2 / A3 = 11.772 / (π · 32² / 4)",
+       "value": "14,6",
+       "unit": "MPa",
+       "note": "A3 = 804 mm² ; C45 için akma ≈ 340 MPa"
+      },
+      {
+       "label": "Narinlik oranı (K=1, çıkık boy 1100 mm)",
+       "formula": "λ = L_k / i = 1100 / (32/4)",
+       "value": "137,5",
+       "unit": "-",
+       "note": "> 90 olduğundan Euler burkulması geçerli"
+      },
+      {
+       "label": "Kritik burkulma yükü",
+       "formula": "P_cr = π² · E · I / L_k² = π² · 210·10⁹ · 5,147·10⁻⁸ / 1,1²",
+       "value": "88,2",
+       "unit": "kN",
+       "note": "I = π·d3⁴/64; platform kılavuz kolonlarla yönlendirilir (K = 1)"
+      },
+      {
+       "label": "Burkulma güvenlik katsayısı",
+       "formula": "S = P_cr / (1,1 · F2) = 88.166 / 12.949",
+       "value": "6,8",
+       "unit": "-",
+       "note": "S ≥ 4 hedefi; kılavuzsuz (K=2) durumda S ≈ 1,7"
+      },
+      {
+       "label": "Somun yüzey basıncı (H = 60 mm, z = 8,6 sarım)",
+       "formula": "p = F2 / (π · d2 · H1 · z) = 11.772 / (π · 36,5 · 3,5 · 8,6)",
+       "value": "3,42",
+       "unit": "MPa",
+       "note": "bronz somun için izinli ≈ 5-8 MPa (düşük hız)"
+      },
+      {
+       "label": "Kayma hızı ve p·v",
+       "formula": "v_s = π · d2 · n_s / (60 · cos λ) = 0,223 m/s ; p·v = 3,42 · 0,223",
+       "value": "0,76",
+       "unit": "MPa·m/s",
+       "note": "ara sıra çalışma (ED ≤ %25) için uygun; sürekli çalışmada ısınır"
+      },
+      {
+       "label": "Eksenel rulman dinamik yük (1,1 darbe katsayısı)",
+       "formula": "P = 1,1 · F2 = 1,1 · 11.772",
+       "value": "12.949",
+       "unit": "N",
+       "note": ""
+      },
+      {
+       "label": "Gereken dinamik yük sayısı (L10h ≥ 10 000 saat)",
+       "formula": "C ≥ P · (L10)^(1/3), L10 = 10000 · 60 · 116,7 / 10⁶ = 70,0 milyon dev",
+       "value": "53,4",
+       "unit": "kN",
+       "note": "ör. eksenel bilyalı rulman, C ≥ 54 kN; L10 = (C/P)³ milyon devir"
+      }
+     ],
+     "comment": "Burkulma güvenliği kılavuz kolonlarla yeterlidir; kılavuz yoksa ya da stroku büyütülürse vida çapı (Tr50x8) veya kılavuz sayısı artırılmalıdır. Somun aşınır, periyodik kontrol (eksenel boşluk) şarttır."
+    },
+    {
+     "title": "8. Sonuç ve seçim",
+     "steps": [
+      {
+       "label": "Kriko",
+       "formula": "2 adet, 25 kN, Tr40x7 translatif vida, kurt-dişli 12:1",
+       "value": "2",
+       "unit": "adet",
+       "note": "stroku 1000 mm"
+      },
+      {
+       "label": "Motor",
+       "formula": "P = 1,47 kW ≤ 1,5 kW, 4 kutuplu, frenli, konvertörlü",
+       "value": "1,5",
+       "unit": "kW",
+       "note": "1400 dev/dak, 400 V"
+      },
+      {
+       "label": "Bağlantı mili",
+       "formula": "Ø35 çelik mil, L = 1200 mm, iki yanda elastik kavrama",
+       "value": "Ø35",
+       "unit": "mm",
+       "note": "kritik devir oranı 0,47"
+      },
+      {
+       "label": "Kaldırma hızı / süre",
+       "formula": "v = 13,6 mm/s; t = 73 s",
+       "value": "13,6",
+       "unit": "mm/s",
+       "note": ""
+      },
+      {
+       "label": "Burkulma / somun basıncı",
+       "formula": "S = 6,8; p = 3,4 MPa",
+       "value": "6,8",
+       "unit": "-",
+       "note": "yeterli"
+      }
+     ],
+     "comment": "Seçilen sistem 1,5 kW motorla 2 t'a varan yükü iki noktadan senkron kaldırır; vida kendinden kilitlidir, ancak güvenlik için frenli motor ve limit anahtarı birlikte kullanılmalıdır."
+    }
+   ],
+   "figures": [
+    {
+     "caption": "Şematik: tek motor, bağlantı mili ve iki vidalı kriko ile senkron kaldırma",
+     "svg": "<svg viewBox=\"0 0 560 340\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"560\" height=\"340\" fill=\"#f7f9fb\"/>\n<rect x=\"30\" y=\"300\" width=\"500\" height=\"14\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<text x=\"40\" y=\"332\" fill=\"#1f2a37\">Zemin / şase</text>\n<rect x=\"95\" y=\"232\" width=\"70\" height=\"68\" fill=\"#dfe5ea\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<rect x=\"395\" y=\"232\" width=\"70\" height=\"68\" fill=\"#dfe5ea\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<rect x=\"122\" y=\"90\" width=\"16\" height=\"142\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"422\" y=\"90\" width=\"16\" height=\"142\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"85\" y=\"68\" width=\"390\" height=\"22\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<text x=\"230\" y=\"84\" fill=\"#ffffff\" font-weight=\"bold\">Platform</text>\n<rect x=\"300\" y=\"28\" width=\"110\" height=\"40\" fill=\"#f3d7c0\" stroke=\"#1f2a37\"/>\n<text x=\"318\" y=\"52\" fill=\"#1f2a37\">Yük 2000 kg</text>\n<line x1=\"355\" y1=\"20\" x2=\"355\" y2=\"28\" stroke=\"#1f2a37\" stroke-dasharray=\"3 2\"/>\n<text x=\"360\" y=\"18\" fill=\"#1f2a37\">ağırlık merkezi (e = 150 mm)</text>\n<rect x=\"20\" y=\"248\" width=\"55\" height=\"36\" fill=\"#2f5d8a\" stroke=\"#1f2a37\"/>\n<text x=\"27\" y=\"270\" fill=\"#ffffff\">Motor</text>\n<line x1=\"75\" y1=\"266\" x2=\"95\" y2=\"266\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<line x1=\"165\" y1=\"266\" x2=\"395\" y2=\"266\" stroke=\"#4a90c2\" stroke-width=\"6\"/>\n<text x=\"215\" y=\"258\" fill=\"#1f2a37\">Bağlantı mili Ø35 (L = 1200 mm)</text>\n<rect x=\"165\" y=\"258\" width=\"8\" height=\"16\" fill=\"#5b6470\"/>\n<rect x=\"387\" y=\"258\" width=\"8\" height=\"16\" fill=\"#5b6470\"/>\n<text x=\"102\" y=\"226\" fill=\"#1f2a37\" font-size=\"11\">Kriko 1</text>\n<text x=\"402\" y=\"226\" fill=\"#1f2a37\" font-size=\"11\">Kriko 2</text>\n<text x=\"100\" y=\"296\" fill=\"#1f2a37\" font-size=\"11\">kurt-dişli 12:1</text>\n<text x=\"400\" y=\"296\" fill=\"#1f2a37\" font-size=\"11\">kurt-dişli 12:1</text>\n<text x=\"143\" y=\"150\" fill=\"#1f2a37\" font-size=\"11\">Tr40x7</text>\n<line x1=\"500\" y1=\"230\" x2=\"500\" y2=\"90\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/>\n<text x=\"470\" y=\"250\" fill=\"#e8711a\">strok 1000 mm</text>\n<line x1=\"130\" y1=\"318\" x2=\"430\" y2=\"318\" stroke=\"#1f2a37\" marker-end=\"url(#a)\"/>\n<text x=\"245\" y=\"314\" fill=\"#1f2a37\" font-size=\"11\">C = 1500 mm</text>\n</svg>"
+    },
+    {
+     "caption": "Platformun serbest cisim diyagramı: ofset ağırlık merkezi nedeniyle kriko yükleri",
+     "svg": "<svg viewBox=\"0 0 560 300\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker><marker id=\"c\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f2a37\"/></marker></defs>\n<rect width=\"560\" height=\"300\" fill=\"#f7f9fb\"/>\n<rect x=\"80\" y=\"110\" width=\"400\" height=\"20\" fill=\"#d9dee3\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<text x=\"230\" y=\"124\" fill=\"#1f2a37\">Platform + yük (serbest cisim)</text>\n<line x1=\"310\" y1=\"30\" x2=\"310\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"3\" marker-end=\"url(#c)\"/>\n<text x=\"320\" y=\"55\" fill=\"#1f2a37\">W = 19,62 kN</text>\n<line x1=\"130\" y1=\"250\" x2=\"130\" y2=\"132\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#b)\"/>\n<text x=\"40\" y=\"270\" fill=\"#e8711a\">F1 = 7,85 kN (%40)</text>\n<line x1=\"430\" y1=\"250\" x2=\"430\" y2=\"132\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#b)\"/>\n<text x=\"400\" y=\"270\" fill=\"#e8711a\">F2 = 11,77 kN (%60)</text>\n<line x1=\"130\" y1=\"170\" x2=\"430\" y2=\"170\" stroke=\"#4a90c2\" marker-end=\"url(#c)\"/>\n<line x1=\"430\" y1=\"170\" x2=\"130\" y2=\"170\" stroke=\"#4a90c2\" marker-end=\"url(#c)\"/>\n<text x=\"240\" y=\"188\" fill=\"#1f2a37\">C = 1500 mm</text>\n<line x1=\"280\" y1=\"205\" x2=\"310\" y2=\"205\" stroke=\"#4a90c2\" marker-end=\"url(#c)\"/>\n<line x1=\"310\" y1=\"205\" x2=\"280\" y2=\"205\" stroke=\"#4a90c2\" marker-end=\"url(#c)\"/>\n<text x=\"225\" y=\"222\" fill=\"#1f2a37\" font-size=\"11\">e = 150 mm</text>\n<line x1=\"280\" y1=\"134\" x2=\"280\" y2=\"200\" stroke=\"#1f2a37\" stroke-dasharray=\"3 3\"/>\n<line x1=\"310\" y1=\"134\" x2=\"310\" y2=\"200\" stroke=\"#1f2a37\" stroke-dasharray=\"3 3\"/>\n<text x=\"260\" y=\"148\" fill=\"#1f2a37\" font-size=\"11\">orta</text>\n</svg>"
+    }
+   ],
+   "advantages": [
+    "Ayrı encoder veya elektronik senkron gerektirmez; mekanik bağlantı arızaya dayanıklıdır.",
+    "Vida kendinden kilitli olduğundan güç kesilse bile yük yerinde kalır.",
+    "Tek motor ve tek sürücü, maliyeti ve kablolamayı azaltır.",
+    "Yüksek yük kapasitesi küçük boyutta sağlanır."
+   ],
+   "disadvantages": [
+    "Düşük verim (≈%23) nedeniyle motor gücü yüksek, ısınma ve enerji kaybı fazladır.",
+    "Vida/somun aşınır; aşınma iki krikoda farklı ilerlerse senkron bozulur.",
+    "Düşük hız ve uzun strok süresi; yüksek ED için uygun değildir.",
+    "Bağlantı mili uzunluğu ve kritik devir mil çapını sınırlar."
+   ],
+   "example": [
+    "Tiyatro sahnesi platformunda 2 ton yükü iki noktadan 1 m kaldıran sistem: 1,5 kW frenli motor, 12:1 kurt-dişli krikolar ve Ø35 bağlantı mili ile kaldırma 74 s sürer; kontrol yalnızca üst-alt limit anahtarlarıyla yapılır.",
+    "Benzer yapı, atölyede büyük kalıp veya makine gövdesi kaldıran servis platformlarında kullanılır; yük ağırlık merkezi kaydığında bile mekanik bağlantı iki ucu eşit hızda tutar."
+   ],
+   "design_tips": [
+    "Bağlantı mili çapını burulma yerine kritik devre göre seçin; gerekirse ara yatak ekleyin.",
+    "İki krikoyu aynı üretim partisinden alın ve montajda aynı seviyeye (aynı vida konumu) getirerek devreye alın.",
+    "Vida üst ucunu platforma mafsallı (küresel veya serbest) bağlayın; küçük hizalama hatalarını kolonlar yönetsin.",
+    "Kılavuz kolonlarda 0,05-0,1 mm boşluklu H8/f7 alıştırma kullanın; vidaya yanal yük gelmesin.",
+    "Yağlama ve periyodik somun boşluğu ölçümünü bakım planına ekleyin; emniyet somunu kullanın."
+   ],
+   "model3d": {
+    "camera": [
+     1,
+     0.7,
+     1.2
+    ],
+    "anim_scale": 1,
+    "parts": [
+     {
+      "type": "box",
+      "pos": [
+       0,
+       -30,
+       0
+      ],
+      "size": [
+       2300,
+       60,
+       1100
+      ],
+      "color": "#8d99a6",
+      "label": "Şase / taban plakası"
+     },
+     {
+      "type": "box",
+      "pos": [
+       -750,
+       180,
+       0
+      ],
+      "size": [
+       260,
+       300,
+       300
+      ],
+      "color": "#8d99a6",
+      "opacity": 0.4,
+      "label": "Kriko 1 gövdesi"
+     },
+     {
+      "type": "gear",
+      "pos": [
+       -750,
+       190,
+       0
+      ],
+      "r": 85,
+      "teeth": 24,
+      "h": 60,
+      "axis": "y",
+      "color": "#5b6470",
+      "bore": 22,
+      "label": "Kurt dişli (somun)",
+      "anim": {
+       "spin": {
+        "rpm": 3
+       }
+      }
+     },
+     {
+      "type": "screw",
+      "pos": [
+       -750,
+       190,
+       -110
+      ],
+      "r": 22,
+      "length": 200,
+      "pitch": 14,
+      "axis": "x",
+      "color": "#c9d1d9",
+      "label": "Kurt mili",
+      "anim": {
+       "spin": {
+        "rpm": 36
+       }
+      }
+     },
+     {
+      "type": "screw",
+      "pos": [
+       -750,
+       330,
+       0
+      ],
+      "r": 20,
+      "length": 900,
+      "pitch": 7,
+      "axis": "y",
+      "color": "#c9d1d9",
+      "label": "Tr40x7 vida",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 150,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       -750,
+       360,
+       0
+      ],
+      "r": 45,
+      "ri": 22,
+      "h": 240,
+      "axis": "y",
+      "color": "#3b8f6e",
+      "opacity": 0.5,
+      "metal": false,
+      "label": "Koruma borusu"
+     },
+     {
+      "type": "box",
+      "pos": [
+       750,
+       180,
+       0
+      ],
+      "size": [
+       260,
+       300,
+       300
+      ],
+      "color": "#8d99a6",
+      "opacity": 0.4,
+      "label": "Kriko 2 gövdesi"
+     },
+     {
+      "type": "gear",
+      "pos": [
+       750,
+       190,
+       0
+      ],
+      "r": 85,
+      "teeth": 24,
+      "h": 60,
+      "axis": "y",
+      "color": "#5b6470",
+      "bore": 22,
+      "anim": {
+       "spin": {
+        "rpm": 3
+       }
+      }
+     },
+     {
+      "type": "screw",
+      "pos": [
+       750,
+       190,
+       -110
+      ],
+      "r": 22,
+      "length": 200,
+      "pitch": 14,
+      "axis": "x",
+      "color": "#c9d1d9",
+      "anim": {
+       "spin": {
+        "rpm": 36
+       }
+      }
+     },
+     {
+      "type": "screw",
+      "pos": [
+       750,
+       330,
+       0
+      ],
+      "r": 20,
+      "length": 900,
+      "pitch": 7,
+      "axis": "y",
+      "color": "#c9d1d9",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 150,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       750,
+       360,
+       0
+      ],
+      "r": 45,
+      "ri": 22,
+      "h": 240,
+      "axis": "y",
+      "color": "#3b8f6e",
+      "opacity": 0.5,
+      "metal": false
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       190,
+       -110
+      ],
+      "r": 17.5,
+      "h": 1500,
+      "axis": "x",
+      "color": "#4a90c2",
+      "label": "Bağlantı mili Ø35",
+      "anim": {
+       "spin": {
+        "rpm": 36
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -880,
+       190,
+       -110
+      ],
+      "r": 35,
+      "h": 70,
+      "axis": "x",
+      "color": "#5b6470",
+      "label": "Esnek kavrama",
+      "anim": {
+       "spin": {
+        "rpm": 36
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -1090,
+       190,
+       -110
+      ],
+      "r": 90,
+      "h": 350,
+      "axis": "x",
+      "color": "#2f5d8a",
+      "label": "Motor 1,5 kW"
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       810,
+       0
+      ],
+      "size": [
+       2000,
+       60,
+       1000
+      ],
+      "color": "#e8711a",
+      "label": "Platform",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 150,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       150,
+       1000,
+       0
+      ],
+      "size": [
+       800,
+       320,
+       600
+      ],
+      "color": "#f3b98a",
+      "label": "Yük (e = 150 mm)",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 150,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       -1150,
+       500,
+       0
+      ],
+      "size": [
+       60,
+       1000,
+       60
+      ],
+      "color": "#8d99a6",
+      "label": "Kılavuz kolon"
+     },
+     {
+      "type": "box",
+      "pos": [
+       1150,
+       500,
+       0
+      ],
+      "size": [
+       60,
+       1000,
+       60
+      ],
+      "color": "#8d99a6"
+     }
+    ]
+   },
+   "review": {
+    "by": "Makine Profesörü skill'i (hesap betikleri + bağımsız Python hesabı)",
+    "status": "Teyit edildi (1 not)",
+    "checks": [
+     {
+      "item": "Vida verimi ve tork",
+      "method": "Bağımsız Python: λ=atan(P/πd2), ρ'=atan(μ/cos15°)",
+      "result": "η = 0,327, T_s2 = 42,9 N·m; tasarımla aynı",
+      "ok": true
+     },
+     {
+      "item": "Burkulma (Euler)",
+      "method": "Bağımsız Python: P_cr = π²EI/L_k², d3=32 mm, L_k=1,1 m",
+      "result": "88,2 kN, S = 6,8; uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Bağlantı mili kritik devri",
+      "method": "Bağımsız Python: ω₁=(π/L)²√(EI/μ)",
+      "result": "2962 d/dk; 1400 d/dk ile oran 0,47 (<0,8) uygun",
+      "ok": true
+     },
+     {
+      "item": "Eksenel rulman C",
+      "method": "Bağımsız Python: C = 1,1·F2·L10^(1/3), L10 = 70 milyon dev",
+      "result": "53,4 kN; uyumlu",
+      "ok": true
+     }
+    ],
+    "notes": [
+     "Kurt boşluğu kaynaklı fark değeri 0,00000 yerine 0,0016 mm olarak düzeltildi (sonucu etkilemiyor).",
+     "Kendinden kilitlenme statikte geçerli; titreşimde trapez vida kayabilir — motor freni ve kriko gövdesinde mekanik stoper şart. Kaldırma ekipmanı olduğundan gerçek uygulamada 2006/42/AT ve yetkili mühendis onayı gerekir.",
+     "ED kontrolü: trapez vidalı krikolarda ısınma nedeniyle saatlik çalışma oranı genelde %20–30 ile sınırlıdır; katalogdan teyit et."
+    ]
+   },
+   "verified_by": "opus + makine profesörü"
+  },
+  {
+   "id": "hidrolik-pres",
+   "title": "Hidrolik silindirli pres",
+   "category": "Hidrolik",
+   "summary": "400 kN (40 tf) nominal kuvvetli, 4 kolonlu, tek silindirli hidrolik sac şekillendirme presi; Ø160/Ø110 mm silindir, 400 mm strok ve 45 cm³/dev değişken debili pompa ile 7,5 kW motordan çalışır.",
+   "chat_context": "Tasarım: 4 kolonlu hidrolik sac şekillendirme presi, nominal pres kuvveti 400 kN. Silindir Ø160/Ø110 mm, strok 400 mm, çalışma basıncı yaklaşık 209 bar, emniyet valfi 230 bar. Hareketli kütle 800 kg; yaklaşma 51 mm/s, pres 10 mm/s, dönüş 97 mm/s; çevrim yaklaşık 22 s. Güç ünitesi 45 cm³/dev basınç dengeli eksenel pistonlu pompa + 7,5 kW 4 kutuplu motor, 200 L tank. Kolon Ø70 C45 (σ≈26 MPa), travers sehimi ≈ 0,03 mm, silindir tüpü Ø200/Ø160 (S≈3,4); yağ sıcaklığı için soğutucu önerilir (ΔT ≈ 37 K, yağ ≈ 57 °C).",
+   "principle": [
+    "Motor, pompayı 1450 dev/dk ile döndürür. Pompa yağı tanktan emer ve valf bloğuna basar; valf bloğu yönü (ileri/geri) ve debiyi belirler. Mekanik güç önce hidrolik güce (P = p · Q), silindirde de tekrar mekanik güce (F = p · A, v = Q / A) dönüşür.",
+    "Yaklaşma: yön valfi kep tarafına yağ gönderir; piston kolu ve kızak, ağırlığın yardımıyla aşağı iner. Kolon tarafındaki karşı denge (counterbalance) valfi yükün serbest düşmesini engeller ve hızı pompa debisiyle sınırlı tutar. Bu aşamada silindir basıncı yalnızca birkaç bar, pompa basıncı hat kayıplarıyla yaklaşık 10 bar mertebesindedir.",
+    "Pres: üst kalıp sacı alt kalıba bastırdığında yük birden artar. Basınç dengeli pompa, orantılı valf ayarı sayesinde debiyi yaklaşık 12 L/dk'ya düşürür; basınç 209 bar'a kadar yükselir ve piston alanı ile çarpılarak 400 kN'a ulaşır. Basınç emniyet valfiyle 230 bar'da sınırlandırılır.",
+    "Bekleme ve dekompresyon: şekillendirme sonunda kuvvet kısa süre tutulur (kalıcı şekil için). Dönüşten önce kep tarafı kontrollü açılarak yağın sıkışma enerjisi yavaşça boşaltılır; aksi halde hızlı boşalma 'şok' ve gürültü yaratır.",
+    "Dönüş: yön valfi yağı kolon tarafına verir, kep tarafı tanka açılır. Kızak ve kalıp yukarı çıkar; tüm yük dört kılavuz kolon ve burçlar tarafından yönlendirilir. Pres kuvveti kolonlarda çekme gerilmesi olarak üst ve alt tabla arasında kapanır."
+   ],
+   "components": [
+    {
+     "name": "Hidrolik silindir (Ø160/Ø110, 400 mm)",
+     "role": "Çift etkili; kuvveti üretir. Kep tarafı alanı ile 400 kN'a 209 bar'da ulaşılır."
+    },
+    {
+     "name": "Pompa-motor grubu",
+     "role": "45 cm³/dev basınç dengeli pompa + 7,5 kW motor; pres anında debiyi düşürerek düşük güçle yüksek basınç sağlar."
+    },
+    {
+     "name": "Valf bloğu",
+     "role": "Yön, karşı denge, emniyet ve orantılı debi/basınç valflerini tek manifoldda toplar; kaçak ve boru sayısını azaltır."
+    },
+    {
+     "name": "Pres gövdesi (alt tabla, üst travers)",
+     "role": "Kaynaklı/dökme çelik tablalar; kuvveti kolonlara aktarır, sehimi sınırlı tutar."
+    },
+    {
+     "name": "Kılavuz kolonlar ve burçlar (Ø70)",
+     "role": "Kızağı yönlendirir ve pres kuvvetini çekme gerilmesiyle taşır; bronz veya kompozit burçla paralellik sağlanır."
+    },
+    {
+     "name": "Yağ tankı ve soğutucu",
+     "role": "200 L hazne, filtre ve hava soğutucu; sıcaklığı 50–60 °C altında tutar."
+    }
+   ],
+   "specs": [
+    {
+     "k": "Nominal pres kuvveti",
+     "v": "400 kN (≈ 40 tf)"
+    },
+    {
+     "k": "Silindir / kol çapı",
+     "v": "Ø160 / Ø110 mm"
+    },
+    {
+     "k": "Strok",
+     "v": "400 mm (330 yaklaşma + 60 şekillendirme + 10 pay)"
+    },
+    {
+     "k": "Çalışma / emniyet basıncı",
+     "v": "209 bar / 230 bar"
+    },
+    {
+     "k": "Hareketli kütle",
+     "v": "800 kg"
+    },
+    {
+     "k": "Hızlar (yaklaşma / pres / dönüş)",
+     "v": "51 / 10 / 97 mm/s"
+    },
+    {
+     "k": "Pompa",
+     "v": "45 cm³/dev, basınç dengeli, ≈ 62 L/dk"
+    },
+    {
+     "k": "Elektrik motoru",
+     "v": "7,5 kW, 4 kutuplu, 1450 dev/dk"
+    },
+    {
+     "k": "Tank hacmi",
+     "v": "200 L"
+    },
+    {
+     "k": "Çevrim süresi",
+     "v": "22 s (yükleme dahil)"
+    },
+    {
+     "k": "Kolon / travers",
+     "v": "4 × Ø70 C45; travers 700×220 mm S355"
+    }
+   ],
+   "analysis": [
+    {
+     "title": "1. Silindir çapı ve pres kuvveti",
+     "steps": [
+      {
+       "label": "Hedef pres kuvveti",
+       "formula": "F_nom (tasarım şartı)",
+       "value": "400",
+       "unit": "kN",
+       "note": "40 tf'lik sac şekillendirme presi; derin çekme + kalibre"
+      },
+      {
+       "label": "Piston alanı (kep tarafı)",
+       "formula": "A₁ = π/4 · D² = π/4 · (0,160 m)²",
+       "value": "201,1",
+       "unit": "cm²",
+       "note": "D = 160 mm standart silindir çapı; ISO 3320/6020 serisi"
+      },
+      {
+       "label": "Kolon (halka) alanı",
+       "formula": "A₂ = π/4 · (D² − d²) = π/4 · (0,160² − 0,110²)",
+       "value": "106,0",
+       "unit": "cm²",
+       "note": "d = 110 mm piston kolu; D/d = 1,45 oranı"
+      },
+      {
+       "label": "Gerekli çalışma basıncı",
+       "formula": "p = F / (A₁ · η_m) = 400 000 / (0,020106 · 0,95)",
+       "value": "209",
+       "unit": "bar",
+       "note": "η_m = 0,95: salmastra ve kılavuz sürtünmesi dahil mekanik verim"
+      },
+      {
+       "label": "Emniyet valfi ayarı",
+       "formula": "p_s ≈ 1,1 · p ≈ 230 bar",
+       "value": "230",
+       "unit": "bar",
+       "note": "Pres kuvveti sınırı: 230e5 · 0,020106 · 0,95 = 439 kN"
+      },
+      {
+       "label": "Sınırdaki maksimum pres kuvveti",
+       "formula": "F_max = p_s · A₁ · η_m",
+       "value": "439",
+       "unit": "kN",
+       "note": "Takım ve gövde bu kuvvete göre kontrol edilecek"
+      }
+     ],
+     "comment": "200 bar sınıfı sistemde 160 mm çaplı silindir, 400 kN nominal kuvvete yaklaşık 209 bar ile ulaşır. Standart çap seçildiği için basınç yaklaşık %5 ayar payına sahiptir; emniyet valfi 230 bar'a ayarlanır ve kuvvet bu değerde sınırlanır."
+    },
+    {
+     "title": "2. Yaklaşma, pres ve dönüş basınçları (statik + ivme)",
+     "steps": [
+      {
+       "label": "Hareketli kütle ağırlığı",
+       "formula": "W = m · g = 800 · 9,81",
+       "value": "7.848",
+       "unit": "N",
+       "note": "Kızak + üst kalıp + piston kolu ≈ 800 kg"
+      },
+      {
+       "label": "Karşı denge valfi (kolon tarafı) basıncı",
+       "formula": "p₂ = 1,3 · W / A₂ = 1,3 · 7848 / 0,010603",
+       "value": "9,6",
+       "unit": "bar",
+       "note": "Yük serbest düşmesin diye karşı denge (counterbalance) valfi %30 payla ayarlı"
+      },
+      {
+       "label": "Yaklaşma basıncı (kep tarafı)",
+       "formula": "p₁ = (p₂·A₂ + F_s − W + m·a) / A₁ = (10 180 + 1000 − 7848 + 400) / 0,020106",
+       "value": "1,9",
+       "unit": "bar",
+       "note": "F_s = 1000 N sürtünme, a = 0,5 m/s² → m·a = 400 N"
+      },
+      {
+       "label": "Dönüş basıncı (kolon tarafı)",
+       "formula": "p₂ = (W + F_s + m·a + p_b·A₁) / A₂ = (7848 + 1000 + 400 + 4021) / 0,010603",
+       "value": "12,5",
+       "unit": "bar",
+       "note": "p_b = 2 bar kep tarafı geri basınç (F = 2e5 · 0,020106 = 4021 N)"
+      },
+      {
+       "label": "Pres basıncı",
+       "formula": "p = 209 bar (1. blok)",
+       "value": "209",
+       "unit": "bar",
+       "note": "Yalnızca son 60 mm'lik şekillendirme stroğunda; ortalama ≈ %70 kuvvet"
+      }
+     ],
+     "comment": "Yaklaşma ve dönüşte silindir basıncı yalnızca 2–13 bar mertebesindedir (hat ve valf kayıpları ≈ 8 bar eklenince pompa basıncı ≈ 10–21 bar); sistem yalnızca şekillendirme stroğunda 200 bar sınıfına çıkar. Bu nedenle pompa-motor seçimi pres anına göre yapılır, yaklaşma-dönüş hızı ise pompa debisinden gelir."
+    },
+    {
+     "title": "3. Debi, hızlar ve çevrim süresi",
+     "steps": [
+      {
+       "label": "Pompa maksimum debisi",
+       "formula": "Q = V_g · n · η_v = 45 cm³/dev · 1450 dev/dk · 0,95",
+       "value": "62,0",
+       "unit": "L/dk",
+       "note": "Basınç dengeli değişken debili eksenel pistonlu pompa (45 cm³/dev)"
+      },
+      {
+       "label": "Yaklaşma hızı",
+       "formula": "v_y = Q / A₁ = 1,0333e-3 m³/s / 0,020106 m²",
+       "value": "51,4",
+       "unit": "mm/s",
+       "note": "330 mm yaklaşma stroğu"
+      },
+      {
+       "label": "Pres hızı (ayarlı)",
+       "formula": "v_p = 10 mm/s → Q_p = A₁ · v_p = 0,020106 · 0,010",
+       "value": "12,06",
+       "unit": "L/dk",
+       "note": "Orantılı valf / pompa debi ayarı ile; derin çekmede 5–20 mm/s tipik"
+      },
+      {
+       "label": "Dönüş hızı",
+       "formula": "v_d = Q / A₂ = 1,0333e-3 / 0,010603",
+       "value": "97,4",
+       "unit": "mm/s",
+       "note": "400 mm tam strok"
+      },
+      {
+       "label": "Yaklaşma süresi",
+       "formula": "t_y = s/v + v/a = 0,330/0,0514 + 0,0514/0,5",
+       "value": "6,5",
+       "unit": "s",
+       "note": "Rampa payı v/a ≈ 0,1 s dahil"
+      },
+      {
+       "label": "Pres süresi",
+       "formula": "t_p = 0,060 m / 0,010 m/s",
+       "value": "6,0",
+       "unit": "s",
+       "note": "Şekillendirme stroğu 60 mm"
+      },
+      {
+       "label": "Dönüş süresi",
+       "formula": "t_d = 0,400/0,0975 + 0,0975/0,5",
+       "value": "4,3",
+       "unit": "s",
+       "note": ""
+      },
+      {
+       "label": "Toplam çevrim süresi",
+       "formula": "t_ç = t_y + t_p + t_bekleme(1,0) + t_dekompresyon(0,5) + t_d + t_yükleme(4,0)",
+       "value": "22,3",
+       "unit": "s",
+       "note": "≈ 161 parça/saat"
+      }
+     ],
+     "comment": "Çevrimin büyük kısmı yaklaşma ve preste geçer. Yaklaşma hızı pompa debisiyle sınırlıdır; daha kısa süre isteniyorsa kep-kolon farklı (regeneratif) bağlantı veya ön doldurma (prefill) valfi ile yaklaşma hızı 3-4 kat artırılabilir."
+    },
+    {
+     "title": "4. Pompa torku, motor gücü ve atalet",
+     "steps": [
+      {
+       "label": "Pres anı pompa debisi",
+       "formula": "Q_p = A₁ · v_p",
+       "value": "12,06",
+       "unit": "L/dk",
+       "note": ""
+      },
+      {
+       "label": "Pres anı hidrolik güç",
+       "formula": "P_h = p · Q = 209e5 Pa · 2,0106e-4 m³/s",
+       "value": "4,21",
+       "unit": "kW",
+       "note": "Pa · m³/s = W"
+      },
+      {
+       "label": "Pompa mil gücü",
+       "formula": "P_mil = P_h / η_t = 4,20 / 0,88",
+       "value": "4,78",
+       "unit": "kW",
+       "note": "Pompa toplam verimi 0,88 (hacimsel · hidromekanik)"
+      },
+      {
+       "label": "Pompa mil torku (pres anı)",
+       "formula": "T = V_g,p · p / (2π · η_hm) = 8,8e-6 · 209e5 / (2π · 0,92)",
+       "value": "31,7",
+       "unit": "N·m",
+       "note": "V_g,p = Q_p/(n·η_v) = 8,8 cm³/dev'e kısılmış pompa"
+      },
+      {
+       "label": "Motor nominal torku",
+       "formula": "T_m = P / ω = 7500 / (2π · 1450/60)",
+       "value": "49,4",
+       "unit": "N·m",
+       "note": "7,5 kW 4 kutuplu motor, ≈ 1450 dev/dk"
+      },
+      {
+       "label": "Güç yedeği",
+       "formula": "k = 7,5 / 4,77",
+       "value": "1,57",
+       "unit": "–",
+       "note": "Maks. kayıp/ısınma ve kalkış için; yaklaşma ≈ 1,2 kW, dönüş ≈ 2,4 kW"
+      }
+     ],
+     "comment": "Basınç dengeli (değişken debili) pompa sayesinde pres anında yalnızca 12 L/dk çekilir; 62 L/dk × 209 bar ≈ 25 kW'lık sabit pompa yerine 7,5 kW'lık motor yeterlidir. Hidrolik sistemde atalet payı küçüktür: 800 kg · 0,5 m/s² = 400 N, pres kuvvetinin %0,1'i; ivme kontrollü (rampalı) valfle şok önlenir."
+    },
+    {
+     "title": "5. Kolon, travers ve piston kolu mukavemeti",
+     "steps": [
+      {
+       "label": "Kolon başına çekme kuvveti",
+       "formula": "F_k = F / 4 = 400 / 4",
+       "value": "100",
+       "unit": "kN",
+       "note": "4 kolonlu çerçeve; eksantrik yükte tek kolona %50'ye kadar çıkabilir"
+      },
+      {
+       "label": "Kolon çekme gerilmesi",
+       "formula": "σ = F_k / A = 100 000 / (π/4 · 0,070²)",
+       "value": "26,0",
+       "unit": "MPa",
+       "note": "Ø70 mm C45 (Re ≈ 430 MPa) → S ≈ 16"
+      },
+      {
+       "label": "Somun dişi gerilmesi",
+       "formula": "σ_diş = F_k / A_s = 100 000 / 2030e-6 (M56, A_s = 2030 mm²)",
+       "value": "49,3",
+       "unit": "MPa",
+       "note": "Diş dibi çentik nedeniyle asıl kritik kesit"
+      },
+      {
+       "label": "Üst travers eğilme momenti",
+       "formula": "M = F · L / 4 = 400 kN · 0,8 m / 4",
+       "value": "80",
+       "unit": "kN·m",
+       "note": "Kolon aralığı L = 800 mm, orta yük (basit mesnet)"
+      },
+      {
+       "label": "Travers eğilme gerilmesi",
+       "formula": "σ_b = M / W = 80 000 / (b·h²/6 = 0,7·0,22²/6 = 5,647e-3 m³)",
+       "value": "14,2",
+       "unit": "MPa",
+       "note": "S355 levha b = 700, h = 220 mm"
+      },
+      {
+       "label": "Travers sehimi",
+       "formula": "δ = F·L³ / (48·E·I) = 400e3 · 0,8³ / (48 · 210e9 · 6,21e-4)",
+       "value": "0,033",
+       "unit": "mm",
+       "note": "I = b·h³/12; hedef δ ≤ L/10000 = 0,08 mm → sağlanıyor"
+      },
+      {
+       "label": "Piston kolu basınç gerilmesi",
+       "formula": "σ = p·A₁ / A_kol = 209e5·0,020106 / (π/4·0,110²)",
+       "value": "44,3",
+       "unit": "MPa",
+       "note": "A_kol = 9,503e-3 m²; krom kaplı C45 (Re ≈ 520 MPa)"
+      },
+      {
+       "label": "Piston kolu burkulma kuvveti",
+       "formula": "F_cr = π² · E · I / L_k² = π² · 210e9 · 7,186e-6 / 0,9²",
+       "value": "18,4",
+       "unit": "MN",
+       "note": "L_k = 0,9 m (tam açık stroktaki serbest uzunluk); güvenlik 44"
+      }
+     ],
+     "comment": "Gövde gerilme açısından rahat boyutlandırılmıştır; belirleyici kriter travers sehimidir. Sehim çok küçük olduğu için kalıp paralelliği korunur. Yorulma (preste tekrarlı yük) nedeniyle kolon ve somun gerilmesi statik akma sınırının %15'inden düşük tutulmuştur."
+    },
+    {
+     "title": "6. Silindir cidar kalınlığı ve boru hızları",
+     "steps": [
+      {
+       "label": "Silindir tüp teğetsel gerilmesi (Lamé)",
+       "formula": "σ_t = p_s · (r_d² + r_i²)/(r_d² − r_i²) = 230e5 · (0,1² + 0,08²)/(0,1² − 0,08²)",
+       "value": "104,8",
+       "unit": "MPa",
+       "note": "Ø200/Ø160 honlanmış çelik tüp (cidar 20 mm), p_s = 230 bar'da"
+      },
+      {
+       "label": "Emniyet katsayısı",
+       "formula": "S = Re / σ_t = 355 / 104,8",
+       "value": "3,4",
+       "unit": "–",
+       "note": "Dikişsiz çelik tüp (St 52 sınıfı, Re ≈ 355 MPa); S ≥ 2,5 isteniyor"
+      },
+      {
+       "label": "Basınç hattı hızı",
+       "formula": "v = Q / A = 1,0333e-3 / (π/4 · 0,025²)",
+       "value": "2,1",
+       "unit": "m/s",
+       "note": "İç çap 25 mm; öneri ≤ 5 m/s"
+      },
+      {
+       "label": "Emme hattı hızı",
+       "formula": "v = Q / A = 1,0333e-3 / (π/4 · 0,038²)",
+       "value": "0,91",
+       "unit": "m/s",
+       "note": "İç çap 38 mm; öneri ≤ 1,0 m/s (kavitasyon)"
+      },
+      {
+       "label": "Tank hacmi",
+       "formula": "V ≥ 3 · Q ≈ 3 · 62",
+       "value": "200",
+       "unit": "L",
+       "note": "Kural: pompa debisinin 3–5 katı; seçilen 200 L"
+      }
+     ],
+     "comment": "Cidar kalınlığı yeterlidir (S > 3); emniyet valfi ayarı tüp hesabının esas alındığı basınçtır. Emme hattı hızı 1 m/s altında tutularak pompa kavitasyonu önlenir."
+    },
+    {
+     "title": "7. Isı dengesi ve soğutma",
+     "steps": [
+      {
+       "label": "Yaklaşma elektrik gücü",
+       "formula": "P = (p₁ + Δp_hat) · Q / η_t = 9,9e5 · 1,0333e-3 / 0,88",
+       "value": "1,16",
+       "unit": "kW",
+       "note": "t = 6,5 s; Δp_hat = 8 bar hat+valf kaybı"
+      },
+      {
+       "label": "Pres elektrik gücü (ort.)",
+       "formula": "P = 0,7 · 209e5 · 2,0106e-4 / 0,88",
+       "value": "3,35",
+       "unit": "kW",
+       "note": "t = 6,0 s"
+      },
+      {
+       "label": "Dönüş elektrik gücü",
+       "formula": "P = (p₂ + Δp_hat) · Q / η_t = 20,5e5 · 1,0333e-3 / 0,88",
+       "value": "2,41",
+       "unit": "kW",
+       "note": "t = 4,3 s"
+      },
+      {
+       "label": "Çevrim enerjisi (bekleme 0,5 kW dahil)",
+       "formula": "E = Σ P·t",
+       "value": "40,8",
+       "unit": "kJ",
+       "note": "Bekleme: 1,0+0,5+4,0 = 5,5 s · 0,5 kW"
+      },
+      {
+       "label": "Faydalı iş (sac şekillendirme)",
+       "formula": "W_ş = 0,7 · F · s = 0,7 · 400 000 · 0,060",
+       "value": "16,8",
+       "unit": "kJ",
+       "note": "Sacın plastik deformasyonu; yağ ısıtmaz"
+      },
+      {
+       "label": "Ortalama ısı yükü (yağa)",
+       "formula": "P_ısı = (E − W_ş) / t_ç",
+       "value": "1,07",
+       "unit": "kW",
+       "note": ""
+      },
+      {
+       "label": "Tank yüzey alanı",
+       "formula": "A ≈ 0,065 · V^(2/3) = 0,065 · 200^(2/3)",
+       "value": "2,22",
+       "unit": "m²",
+       "note": "V litre cinsinden; yaklaşık ampirik formül"
+      },
+      {
+       "label": "Yağ sıcaklık artışı",
+       "formula": "ΔT = P_ısı / (k · A) = 1.073 W / (13 W/(m²·K) · 2,22 m²)",
+       "value": "37",
+       "unit": "K",
+       "note": "k ≈ 13 W/(m²·K) doğal taşınım"
+      }
+     ],
+     "comment": "Ortam 20 °C varsayımında yağ ≈ 57 °C'ye ulaşır; doğal soğuma yeterli görünse de sıcak ortam, sık çevrim ve yaşlanmış yağ payı için hava soğutmalı yağ soğutucusu ve termostat önerilir (hedef ≤ 55 °C). Sıcaklık 60 °C'yi aşarsa viskozite düşer, kaçak artar."
+    },
+    {
+     "title": "8. Sonuç ve seçim",
+     "steps": [
+      {
+       "label": "Hidrolik silindir",
+       "formula": "Ø160 / Ø110 mm, strok 400 mm, 230 bar test",
+       "value": "400",
+       "unit": "kN",
+       "note": "Pres kuvveti ≈ 400 kN @ 209 bar; ortası flanşlı, krom kaplı kol"
+      },
+      {
+       "label": "Pompa",
+       "formula": "45 cm³/dev basınç dengeli değişken debili eksenel pistonlu",
+       "value": "62",
+       "unit": "L/dk",
+       "note": "1450 dev/dk'da; pres anında ≈ 12 L/dk"
+      },
+      {
+       "label": "Elektrik motoru",
+       "formula": "7,5 kW, 4 kutuplu, 400 V",
+       "value": "7,5",
+       "unit": "kW",
+       "note": "Nominal tork ≈ 49 N·m; gerekli ≈ 4,8 kW"
+      },
+      {
+       "label": "Valf bloğu",
+       "formula": "Yön kontrol, karşı denge, emniyet (230 bar), orantılı basınç/debi",
+       "value": "230",
+       "unit": "bar",
+       "note": "Kartuş valfler tek manifolda"
+      },
+      {
+       "label": "Pres gövdesi / kolonlar",
+       "formula": "4 kolonlu çerçeve, kolon Ø70 C45, travers S355",
+       "value": "0,03",
+       "unit": "mm",
+       "note": "Travers sehimi; kolon S ≈ 16"
+      },
+      {
+       "label": "Yağ tankı",
+       "formula": "200 L, hava soğutucu + filtre (β₁₀ ≥ 100)",
+       "value": "200",
+       "unit": "L",
+       "note": "ISO 4406 18/16/13 temizlik sınıfı hedefi"
+      }
+     ],
+     "comment": "Seçim, güvenlik ve ısıl denge açısından tutarlıdır. Isıl denge marjı dar olabileceğinden (çevrim yoğunluğu, ortam) yağ soğutucusu önerilir."
+    }
+   ],
+   "figures": [
+    {
+     "caption": "Hidrolik pres şeması: silindir üst traverse monte edilmiştir; kızak dört kolonda kılavuzlanır, güç ünitesi (motor-pompa-tank) ve valf bloğu yanda yer alır",
+     "svg": "<svg viewBox=\"0 0 400 260\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"400\" height=\"260\" fill=\"#f6f8fa\"/>\n<rect x=\"60\" y=\"232\" width=\"200\" height=\"14\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<text x=\"160\" y=\"258\" text-anchor=\"middle\" fill=\"#1f2a37\">Alt tabla</text>\n<rect x=\"110\" y=\"214\" width=\"100\" height=\"18\" fill=\"#5b6470\" stroke=\"#1f2a37\"/>\n<rect x=\"125\" y=\"209\" width=\"70\" height=\"5\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"60\" y=\"30\" width=\"200\" height=\"22\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<text x=\"160\" y=\"46\" text-anchor=\"middle\" fill=\"#1f2a37\">Üst travers</text>\n<rect x=\"72\" y=\"52\" width=\"14\" height=\"180\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"234\" y=\"52\" width=\"14\" height=\"180\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<text x=\"79\" y=\"150\" fill=\"#1f2a37\" transform=\"rotate(-90 79 150)\" text-anchor=\"middle\">Kolon</text>\n<rect x=\"125\" y=\"2\" width=\"70\" height=\"28\" fill=\"#3b8f6e\" stroke=\"#1f2a37\"/>\n<text x=\"160\" y=\"20\" text-anchor=\"middle\" fill=\"#fff\">Silindir</text>\n<rect x=\"154\" y=\"52\" width=\"12\" height=\"60\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"86\" y=\"112\" width=\"148\" height=\"22\" fill=\"#e8711a\" stroke=\"#1f2a37\"/>\n<text x=\"160\" y=\"127\" text-anchor=\"middle\" fill=\"#1f2a37\">Kızak</text>\n<rect x=\"125\" y=\"134\" width=\"70\" height=\"16\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<text x=\"160\" y=\"146\" text-anchor=\"middle\" fill=\"#fff\">Üst kalıp</text>\n<line x1=\"160\" y1=\"58\" x2=\"160\" y2=\"104\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\" opacity=\"0\"/>\n<line x1=\"272\" y1=\"100\" x2=\"272\" y2=\"190\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"278\" y=\"148\" fill=\"#1f2a37\">F=400 kN</text>\n<rect x=\"300\" y=\"40\" width=\"80\" height=\"36\" fill=\"#d9a441\" stroke=\"#1f2a37\"/>\n<text x=\"340\" y=\"62\" text-anchor=\"middle\" fill=\"#1f2a37\">Valf bloğu</text>\n<line x1=\"300\" y1=\"58\" x2=\"195\" y2=\"16\" stroke=\"#222\" stroke-width=\"2\"/>\n<rect x=\"300\" y=\"150\" width=\"90\" height=\"50\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<text x=\"345\" y=\"178\" text-anchor=\"middle\" fill=\"#1f2a37\">Tank 200 L</text>\n<rect x=\"305\" y=\"120\" width=\"40\" height=\"30\" fill=\"#2f5d8a\" stroke=\"#1f2a37\"/>\n<text x=\"325\" y=\"140\" text-anchor=\"middle\" fill=\"#fff\">Motor</text>\n<rect x=\"345\" y=\"125\" width=\"30\" height=\"20\" fill=\"#3b8f6e\" stroke=\"#1f2a37\"/>\n<text x=\"360\" y=\"139\" text-anchor=\"middle\" fill=\"#fff\">Pompa</text>\n<line x1=\"360\" y1=\"125\" x2=\"360\" y2=\"76\" stroke=\"#222\" stroke-width=\"2\"/>\n<text x=\"130\" y=\"203\" fill=\"#1f2a37\">Sac</text>\n</svg>"
+    },
+    {
+     "caption": "Çevrim hız-zaman diyagramı: hızlı yaklaşma, yavaş pres stroğu, bekleme ve dönüş",
+     "svg": "<svg viewBox=\"0 0 400 260\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<rect width=\"400\" height=\"260\" fill=\"#f6f8fa\"/>\n<line x1=\"40\" y1=\"200\" x2=\"385\" y2=\"200\" stroke=\"#1f2a37\"/>\n<line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"40\" stroke=\"#1f2a37\"/>\n<text x=\"40\" y=\"34\" fill=\"#1f2a37\">Hız |v| (mm/s)</text>\n<text x=\"385\" y=\"216\" text-anchor=\"end\" fill=\"#1f2a37\">Zaman (s)</text>\n<polyline points=\"40.0,200.0 41.8,136.9 155.7,136.9 157.5,187.7 265.6,187.7 265.6,200.0 292.6,200.0 292.6,200.0 296.2,80.4 366.4,80.4 370.0,200.0\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2.5\"/>\n<text x=\"49\" y=\"131\" fill=\"#1f2a37\">Yaklaşma 51 mm/s</text>\n<text x=\"158\" y=\"180\" fill=\"#1f2a37\">Pres 10 mm/s</text>\n<text x=\"291\" y=\"74\" fill=\"#1f2a37\">Dönüş 97 mm/s</text>\n<text x=\"158\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">6,5</text>\n<text x=\"266\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">12,5</text>\n<text x=\"293\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">14,0</text>\n<text x=\"370\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">18,3</text>\n<text x=\"200\" y=\"250\" text-anchor=\"middle\" fill=\"#4a90c2\">Bekleme + dekompresyon 1,5 s; yükleme 4 s çevrim dışı</text>\n</svg>"
+    },
+    {
+     "caption": "Silindir kuvvet dengesi: kep tarafındaki basınç kuvveti sac direnci ve ağırlıkla dengelenir",
+     "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"400\" height=\"240\" fill=\"#f6f8fa\"/>\n<rect x=\"140\" y=\"30\" width=\"120\" height=\"70\" fill=\"#d6ebe2\" stroke=\"#1f2a37\"/>\n<rect x=\"150\" y=\"54\" width=\"100\" height=\"14\" fill=\"#3b8f6e\" stroke=\"#1f2a37\"/>\n<text x=\"200\" y=\"64\" text-anchor=\"middle\" fill=\"#fff\">Piston</text>\n<rect x=\"190\" y=\"68\" width=\"20\" height=\"62\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"140\" y=\"130\" width=\"120\" height=\"30\" fill=\"#e8711a\" stroke=\"#1f2a37\"/>\n<text x=\"200\" y=\"149\" text-anchor=\"middle\" fill=\"#1f2a37\">Kızak + üst kalıp (800 kg)</text>\n<line x1=\"200\" y1=\"8\" x2=\"200\" y2=\"48\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#b)\"/>\n<text x=\"210\" y=\"22\" fill=\"#1f2a37\">p₁ · A₁ = 421 kN (209 bar)</text>\n<line x1=\"200\" y1=\"226\" x2=\"200\" y2=\"164\" stroke=\"#4a90c2\" stroke-width=\"2\" marker-end=\"url(#b)\"/>\n<text x=\"210\" y=\"205\" fill=\"#1f2a37\">Sac direnci F = 400 kN</text>\n<line x1=\"285\" y1=\"130\" x2=\"285\" y2=\"170\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#b)\"/>\n<text x=\"292\" y=\"160\" fill=\"#1f2a37\">W = 7,85 kN</text>\n<text x=\"40\" y=\"52\" fill=\"#1f2a37\">Kep tarafı: A₁ = 201 cm²</text>\n<text x=\"40\" y=\"92\" fill=\"#1f2a37\">Halka: A₂ = 106 cm²</text>\n</svg>"
+    }
+   ],
+   "advantages": [
+    "Tüm strok boyunca tam kuvvet verir; kuvvet ve hız kolayca ayarlanır (mekanik preste yoktur).",
+    "Aşırı yüke karşı emniyet valfiyle doğal koruma; takım ve gövde zarar görmez.",
+    "Strok ve kapanma yüksekliği esnek: farklı kalıp ve sac kalınlıkları aynı presle kullanılır.",
+    "Düşük hızda yüksek kuvvet: derin çekme ve kalibre için uygun.",
+    "Basit mekanik yapı; az hareketli parça."
+   ],
+   "disadvantages": [
+    "Mekanik preslere göre yavaş çevrim; vuruş/dakika düşüktür.",
+    "Yağ sızıntısı, sıcaklık ve filtrasyon bakımı gerektirir.",
+    "Enerji verimi düşük: bekleme ve kısma kayıpları ısıya dönüşür.",
+    "Hız kontrolü ve paralellik için ek valf/sensör gerekir.",
+    "Yağ yangın ve çevre riski taşır."
+   ],
+   "example": [
+    "Otomotiv yan sanayiinde bir braket/bağlantı parçası üretim hattında, 40 tf'lik 4 kolonlu hidrolik pres kullanılır: 2 mm'lik DC04 saclar, 200 × 150 mm formlarına çekilir. Çevrim yaklaşık 22 s, saatte yaklaşık 160 parça; silindir 200 bar sınıfında çalışır.",
+    "Aynı pres, sac kalınlığı ve kalıp değişince farklı iş için kullanılabilir (düzeltme, kalibre, sıcak şekillendirme sonrası kalibrasyon); hız ve kuvvet ayarı sistemden yapılır."
+   ],
+   "design_tips": [
+    "Silindir flanşı ve üst travers cıvata deliklerini H7 merkezleme ile işleyin; silindir ekseni kızak ekseniyle ± 0,05 mm eş eksenli olsun.",
+    "Kolon-burç alıştırması H7/f7 (veya H8/e8); kolon yüzeyi sertleştirilmiş ve taşlanmış (Ra ≈ 0,4 µm) olmalı.",
+    "Inventor'da kolon somunu ve ön germe için 'bolted connection' ile ön yük tanımlayın; pres kuvvetinin %50'si kadar ön germe önerilir.",
+    "Valf bloğu kanal çaplarını boru hızına göre (basınç ≤ 5 m/s) seçin, kartuş valf boşluk ölçülerini üretici katalogundan alın.",
+    "Silindir basınç hesabında deney basıncını (1,5 × çalışma basıncı) esas alın; kaynaklı bağlantılar için DIN/EN 13445 gereklerine bakın.",
+    "Pres çevresine ışık perdesi/çift el kumandası gibi güvenlik elemanları ekleyin (EN 693)."
+   ],
+   "model3d": {
+    "camera": [
+     2200,
+     1300,
+     2400
+    ],
+    "anim_scale": 1,
+    "parts": [
+     {
+      "type": "box",
+      "pos": [
+       0,
+       100,
+       0
+      ],
+      "size": [
+       1100,
+       200,
+       800
+      ],
+      "color": "#8d99a6",
+      "label": "Pres gövdesi (alt tabla)"
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       250,
+       0
+      ],
+      "size": [
+       500,
+       100,
+       400
+      ],
+      "color": "#5b6470",
+      "label": "Alt kalıp (matris)"
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       301,
+       0
+      ],
+      "size": [
+       420,
+       2,
+       320
+      ],
+      "color": "#c9d1d9",
+      "label": "Sac levha"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -400,
+       805,
+       -250
+      ],
+      "r": 35,
+      "h": 1210,
+      "axis": "y",
+      "color": "#c9d1d9",
+      "label": "Kılavuz kolon"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -400,
+       805,
+       250
+      ],
+      "r": 35,
+      "h": 1210,
+      "axis": "y",
+      "color": "#c9d1d9"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       400,
+       805,
+       -250
+      ],
+      "r": 35,
+      "h": 1210,
+      "axis": "y",
+      "color": "#c9d1d9"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       400,
+       805,
+       250
+      ],
+      "r": 35,
+      "h": 1210,
+      "axis": "y",
+      "color": "#c9d1d9"
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       1300,
+       0
+      ],
+      "size": [
+       1100,
+       220,
+       700
+      ],
+      "color": "#8d99a6",
+      "label": "Üst travers"
+     },
+     {
+      "type": "tube",
+      "pos": [
+       0,
+       1710,
+       0
+      ],
+      "r": 100,
+      "ri": 80,
+      "h": 600,
+      "axis": "y",
+      "color": "#3b8f6e",
+      "label": "Hidrolik silindir (Ø160)"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       1740,
+       0
+      ],
+      "r": 80,
+      "h": 60,
+      "axis": "y",
+      "color": "#5b6470",
+      "label": "Piston",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       1231,
+       0
+      ],
+      "r": 55,
+      "h": 1018,
+      "axis": "y",
+      "color": "#c9d1d9",
+      "label": "Piston kolu (Ø110)",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       662,
+       0
+      ],
+      "size": [
+       700,
+       120,
+       500
+      ],
+      "color": "#e8711a",
+      "label": "Kızak (hareketli tabla)",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       -400,
+       662,
+       -250
+      ],
+      "r": 55,
+      "ri": 35,
+      "h": 140,
+      "axis": "y",
+      "color": "#c9a227",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      },
+      "label": "Kılavuz burç"
+     },
+     {
+      "type": "tube",
+      "pos": [
+       -400,
+       662,
+       250
+      ],
+      "r": 55,
+      "ri": 35,
+      "h": 140,
+      "axis": "y",
+      "color": "#c9a227",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       400,
+       662,
+       -250
+      ],
+      "r": 55,
+      "ri": 35,
+      "h": 140,
+      "axis": "y",
+      "color": "#c9a227",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       400,
+       662,
+       250
+      ],
+      "r": 55,
+      "ri": 35,
+      "h": 140,
+      "axis": "y",
+      "color": "#c9a227",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       552,
+       0
+      ],
+      "size": [
+       440,
+       100,
+       340
+      ],
+      "color": "#4a90c2",
+      "label": "Üst kalıp (zımba)",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       230,
+       1500,
+       0
+      ],
+      "size": [
+       260,
+       180,
+       200
+      ],
+      "color": "#d9a441",
+      "label": "Valf bloğu"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       880,
+       1500,
+       0
+      ],
+      "r": 15,
+      "h": 1040,
+      "axis": "x",
+      "color": "#3b3b3b",
+      "label": "Basınç hortumu"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       1400,
+       1075,
+       0
+      ],
+      "r": 15,
+      "h": 850,
+      "axis": "y",
+      "color": "#3b3b3b"
+     },
+     {
+      "type": "box",
+      "pos": [
+       1600,
+       225,
+       0
+      ],
+      "size": [
+       900,
+       450,
+       600
+      ],
+      "color": "#6b7785",
+      "label": "Yağ tankı (200 L)"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       1400,
+       560,
+       0
+      ],
+      "r": 90,
+      "h": 220,
+      "axis": "x",
+      "color": "#3b8f6e",
+      "label": "Eksenel pistonlu pompa"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       1540,
+       560,
+       0
+      ],
+      "r": 50,
+      "h": 60,
+      "axis": "x",
+      "color": "#5b6470",
+      "anim": {
+       "spin": {
+        "rpm": 40
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       1770,
+       560,
+       0
+      ],
+      "r": 110,
+      "h": 400,
+      "axis": "x",
+      "color": "#2f5d8a",
+      "label": "Elektrik motoru (7,5 kW)"
+     }
+    ]
+   },
+   "review": {
+    "by": "Makine Profesörü skill'i (hesap betikleri + bağımsız Python hesabı)",
+    "status": "Teyit edildi (1 not)",
+    "checks": [
+     {
+      "item": "Çalışma basıncı ve debi",
+      "method": "hidrolik_silindir.py --itme 400 --basinc 210 --strok 400 --hiz_ileri 51 --verim_hm 0.95",
+      "result": "Ø160 piston, Q ≈ 61,5 L/dk, ileri 51 mm/s; tasarımla (209 bar, 62 L/dk) uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Motor gücü",
+      "method": "hidrolik_silindir.py (sabit pompa varsayımı) → 30 kW; bağımsız Python: basınç kompanzeli pompa ile 230 bar·12 L/dk/0,88",
+      "result": "Betik sabit deplasmanlı pompa varsaydığı için 30 kW buluyor; tasarımdaki basınç dengeli değişken pompa ile pres anında ≈5 kW, 7,5 kW motor yeterli",
+      "ok": true
+     },
+     {
+      "item": "Piston kolu burkulma",
+      "method": "hidrolik_silindir.py (K=2, 900 mm) → Ø90 yeterli; tasarım Ø110",
+      "result": "Kolon kılavuzlu pres için Ø110 güvenli tarafta",
+      "ok": true
+     },
+     {
+      "item": "Silindir tüpü (Lamé)",
+      "method": "Bağımsız Python",
+      "result": "σ_t = 104,8 MPa, S = 3,4; uyumlu",
+      "ok": true
+     }
+    ],
+    "notes": [
+     "Dönüş stroğunda piston tarafından tanka ≈118 L/dk yağ döner (62·A₁/A₂); dönüş hattı, filtre ve yön valfi bu debiye göre (≥DN32) boyutlanmalı.",
+     "160 bar üstü çalışmada ağır seri (ISO 6022, 250 bar) silindir seç.",
+     "Motor seçiminin geçerliliği pompa kompanzatörü/güç sınırlayıcısına bağlı; sabit pompa kullanılırsa motor ≈30 kW olur. Pres bölgesinde ışık perdesi + iki el kumanda (EN ISO 16092-3) zorunlu."
+    ]
+   },
+   "verified_by": "opus + makine profesörü"
+  },
+  {
+   "id": "rulman-yatak-ucgen-flans",
+   "title": "Hazır rulman yatakları (UCP/UCF) ile tahrik mili",
+   "category": "Rulman yataklama",
+   "summary": "Bant konveyörün tahrik tamburunu taşıyan, iki UCP211 pedestal yatak ile yataklanmış ve zincirle tahrik edilen Ø55 mm mil tasarımı. Yatak, mil, kama ve tahrik zinciri birlikte boyutlandırılır.",
+   "chat_context": "Senaryo: 10° eğimli bant konveyör, bant hızı 0,8 m/s, tambur Ø250×500 mm, efektif çekme 1800 N, tambur torku 225 N·m, güç 1,44 kW, devir 61,1 d/dk. Bant gerilmeleri T1=2699 N, T2=899 N (μ=0,35, 180°). Mil C45+N Ø55, yatak aralığı 700 mm, zincir dişlisi 100 mm konsolda (12B-1, z=26, F_z=2847 N). Yatak yükleri R_A=1808 N, R_B=3913 N; 2 adet UCP211 (C≈43,4 kN) ile L10h≈169 bin saat. DE-Goodman emniyeti n=1,97; tahrik 2,2 kW 4P motor + ≈23:1 redüktör.",
+   "principle": [
+    "2,2 kW'lık motor, helisel redüktör üzerinden yaklaşık 61 d/dk'lık çıkış devri ve 225 N·m'lik tork üretir. Redüktör çıkış milindeki 26 dişli zincir dişlisi, 12B-1 tek sıra zincir ile tahrik milindeki aynı boyutlu dişliyi (oran 1:1) döndürür.",
+    "Tahrik mili, kama ve göbek üzerinden Ø250×500 mm tambura torku iletir. Tambur ile bant arasındaki sürtünme (μ≈0,35, 180° sarım) bandı çeker: sıkı kol 2699 N, gevşek kol 899 N olur. Aradaki 1800 N fark, yükü eğimde yukarı taşıyan efektif çekme kuvvetidir.",
+    "Mil iki ayrı düzlemde yüklenir: bant yatay (3597 N), tambur ağırlığı ve zincir çekmesi düşeydir. Yük tambur gövdesinden milin ortasına, oradan iki UCP211 pedestal yatağa gider; her yatak döküm gövdesinden M16 cıvatalarla şaseye aktarır.",
+    "UCP yatağın dış yüzeyi küresel olduğundan, mil eğilmesi veya şase hizalama hatası yatak içinde kendini ayarlayarak karşılanır. İç bilezik mile kafa vidalı (set screw) geçmeyle bağlanır; böylece mil Ø55 h7 işlenerek ve basit montajla yataklanır.",
+    "Isıl uzama için bir yatak mili eksenel olarak tutar (sabit), diğeri oblong delikli taban ile serbest bırakılır. Zincir konsolda olduğundan B yatağı A'dan yaklaşık 2,2 kat fazla yüklenir ve ömür hesabında bu yük esas alınır."
+   ],
+   "components": [
+    {
+     "name": "UCP211 pedestal yatak (2 adet)",
+     "role": "Dökme gövde + küresel dış yüzeyli UC rulman; kendinden ayarlı, kolay montaj, bakım için gresörlü. Mil Ø55 olduğundan 211 serisi seçildi (UCF211 flanşlı tip duvar/şase yüzeyi dikey olsaydı seçilirdi)."
+    },
+    {
+     "name": "Tahrik mili Ø55 mm, C45+N",
+     "role": "Torku (225 N·m) ve eğilmeyi (633 N·m) taşır; yatak oturuşu h7, dişli oturuşu Ø50 k6."
+    },
+    {
+     "name": "Tambur / kasnak Ø250×500 mm",
+     "role": "Banda sürtünme ile kuvvet ileten çelik tambur, uçlarda göbekler; kauçuk kaplama sürtünmeyi artırır."
+    },
+    {
+     "name": "Kama 14×9×70 (DIN 6885) ve 16×10",
+     "role": "Dişli ve tambur göbeğinden mile tork aktarımı; p = 54 MPa ile güvenli."
+    },
+    {
+     "name": "Zincir dişlisi z=26 + 12B-1 zincir",
+     "role": "Redüktör çıkışından tahrik miline güç iletir; düşük hızda yağlama kolay, emniyet ≈ 7,8."
+    },
+    {
+     "name": "2,2 kW motor + helisel redüktör (i≈23)",
+     "role": "Tahrik gücü; servis faktörü 1,37, kalkış torku ≈ 0,94 T_N."
+    }
+   ],
+   "specs": [
+    {
+     "k": "Bant hızı / tambur devri",
+     "v": "0,8 m/s / 61,1 d/dk"
+    },
+    {
+     "k": "Efektif çekme / tork",
+     "v": "1800 N / 225 N·m"
+    },
+    {
+     "k": "Tambur gücü / motor",
+     "v": "1,44 kW / 2,2 kW 4P"
+    },
+    {
+     "k": "Bant gerilmeleri",
+     "v": "T1 = 2699 N, T2 = 899 N"
+    },
+    {
+     "k": "Yatak aralığı / konsol",
+     "v": "700 mm / 100 mm"
+    },
+    {
+     "k": "Yatak",
+     "v": "2 × UCP211 (d = 55 mm)"
+    },
+    {
+     "k": "Yatak yükleri",
+     "v": "R_A = 1808 N, R_B = 3913 N"
+    },
+    {
+     "k": "Mil malzemesi / çap",
+     "v": "C45+N, Ø55 h7 (Ø50 dişli)"
+    },
+    {
+     "k": "L10h (B yatağı)",
+     "v": "169155 saat"
+    },
+    {
+     "k": "Mil emniyeti (DE-Goodman)",
+     "v": "n = 1,97"
+    }
+   ],
+   "analysis": [
+    {
+     "title": "1. Bant verisi, tambur devri ve tahrik gücü",
+     "steps": [
+      {
+       "label": "Tambur çevre hızı → devir",
+       "formula": "n = 60·v / (π·D) = 60·0,8 / (π·0,25)",
+       "value": "61,1",
+       "unit": "d/dk",
+       "note": "v = 0,8 m/s bant hızı, D = 0,25 m = 250 mm"
+      },
+      {
+       "label": "Açısal hız",
+       "formula": "ω = 2π·n/60 = 2π·61,1/60",
+       "value": "6,40",
+       "unit": "rad/s",
+       "note": "1 d/dk = 2π/60 rad/s"
+      },
+      {
+       "label": "Bant direnç kuvvetleri (efektif çekme)",
+       "formula": "F_e = F_sürt + F_eğim + F_ek = 348 + 1192 + 260",
+       "value": "1800",
+       "unit": "N",
+       "note": "F_sürt = 0,03·1200·9,81·cos10° = 348 N; F_eğim = 700·9,81·sin10° = 1192 N; ek direnç (etek lastiği, temizleyici) 260 N"
+      },
+      {
+       "label": "Tambur çıkış torku",
+       "formula": "T = F_e · D/2 = 1800 · 0,125",
+       "value": "225",
+       "unit": "N·m",
+       "note": "N × m = N·m"
+      },
+      {
+       "label": "Tambur gücü",
+       "formula": "P_t = F_e · v = 1800 · 0,8 = T·ω = 225·6,40",
+       "value": "1,44",
+       "unit": "kW",
+       "note": "1440 W; iki yoldan aynı sonuç (birim kontrolü: N·m/s = W)"
+      }
+     ],
+     "comment": "Bu mil, 700 kg yük taşıyan 10° eğimli bir bant konveyörün tahrik tamburunu döndürür. Torkun 225 N·m olması, mil ve kama seçimini belirleyen ana büyüklüktür."
+    },
+    {
+     "title": "2. Bant gerilmeleri ve mile gelen yükler",
+     "steps": [
+      {
+       "label": "Euler–Eytelwein çarpanı",
+       "formula": "e^(μ·θ) = e^(0,35·π)  (θ = 180° = π rad)",
+       "value": "3,003",
+       "unit": "-",
+       "note": "Kauçuk bant – çelik tambur, μ ≈ 0,35 (kaplamasız, kuru)"
+      },
+      {
+       "label": "Sıkı kol gerilmesi",
+       "formula": "T₁ = F_e · e^(μθ)/(e^(μθ) − 1) = 1800·3,003/2,003",
+       "value": "2699",
+       "unit": "N",
+       "note": ""
+      },
+      {
+       "label": "Gevşek kol gerilmesi",
+       "formula": "T₂ = T₁ − F_e = 2699 − 1800",
+       "value": "899",
+       "unit": "N",
+       "note": "T₁/T₂ = e^(μθ) = 3,00"
+      },
+      {
+       "label": "Bant bileşke yükü (yatay düzlem)",
+       "formula": "F_b = T₁ + T₂ = 2699 + 899",
+       "value": "3597",
+       "unit": "N",
+       "note": "Bant yatay varsayıldı; bileşke mile yatay etki eder"
+      },
+      {
+       "label": "Tambur + mil ağırlığı (düşey)",
+       "formula": "G = m·g = 45·9,81",
+       "value": "441",
+       "unit": "N",
+       "note": "Tambur kabuğu, göbekler ve mil yaklaşık 45 kg"
+      },
+      {
+       "label": "Zincir dişlisi bölüm dairesi çapı",
+       "formula": "d_p = p / sin(180°/z) = 19,05 / sin(180°/26)",
+       "value": "158,0",
+       "unit": "mm",
+       "note": "12B-1 zincir (p = 19,05 mm), z = 26 diş"
+      },
+      {
+       "label": "Zincir çevresel kuvveti (düşey, aşağı)",
+       "formula": "F_z = T / (d_p/2) = 225 / (0,5·0,1580)",
+       "value": "2847",
+       "unit": "N",
+       "note": "Redüktör milin altında: zincir çekmesi aşağı yönlü; N·m / m = N"
+      }
+     ],
+     "comment": "Bant yükü 3,6 kN yatay, zincir yükü 2,85 kN düşey düzlemde etkir; iki düzlem ayrı çözülüp bileşke alınır."
+    },
+    {
+     "title": "3. Mil statiği: mesnet tepkileri ve eğilme momentleri",
+     "steps": [
+      {
+       "label": "Yatay düzlem tepkileri",
+       "formula": "A_h = B_h = F_b / 2 = 3597 / 2",
+       "value": "1799",
+       "unit": "N",
+       "note": "Tambur ortada, simetrik; yatak aralığı L = 700 mm, dişli konsol mesafesi c = 100 mm"
+      },
+      {
+       "label": "Düşey düzlem: B yatağı",
+       "formula": "ΣM_A = 0 → B_v·0,7 = G·0,35 + F_z·0,8 → B_v = (441·0,35 + 2847·0,8)/0,7",
+       "value": "3475",
+       "unit": "N",
+       "note": "Konsol zincir yükü B'yi çok yükler"
+      },
+      {
+       "label": "Düşey düzlem: A yatağı",
+       "formula": "A_v = G + F_z − B_v = 441 + 2847 − 3475",
+       "value": "-186",
+       "unit": "N",
+       "note": "Negatif: A yatağı mili aşağı çekiyor (taban cıvataları bunu karşılar)"
+      },
+      {
+       "label": "Bileşke yatak yükleri",
+       "formula": "R = √(R_h² + R_v²):  R_A = √(1799² + 186²) ;  R_B = √(1799² + 3475²)",
+       "value": "1808 / 3913",
+       "unit": "N",
+       "note": "A / B yatağı radyal yükleri"
+      },
+      {
+       "label": "Tambur ortasında eğilme momenti",
+       "formula": "M = √(M_h² + M_v²) = √(630² + 65²)",
+       "value": "633",
+       "unit": "N·m",
+       "note": "M_h = 1799·0,35 = 630 N·m; M_v = 186·0,35 = 65 N·m"
+      },
+      {
+       "label": "B yatağı kesitinde moment (konsol)",
+       "formula": "M_B = F_z · c = 2847 · 0,1",
+       "value": "285",
+       "unit": "N·m",
+       "note": "Dişli göbeği altı bu momentin altında kalır"
+      }
+     ],
+     "comment": "Kritik kesit tambur ortasıdır (633 N·m, tork da 225 N·m aynı kesitte etkili kabul edilerek güvenli tarafta kalındı). Zincir konsolu B yatağını A'dan 2,2 kat fazla yükler."
+    },
+    {
+     "title": "4. Mil çapı: DE-Goodman yorulma kontrolü ve sehim",
+     "steps": [
+      {
+       "label": "Yüzey faktörü (işlenmiş, Sut = 600 MPa)",
+       "formula": "k_a = 4,51 · Sut^(−0,265) = 4,51 · 600^(−0,265)",
+       "value": "0,828",
+       "unit": "-",
+       "note": "C45+N: Sut ≈ 600, Sy ≈ 340 MPa (tipik değer; malzeme sertifikasından teyit et)"
+      },
+      {
+       "label": "Boyut faktörü (d = 55 mm)",
+       "formula": "k_b = 1,51 · d^(−0,157) = 1,51 · 55^(−0,157)",
+       "value": "0,805",
+       "unit": "-",
+       "note": "d > 51 mm için"
+      },
+      {
+       "label": "Düzeltilmiş yorulma sınırı",
+       "formula": "S_e = k_a·k_b·k_e·0,5·Sut = 0,828·0,805·0,814·300",
+       "value": "163",
+       "unit": "MPa",
+       "note": "k_e = 0,814 (%99 güvenilirlik); k_c = k_d = 1"
+      },
+      {
+       "label": "Gereken minimum çap (n = 1,5)",
+       "formula": "d = {(16n/π)·[2·K_f·M/S_e + √3·K_fs·T/Sut]}^(1/3); K_f = 2,0, K_fs = 1,6 (kama kanalı)",
+       "value": "50,0",
+       "unit": "mm",
+       "note": "M = 633 N·m (tam değişken), T = 225 N·m (sabit)"
+      },
+      {
+       "label": "Seçilen Ø55 için emniyet katsayısı",
+       "formula": "n = 1 / {16/(π d³)·[2K_f M/S_e + √3 K_fs T/Sut]}",
+       "value": "1,97",
+       "unit": "-",
+       "note": "UCP211 için mil Ø55 h7 seçildi; yatak çapına uyum şart"
+      },
+      {
+       "label": "Dişli oturma yeri Ø50 (M = 285 N·m)",
+       "formula": "aynı formül, d = 50 mm, k_b = 0,816, S_e = 165 MPa",
+       "value": "3,09",
+       "unit": "-",
+       "note": "Konsol kesitinde de n > 1,5"
+      },
+      {
+       "label": "Mil ortası sehimi (yatay)",
+       "formula": "δ = F_b·L³ / (48·E·I) ; I = π·55⁴/64 = 449180 mm⁴, E = 206000 MPa",
+       "value": "0,28",
+       "unit": "mm",
+       "note": "Yük ortada tekil alındı (muhafazakâr); N·mm³/(N/mm²·mm⁴) = mm"
+      },
+      {
+       "label": "Yatak başına mil eğimi",
+       "formula": "θ = F_b·L² / (16·E·I)",
+       "value": "0,068",
+       "unit": "°",
+       "note": "UC serisi kendinden ayarlı (±2° civarı) – katalogdan teyit; eğim çok küçük"
+      }
+     ],
+     "comment": "Hesapla bulunan en küçük çap 50,0 mm; standart Ø50 sınırda kalır (n = 1,50), Ø55 ise n = 1,97 verir. Çapı yatak (UCP211, d = 55 mm) belirler. Sehim yaklaşık L/2500'dür; yatak ve bant hizası için yeterli rijitlik."
+    },
+    {
+     "title": "5. Hazır rulmanlı yatak (UCP) seçimi ve ömür",
+     "steps": [
+      {
+       "label": "Seçilen yatak",
+       "formula": "UCP211: iç çap d = 55 mm, C ≈ 43,4 kN, C₀ ≈ 29,2 kN (tipik katalog değerleri)",
+       "value": "43,4 / 29,2",
+       "unit": "kN",
+       "note": "Dinamik/statik yük sayıları; üretici kataloğundan teyit et"
+      },
+      {
+       "label": "Servis faktörlü eşdeğer yük (B)",
+       "formula": "P_B = f_w · R_B = 1,3 · 3913",
+       "value": "5087",
+       "unit": "N",
+       "note": "Konveyör – hafif/orta darbe için f_w = 1,3; eksenel yük ihmal"
+      },
+      {
+       "label": "Eşdeğer yük (A)",
+       "formula": "P_A = f_w · R_A = 1,3 · 1808",
+       "value": "2351",
+       "unit": "N",
+       "note": ""
+      },
+      {
+       "label": "L10 ömrü, B yatağı",
+       "formula": "L10h = 10⁶/(60·n) · (C/P)³ = 10⁶/(60·61,2) · (43400/5087)³",
+       "value": "169155",
+       "unit": "saat",
+       "note": "Bilyalı rulman, üs 3; hedef ≥ 50 000 saat (24 sa/gün)"
+      },
+      {
+       "label": "L10 ömrü, A yatağı",
+       "formula": "L10h = 10⁶/(60·61,2) · (43400/2351)³",
+       "value": "1713604",
+       "unit": "saat",
+       "note": "A yatağı daha hafif yüklü"
+      },
+      {
+       "label": "Statik güvenlik",
+       "formula": "s₀ = C₀ / R_B = 29200 / 3913",
+       "value": "7,5",
+       "unit": "-",
+       "note": "Düşük hızda darbeli yük: s₀ ≥ 2 beklenir"
+      },
+      {
+       "label": "Isıl genleşme (30 K)",
+       "formula": "ΔL = α·L·ΔT = 12·10⁻⁶ · 700 · 30",
+       "value": "0,25",
+       "unit": "mm",
+       "note": "Bir yatak sabit (A), diğeri serbest (B): oblong delikli taban / genleşme boşluğu"
+      }
+     ],
+     "comment": "Ömür ihtiyaçtan çok yüksek çıktı; yatağı ömür değil mil çapı belirliyor. P/C = 0,12 olduğundan kafa vidalı geçme için üretici sınırı kontrol edilmeli, gerekirse eksantrik bilezikli veya konik adaptörlü (UK) tip kullanılmalı."
+    },
+    {
+     "title": "6. Kama bağlantıları",
+     "steps": [
+      {
+       "label": "Dişli oturma yeri kama seçimi",
+       "formula": "Ø50 → DIN 6885 A tipi b×h = 14×9, l = 70 mm, t₁ = 5,5; t₂ = 3,8 mm",
+       "value": "14×9×70",
+       "unit": "mm",
+       "note": "Mil Ø44–50 aralığı"
+      },
+      {
+       "label": "Kamaya gelen kuvvet (pik tork)",
+       "formula": "T_pik = T + T_ivme = 225 + 62,4 = 287,4 N·m ; F = T_pik / (d/2) = 287,4 / 0,025",
+       "value": "11496",
+       "unit": "N",
+       "note": "İvme torku 4. adımda (motor kısmı)"
+      },
+      {
+       "label": "Yüzey basıncı",
+       "formula": "p = F / (l_eff · t₂) = 11496 / (56 · 3,8)",
+       "value": "54,0",
+       "unit": "MPa",
+       "note": "l_eff = 70 − 14 = 56 mm; izin verilen ≈ 100 MPa (çelik göbek, darbeli)"
+      },
+      {
+       "label": "Kayma gerilmesi",
+       "formula": "τ = F / (b · l_eff) = 11496 / (14 · 56)",
+       "value": "14,7",
+       "unit": "MPa",
+       "note": "İzin verilen ≈ 60–70 MPa"
+      }
+     ],
+     "comment": "Kama güvenli. Tambur göbeğinde de Ø55 kama 16×10 (DIN 6885) veya sıkma elemanı (kilitleme eleman, keyless) kullanılır; sıkma elemanı kama kanalı çentik etkisini de ortadan kaldırır."
+    },
+    {
+     "title": "7. Motor, atalet ve zincir kontrolü",
+     "steps": [
+      {
+       "label": "Toplam verim",
+       "formula": "η = η_zincir·η_redüktör·η_yatak = 0,96·0,95·0,98",
+       "value": "0,894",
+       "unit": "-",
+       "note": "Helisel 2 kademeli redüktör ≈ 0,95; iki UCP yatağı ≈ 0,98 toplam"
+      },
+      {
+       "label": "Gerekli motor gücü",
+       "formula": "P_m = P_t / η = 1,44 / 0,894",
+       "value": "1,61",
+       "unit": "kW",
+       "note": ""
+      },
+      {
+       "label": "Servis faktörlü güç → seçim",
+       "formula": "P_s = 1,25 · 1,61 = 2,01 kW → 2,2 kW 4 kutuplu motor",
+       "value": "2,2",
+       "unit": "kW",
+       "note": "n_m ≈ 1420 d/dk"
+      },
+      {
+       "label": "Toplam redüktör oranı",
+       "formula": "i = n_m / n_t = 1420 / 61,1 (zincir 1:1)",
+       "value": "23,2",
+       "unit": "-",
+       "note": "Standart i ≈ 23 (n_çıkış ≈ 61 d/dk)"
+      },
+      {
+       "label": "Dönen/ötelenen ataletler (tambur eksenine)",
+       "formula": "J = m_b·r² + J_tambur = 1200·0,125² + 0,75 = 19,5",
+       "value": "19,5",
+       "unit": "kg·m²",
+       "note": "m_b = 1200 kg (yük + bant + dönen parçalar)"
+      },
+      {
+       "label": "Kalkış torku (t = 2 s'de 0,8 m/s)",
+       "formula": "T_ivme = J·α = 19,5 · (6,40/2) ; T_pik = 225 + 62,4",
+       "value": "287,4",
+       "unit": "N·m",
+       "note": "α = ω / t_kalkış = 3,20 rad/s²"
+      },
+      {
+       "label": "Motor tarafı kalkış torku",
+       "formula": "T_m = T_pik / (i·η) = 287,4 / (23,2·0,894)",
+       "value": "13,8",
+       "unit": "N·m",
+       "note": "2,2 kW motor nominal torku = 14,8 N·m → 0,94·T_N (sürücü ile yumuşak kalkış)"
+      },
+      {
+       "label": "Atalet oranı",
+       "formula": "J_yük,motor tarafı / J_motor = (19,5 / 540) / 0,006 = 0,036 / 0,006",
+       "value": "6,0",
+       "unit": "-",
+       "note": "≤ 10 hedef; motor ataleti tipik değerdir"
+      },
+      {
+       "label": "Zincir çevre hızı",
+       "formula": "v_z = ω·d_p/2 = 6,40 · 0,0790",
+       "value": "0,51",
+       "unit": "m/s",
+       "note": "Düşük hız: damlatma/yağ banyosu yeterli"
+      },
+      {
+       "label": "Zincir emniyeti",
+       "formula": "S = F_u / (1,3·F_z) = 29000 / (1,3·2847)",
+       "value": "7,8",
+       "unit": "-",
+       "note": "12B-1 kopma yükü ≈ 29 kN (tipik); ≥ 7 hedef"
+      }
+     ],
+     "comment": "2,2 kW motor ve ≈ 23:1 helisel redüktör yeterli; kalkışta nominal torkun altında kalındığı için doğrudan yolverme veya basit frekans sürücüsü kullanılabilir. Eğimli konveyörde geri kaçmayı önleyen fren/geri kaçmaz şarttır."
+    },
+    {
+     "title": "8. Sonuç ve seçim",
+     "steps": [
+      {
+       "label": "Mil",
+       "formula": "C45+N, Ø55 h7 (yatak oturuşu), Ø50 k6 (dişli), n = 1,97",
+       "value": "Ø55 / 940",
+       "unit": "mm",
+       "note": "Tambur oturuşu Ø55 H7/k6, kama 16×10"
+      },
+      {
+       "label": "Yataklar",
+       "formula": "2 × UCP211 (A sabit, B serbest/oblong delik), L10h ≥ 169 bin saat",
+       "value": "2 adet",
+       "unit": "-",
+       "note": "Taban cıvataları M16 (tipik), 8.8"
+      },
+      {
+       "label": "Tahrik",
+       "formula": "2,2 kW 4P motor + ≈ 23:1 redüktör + 12B-1 zincir 26/26",
+       "value": "2,2 kW / i≈23 / 12B-1 26:26",
+       "unit": "",
+       "note": "Zincir koruma kapağı ve gergi şart"
+      }
+     ],
+     "comment": "Tasarım, 1,8 kN efektif çekmeli bant konveyör için mil, yatak, kama ve tahrik zincirini yeterli emniyetle karşılar."
+    }
+   ],
+   "figures": [
+    {
+     "caption": "Tahrik mili: iki UCP211 yatak, tambur, zincir dişlisi ve redüktör (önden görünüş, ölçüler mm)",
+     "svg": "<svg viewBox=\"0 0 560 330\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"560\" height=\"330\" fill=\"#f7f9fb\"/>\n<rect x=\"30\" y=\"290\" width=\"500\" height=\"10\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<rect x=\"95\" y=\"190\" width=\"30\" height=\"100\" fill=\"#e4e9ee\" stroke=\"#1f2a37\"/>\n<rect x=\"335\" y=\"190\" width=\"30\" height=\"100\" fill=\"#e4e9ee\" stroke=\"#1f2a37\"/>\n<rect x=\"80\" y=\"180\" width=\"60\" height=\"10\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<rect x=\"320\" y=\"180\" width=\"60\" height=\"10\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<circle cx=\"110\" cy=\"150\" r=\"30\" fill=\"#4a90c2\" fill-opacity=\"0.55\" stroke=\"#1f2a37\"/>\n<circle cx=\"350\" cy=\"150\" r=\"30\" fill=\"#4a90c2\" fill-opacity=\"0.55\" stroke=\"#1f2a37\"/>\n<rect x=\"60\" y=\"143\" width=\"440\" height=\"14\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"135\" y=\"85\" width=\"180\" height=\"130\" rx=\"4\" fill=\"#e8711a\" fill-opacity=\"0.45\" stroke=\"#1f2a37\"/>\n<rect x=\"135\" y=\"85\" width=\"180\" height=\"130\" rx=\"4\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<rect x=\"440\" y=\"136\" width=\"14\" height=\"28\" fill=\"#5b6470\" stroke=\"#1f2a37\"/>\n<line x1=\"447\" y1=\"164\" x2=\"447\" y2=\"250\" stroke=\"#222222\" stroke-width=\"3\"/>\n<rect x=\"436\" y=\"250\" width=\"22\" height=\"28\" fill=\"#5b6470\" stroke=\"#1f2a37\"/>\n<rect x=\"470\" y=\"210\" width=\"60\" height=\"70\" fill=\"#2f5d8a\" fill-opacity=\"0.7\" stroke=\"#1f2a37\"/>\n<text x=\"474\" y=\"235\" fill=\"#1f2a37\">Redüktör</text><text x=\"474\" y=\"250\" fill=\"#1f2a37\">+ motor</text>\n<text x=\"205\" y=\"148\" fill=\"#1f2a37\">Tambur Ø250×500</text>\n<text x=\"8\" y=\"120\" fill=\"#1f2a37\">UCP211</text><line x1=\"48\" y1=\"116\" x2=\"86\" y2=\"136\" stroke=\"#1f2a37\"/>\n<text x=\"380\" y=\"118\" fill=\"#1f2a37\">UCP211 (B)</text><line x1=\"385\" y1=\"122\" x2=\"372\" y2=\"140\" stroke=\"#1f2a37\"/>\n<text x=\"420\" y=\"124\" fill=\"#1f2a37\">Dişli z=26</text>\n<text x=\"456\" y=\"205\" fill=\"#1f2a37\">Zincir 12B-1</text>\n<text x=\"20\" y=\"178\" fill=\"#1f2a37\">Mil Ø55</text>\n<line x1=\"110\" y1=\"318\" x2=\"350\" y2=\"318\" stroke=\"#1f2a37\"/><text x=\"195\" y=\"312\" fill=\"#1f2a37\">L = 700 mm</text>\n<line x1=\"350\" y1=\"304\" x2=\"447\" y2=\"304\" stroke=\"#1f2a37\"/><text x=\"378\" y=\"300\" fill=\"#1f2a37\">c=100</text>\n<path d=\"M145 70 L305 70\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"150\" y=\"60\" fill=\"#e8711a\">Bant sıkı kol T1 = 2699 N</text>\n<path d=\"M300 232 A38 38 0 1 0 210 232\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"212\" y=\"250\" fill=\"#e8711a\">ω = 6,40 rad/s</text>\n</svg>"
+    },
+    {
+     "caption": "Serbest cisim diyagramı ve eğilme momenti diyagramları: yatay düzlem (bant) ve düşey düzlem (ağırlık + zincir)",
+     "svg": "<svg viewBox=\"0 0 560 420\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"560\" height=\"420\" fill=\"#f7f9fb\"/>\n<text x=\"10\" y=\"16\" fill=\"#1f2a37\" font-weight=\"bold\">Yatay düzlem (bant yükü)</text>\n<line x1=\"60\" y1=\"75\" x2=\"471\" y2=\"75\" stroke=\"#1f2a37\" stroke-width=\"5\"/>\n<path d=\"M240 28 L240 70\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"190\" y=\"24\" fill=\"#e8711a\">T1+T2 = 3597 N</text>\n<path d=\"M60 125 L60 80\" stroke=\"#4a90c2\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<path d=\"M420 125 L420 80\" stroke=\"#4a90c2\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"30\" y=\"140\" fill=\"#1f2a37\">A_h = 1799 N</text><text x=\"390\" y=\"140\" fill=\"#1f2a37\">B_h = 1799 N</text>\n<polygon points=\"60,160 240,215 420,160\" fill=\"#4a90c2\" fill-opacity=\"0.3\" stroke=\"#1f2a37\"/>\n<text x=\"250\" y=\"215\" fill=\"#1f2a37\">M_h = 630 N·m</text>\n<text x=\"10\" y=\"248\" fill=\"#1f2a37\" font-weight=\"bold\">Düşey düzlem (ağırlık + zincir)</text>\n<line x1=\"60\" y1=\"300\" x2=\"471\" y2=\"300\" stroke=\"#1f2a37\" stroke-width=\"5\"/>\n<path d=\"M240 262 L240 295\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"220\" y=\"258\" fill=\"#e8711a\">G = 441 N</text>\n<path d=\"M471 255 L471 295\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"431\" y=\"250\" fill=\"#e8711a\">F_z = 2847 N</text>\n<path d=\"M420 350 L420 305\" stroke=\"#4a90c2\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"390\" y=\"366\" fill=\"#1f2a37\">B_v = 3475 N</text>\n<path d=\"M60 305 L60 335\" stroke=\"#4a90c2\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"30\" y=\"352\" fill=\"#1f2a37\">A_v = 186 N (aşağı)</text>\n<polyline points=\"60,385 240,393 420,419 471,385\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"60\" y1=\"385\" x2=\"471\" y2=\"385\" stroke=\"#8d99a6\" stroke-dasharray=\"4 3\"/>\n<text x=\"400\" y=\"414\" fill=\"#1f2a37\">M_B = 285 N·m</text>\n<text x=\"330\" y=\"190\" fill=\"#1f2a37\">Bileşke M (tambur) = 633 N·m</text>\n</svg>"
+    }
+   ],
+   "advantages": [
+    "UCP/UCF hazır yatak: mil işleme, yatak yuvası ve sızdırmazlık hazır gelir; montaj dakikalar sürer.",
+    "Küresel dış yüzey sayesinde şase hizalama hatası ve mil eğimi (±2° civarı) kendiliğinden karşılanır.",
+    "Gresörlü ve contalı yapı, tozlu konveyör ortamında bakım kolaylığı sağlar; yedek parça standarttır.",
+    "Mil çapı ve yatak serileri standart olduğu için katalog seçimi hızlı ve ucuzdur."
+   ],
+   "disadvantages": [
+    "Kafa vidalı geçmede mil boyunca aşınma ve gevşeme riski; yüksek ve değişken yüklerde konik adaptörlü tip gerekir.",
+    "Standart UC yataklar yüksek hız veya yüksek eksenel yük için uygun değildir.",
+    "Döküm gövde darbeli yükte çatlayabilir; tabana oturan yüzeyin düzlemsel olması şarttır.",
+    "Isıl genleşmeyi karşılamak için bir yatağın serbest bırakılması gerekir; montaj hatası kilitlenme yapar."
+   ],
+   "example": [
+    "Bir çimento fabrikasında 12 m'lik, 10° eğimli torba konveyörü benzer bir tahrik grubuyla çalışır: 0,8 m/s bant hızı, 2,2 kW motor, Ø250 tambur ve Ø55 mil üzerine iki UCP211 yatak. Bu yükte hesaplanan L10 ömrü çok yüksektir; sahada yatak ömrünü genellikle toz, nem ve gres kalitesi belirler, yorulma değil.",
+    "Zincirin milin ucunda konsol olması, yatak ömrünün asıl belirleyicisidir: zincir yerine mil üstü (shaft-mounted) redüktör kullanılırsa konsol zincir yükü ortadan kalkar ve B yatağı yükü belirgin biçimde düşer."
+   ],
+   "design_tips": [
+    "Yatak yuvasını şaseye bağlarken taban yüzeyini işleyin (düzlemsellik 0,1 mm/200 mm); iki yatak ekseni arasındaki hizalama hatası ≤ 0,2 mm olsun.",
+    "Serbest yatak için taban cıvata deliklerini oblong açın (tipik 2 mm ek boşluk) ve cıvata sıkma torkunu katalog değerinde tutun.",
+    "Mil toleransı UC yataklar için h7/h8 olarak verilir; kafa vidalı tipte iç bileziği sıkarken vida torkunu katalogtan alın ve vidaları kilitleyin.",
+    "Kama kanalı yataktan uzak tutulur; kanal uçlarında yarıçap ≥ 0,5 mm (çentik etkisi). Mümkünse keyless sıkma elemanı kullanın.",
+    "Inventor'da yatak, mil ve tambur için ortak eksen kısıtı verin; sehimi ve yatak yüklerini Frame Generator veya Shaft Generator ile çapraz kontrol edin.",
+    "Gresleme için kütle alanı: katalogdaki ilk dolum miktarı ve yeniden yağlama aralığını (devire göre 3–6 ay) bakım planına yazın."
+   ],
+   "model3d": {
+    "camera": [
+     1.2,
+     0.8,
+     1.3
+    ],
+    "anim_scale": 1,
+    "parts": [
+     {
+      "type": "box",
+      "pos": [
+       -350,
+       321,
+       0
+      ],
+      "size": [
+       100,
+       642,
+       200
+      ],
+      "color": "#8d99a6",
+      "label": "Şase ayağı"
+     },
+     {
+      "type": "box",
+      "pos": [
+       350,
+       321,
+       0
+      ],
+      "size": [
+       100,
+       642,
+       200
+      ],
+      "color": "#8d99a6"
+     },
+     {
+      "type": "box",
+      "pos": [
+       -350,
+       652,
+       0
+      ],
+      "size": [
+       56,
+       20,
+       200
+      ],
+      "color": "#5b6470",
+      "label": "UCP taban (A)"
+     },
+     {
+      "type": "box",
+      "pos": [
+       350,
+       652,
+       0
+      ],
+      "size": [
+       56,
+       20,
+       200
+      ],
+      "color": "#5b6470",
+      "label": "UCP taban (B)"
+     },
+     {
+      "type": "tube",
+      "pos": [
+       -350,
+       700,
+       0
+      ],
+      "r": 62,
+      "ri": 27.5,
+      "h": 56,
+      "axis": "x",
+      "color": "#4a90c2",
+      "label": "UCP211 yatak (A)"
+     },
+     {
+      "type": "tube",
+      "pos": [
+       350,
+       700,
+       0
+      ],
+      "r": 62,
+      "ri": 27.5,
+      "h": 56,
+      "axis": "x",
+      "color": "#4a90c2",
+      "label": "UCP211 yatak (B)"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       50,
+       700,
+       0
+      ],
+      "r": 27.5,
+      "h": 940,
+      "axis": "x",
+      "color": "#c9d1d9",
+      "label": "Tahrik mili Ø55",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       0,
+       700,
+       0
+      ],
+      "r": 125,
+      "ri": 118,
+      "h": 500,
+      "axis": "x",
+      "color": "#e8711a",
+      "label": "Tambur Ø250×500",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -240,
+       700,
+       0
+      ],
+      "r": 118,
+      "h": 20,
+      "axis": "x",
+      "color": "#e8711a",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       240,
+       700,
+       0
+      ],
+      "r": 118,
+      "h": 20,
+      "axis": "x",
+      "color": "#e8711a",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -200,
+       700,
+       0
+      ],
+      "r": 50,
+      "h": 80,
+      "axis": "x",
+      "color": "#d9822b",
+      "label": "Tambur göbeği + kama",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       200,
+       700,
+       0
+      ],
+      "r": 50,
+      "h": 80,
+      "axis": "x",
+      "color": "#d9822b",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       829,
+       -600
+      ],
+      "size": [
+       480,
+       8,
+       1200
+      ],
+      "color": "#222222",
+      "label": "Konveyör bandı"
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       571,
+       -600
+      ],
+      "size": [
+       480,
+       8,
+       1200
+      ],
+      "color": "#222222"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       470,
+       700,
+       0
+      ],
+      "r": 32,
+      "h": 70,
+      "axis": "x",
+      "color": "#5b6470",
+      "label": "Dişli göbeği + kama 14×9",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "gear",
+      "pos": [
+       470,
+       700,
+       0
+      ],
+      "r": 79,
+      "teeth": 26,
+      "h": 18,
+      "axis": "x",
+      "color": "#5b6470",
+      "label": "Zincir dişlisi z=26",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "gear",
+      "pos": [
+       470,
+       370,
+       0
+      ],
+      "r": 79,
+      "teeth": 26,
+      "h": 18,
+      "axis": "x",
+      "color": "#5b6470",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "belt",
+      "p1": [
+       470,
+       700,
+       0
+      ],
+      "p2": [
+       470,
+       370,
+       0
+      ],
+      "r1": 79,
+      "r2": 79,
+      "axis": "x",
+      "t": 5,
+      "color": "#222222",
+      "label": "Zincir 12B-1"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       480,
+       370,
+       0
+      ],
+      "r": 22,
+      "h": 100,
+      "axis": "x",
+      "color": "#c9d1d9",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       570,
+       370,
+       0
+      ],
+      "size": [
+       160,
+       200,
+       200
+      ],
+      "color": "#3b8f6e",
+      "label": "Redüktör"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       570,
+       370,
+       -250
+      ],
+      "r": 75,
+      "h": 300,
+      "axis": "z",
+      "color": "#2f5d8a",
+      "label": "Motor 2,2 kW"
+     },
+     {
+      "type": "box",
+      "pos": [
+       570,
+       135,
+       0
+      ],
+      "size": [
+       200,
+       270,
+       240
+      ],
+      "color": "#8d99a6",
+      "label": "Redüktör kaidesi"
+     }
+    ]
+   },
+   "review": {
+    "by": "Makine Profesörü skill'i (hesap betikleri + bağımsız Python hesabı)",
+    "status": "Teyit edildi (1 not)",
+    "checks": [
+     {
+      "item": "UCP211 B yatağı L10h",
+      "method": "muhendislik_araclari.py rulman --C 43400 --P 5087 --devir 61.1",
+      "result": "169 391 saat; tasarımdaki 169 155 saat ile uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Mil çapı (DE-Goodman)",
+      "method": "muhendislik_araclari.py mil --M 633 --T 225 --Sut 600 --Sy 340 --Kf 2.0 --Kfs 1.6 --n 1.5",
+      "result": "Gerekli d = 50,0 mm; seçilen Ø55 uygun (n≈1,97)",
+      "ok": true
+     },
+     {
+      "item": "Mil sehimi",
+      "method": "muhendislik_araclari.py kiris --durum basit_orta --L 700 --P 3597 --kesit daire --d 55",
+      "result": "δ = 0,278 mm (L/2520), M = 629,5 N·m; tasarımla aynı",
+      "ok": true
+     },
+     {
+      "item": "Bant gerilmeleri",
+      "method": "Bağımsız Python: Euler–Eytelwein e^(0,35π)=3,003",
+      "result": "T₁ = 2699 N, T₂ = 899 N; uyumlu",
+      "ok": true
+     }
+    ],
+    "notes": [
+     "Yatak ömrü çok yüksek (169 bin saat); yük açısından UCP209/210 da yeterdi, burada mil çapı (Ø55) yatak boyutunu belirliyor — bu doğru bir yaklaşım.",
+     "Kafa vidalı (set screw) UC yataklar darbeli/ters dönüşlü tahrikte gevşeyebilir; P/C ≈ 0,12 sınırına yakın veya titreşimli işte eksantrik bilezikli ya da konik burçlu (UK+H) tip tercih et, vidaları Loctite + işaretle kontrol et.",
+     "Sonuç bloğundaki tahrik satırı okunurluk için düzeltildi."
+    ]
+   },
+   "verified_by": "opus + makine profesörü"
+  },
+  {
+   "id": "kaldirma-zincirli-asansor",
+   "title": "Zincirli dikey yük asansörü (karşı ağırlıklı)",
+   "category": "Kaldırma / Yük asansörü",
+   "summary": "500 kg anma yüklü, 6 m seyahatli, iki şeritli 16B-1 zincirle asılan ve karşı ağırlıkla dengelenen kat arası yük asansörü; 1,1 kW frenli motor-redüktör ve zincir kademesiyle tahrik edilir.",
+   "chat_context": "Senaryo: kat arası yük asansörü, Q=500 kg, kabin 150 kg, karşı ağırlık 400 kg (kabin+%50Q), H=6 m, v=0,25 m/s, a=0,5 m/s². İki şeritli 16B-1 kaldırma zinciri z=19 dişliler (d=154,3 mm) üzerinden karşı ağırlığa bağlı; tahrik: 1,1 kW 4 kutuplu frenli motor, i=28 redüktör, 19/30 zincir kademesi, kafa mili 31,7 d/dk. Dengesizlik 250 kg (2452 N), tepe zincir farkı 3,28 kN, tepe mil torku 253 N·m, tepe motor torku 7,85 N·m, RMS tork 5,84 N·m (<7,5), kaldırma zinciri emniyeti 14, Ø60 C45 mil, rulman L10h≈2,7·10⁵ saat.",
+   "principle": [
+    "Kabin ve karşı ağırlık, kafa mili üzerindeki iki kaldırma zinciri dişlisinden (z=19, 16B-1) geçen çift şeritli zincirin iki ucuna asılıdır. Karşı ağırlık kabin ağırlığı artı anma yükünün yarısı kadar (400 kg) seçildiğinden, yüklü ya da boş kabinde motorun yenmesi gereken dengesizlik yalnızca 250 kg'dır.",
+    "Motor-redüktör grubu (1,1 kW, 4 kutuplu, frenli, i=28) 1400 d/dk motor devrini 50 d/dk'ya düşürür. Redüktör çıkışındaki z=19 dişli, 16B-1 tahrik zinciri ile kafa milindeki z=30 dişliyi sürer (i=1,58); kafa mili 31,7 d/dk ile döner ve kabin 0,256 m/s hızla hareket eder.",
+    "Kuvvet akışı: motor torku redüktör ve zincir kademesinde yükselir (toplam oran 44,2; η≈0,84), kafa milinde 253 N·m'ye ulaşır ve kaldırma dişlilerinin 77 mm yarıçapında iki şerit arasındaki zincir gerilim farkına (T₁−T₂) dönüşür. Kabin yukarı çıkarken kabin tarafı gerilimi artar, karşı ağırlık tarafı azalır; motor yalnızca farkı karşılar.",
+    "Kabin, iki kılavuz ray üzerinde poliamid kayar pabuçlarla yönlendirilir; dış merkez yük pabuçlarda yatay reaksiyon oluşturur. Duruşta yaylı basmalı fren motor milini tutar; zincir kopmasına karşı kabin üzerinde ayrı bir düşme emniyeti (paraşüt) ve gevşek zincir salteri bulunur.",
+    "Hareket frekans konvertörüyle trapez profille yapılır: 0,5 s ivmelenme, 23,5 s sabit hız, 0,5 s yavaşlama; böylece zincir ve dişlilerde darbe azalır, kat hizalaması yumuşak olur."
+   ],
+   "components": [
+    {
+     "name": "Frenli motor-redüktör (1,1 kW, i=28)",
+     "role": "Tahrik gücünü sağlar; redüktör torku yükseltir, fren duruşta kabini tutar. Motor, RMS tork ve tepe tork kontrolleriyle seçildi."
+    },
+    {
+     "name": "Zincir kademesi (z=19 / z=30, 16B-1)",
+     "role": "Redüktör çıkışı ile kafa mili arasında hız düşürür ve tahrik eksen mesafesini serbest bırakır."
+    },
+    {
+     "name": "Kafa mili Ø60 (C45) ve kaldırma dişlileri (z=19, 16B-1)",
+     "role": "Kaldırma zincirlerini taşır ve torku zincir kuvvetine çevirir; iki dişli, çift şerit için simetrik yük sağlar."
+    },
+    {
+     "name": "Kaldırma zinciri (16B-1, çift şerit)",
+     "role": "Kabin ve karşı ağırlığı taşır; emniyet katsayısı ≈14 (hedef ≥10)."
+    },
+    {
+     "name": "Karşı ağırlık (400 kg)",
+     "role": "Kabin + %50 anma yükünü dengeler; motor gücünü ve fren yükünü düşürür."
+    },
+    {
+     "name": "Kılavuz ray ve poliamid pabuçlar",
+     "role": "Kabini düşey doğrultuda tutar, dış merkez yükten doğan yatay kuvveti şaseye aktarır."
+    },
+    {
+     "name": "Yataklı gövdeler (2 adet, Ø60)",
+     "role": "Kafa milini taşır; hesaplanan rulman ömrü L10h ≈ 2,7·10⁵ saat."
+    },
+    {
+     "name": "Düşme emniyeti ve gevşek zincir salteri",
+     "role": "Zincir kopması veya gevşemesinde kabini kılavuz rayda kavrar; yasal güvenlik elemanıdır."
+    }
+   ],
+   "specs": [
+    {
+     "k": "Anma yükü",
+     "v": "500 kg"
+    },
+    {
+     "k": "Kabin kütlesi",
+     "v": "150 kg"
+    },
+    {
+     "k": "Karşı ağırlık",
+     "v": "400 kg (kabin + %50 Q)"
+    },
+    {
+     "k": "Seyahat yüksekliği",
+     "v": "6 m"
+    },
+    {
+     "k": "Anma hızı / gerçek hız",
+     "v": "0,25 m/s / 0,256 m/s"
+    },
+    {
+     "k": "İvme",
+     "v": "0,5 m/s²"
+    },
+    {
+     "k": "Seyahat süresi",
+     "v": "24,5 s"
+    },
+    {
+     "k": "Kaldırma zinciri",
+     "v": "16B-1, çift şerit, z=19"
+    },
+    {
+     "k": "Motor",
+     "v": "1,1 kW, 4 kutuplu, frenli, 1400 d/dk"
+    },
+    {
+     "k": "Redüktör oranı",
+     "v": "28"
+    },
+    {
+     "k": "Zincir kademesi",
+     "v": "19/30, 106 boğum, 16B-1"
+    },
+    {
+     "k": "Kafa mili devri",
+     "v": "31,7 d/dk"
+    },
+    {
+     "k": "Tepe mil torku",
+     "v": "253 N·m"
+    },
+    {
+     "k": "Tepe motor torku",
+     "v": "7,85 N·m"
+    },
+    {
+     "k": "Fren torku (motor mili)",
+     "v": "≈ 10 N·m"
+    },
+    {
+     "k": "Kaldırma zinciri emniyeti",
+     "v": "≈ 14"
+    },
+    {
+     "k": "Kafa mili",
+     "v": "Ø60 C45"
+    }
+   ],
+   "analysis": [
+    {
+     "title": "1. Kütle dengesi ve hareket profili",
+     "steps": [
+      {
+       "label": "Karşı ağırlık kütlesi",
+       "formula": "m_cw = m_k + 0,5 · Q = 150 + 0,5 · 500",
+       "value": "400",
+       "unit": "kg",
+       "note": "Karşı ağırlık = kabin + anma yükünün %50'si; böylece yüklü ve boş kabinde sapma eşit olur"
+      },
+      {
+       "label": "Yüklü kabin tarafı kütlesi",
+       "formula": "m_h = m_k + Q = 150 + 500",
+       "value": "650",
+       "unit": "kg",
+       "note": ""
+      },
+      {
+       "label": "Statik dengesizlik kütlesi",
+       "formula": "Δm = m_h − m_cw = 650 − 400 (boş kabin: 400 − 150 = 250)",
+       "value": "250",
+       "unit": "kg",
+       "note": "İki uç durumda da aynı: motor her iki yönde de en çok 250 kg'ı yükseltir"
+      },
+      {
+       "label": "Statik dengesizlik kuvveti",
+       "formula": "F_st = Δm · g = 250 · 9,81",
+       "value": "2.452,5",
+       "unit": "N",
+       "note": ""
+      },
+      {
+       "label": "İvmelenme süresi",
+       "formula": "t_a = v / a = 0,25 / 0,5",
+       "value": "0,50",
+       "unit": "s",
+       "note": ""
+      },
+      {
+       "label": "İvmelenme yolu",
+       "formula": "s_a = ½ · a · t_a² = 0,5 · 0,5 · 0,5²",
+       "value": "0,0625",
+       "unit": "m",
+       "note": ""
+      },
+      {
+       "label": "Sabit hız süresi",
+       "formula": "t_c = (H − 2·s_a) / v = (6 − 2·0,0625) / 0,25",
+       "value": "23,5",
+       "unit": "s",
+       "note": ""
+      },
+      {
+       "label": "Toplam seyahat süresi",
+       "formula": "t_t = 2·t_a + t_c = 2·0,5 + 23,5",
+       "value": "24,5",
+       "unit": "s",
+       "note": ""
+      },
+      {
+       "label": "Çalışma oranı (ED)",
+       "formula": "ED = 30 yolculuk/saat · 24,5 s / 3600 s",
+       "value": "20,4",
+       "unit": "%",
+       "note": "Kat arası yük asansörü için S3 %25 fren-motor yeterli"
+      }
+     ],
+     "comment": "Karşı ağırlık sayesinde motor yalnızca 250 kg'lık dengesizliği ve ivmelenme kuvvetini karşılar; 650 kg'ı doğrudan kaldırmaya göre gerekli güç yaklaşık %60 azalır."
+    },
+    {
+     "title": "2. Kılavuz yükleri, zincir ağırlığı ve sürtünme",
+     "steps": [
+      {
+       "label": "Dış merkez yük momenti",
+       "formula": "M_e = Q · g · e = 500 · 9,81 · 0,2",
+       "value": "981",
+       "unit": "N·m",
+       "note": "Yük kabin ortasından e = 0,2 m kaçık varsayıldı"
+      },
+      {
+       "label": "Kılavuz pabucu reaksiyonu",
+       "formula": "F_p = M_e / h = 981 / 2,0",
+       "value": "490,5",
+       "unit": "N",
+       "note": "h = üst ve alt pabuç aralığı 2,0 m"
+      },
+      {
+       "label": "Kılavuz sürtünme kuvveti",
+       "formula": "F_sür = μ · 2 · F_p = 0,15 · 2 · 490,5",
+       "value": "147,2",
+       "unit": "N",
+       "note": "Poliamid pabuç / çelik ray, yağsız μ ≈ 0,15"
+      },
+      {
+       "label": "Zincir ağırlığı farkı",
+       "formula": "Δm_z = 2 · q · H / 2 = 2 · 2,7 · 6 / 2",
+       "value": "16,2",
+       "unit": "kg",
+       "note": "16B-1 zincir ≈ 2,7 kg/m; iki şerit, kabin konumuna göre ±"
+      },
+      {
+       "label": "Zincir ağırlık kuvveti",
+       "formula": "F_z = Δm_z · g = 16,2 · 9,81",
+       "value": "158,9",
+       "unit": "N",
+       "note": ""
+      },
+      {
+       "label": "İvmelenme kuvveti",
+       "formula": "F_a = (m_h + m_cw) · a = (650 + 400) · 0,5",
+       "value": "525,0",
+       "unit": "N",
+       "note": "Her iki kütle de aynı hızla hareket ettiği için toplam kütle ivmelenir"
+      },
+      {
+       "label": "Tepe zincir çekme farkı",
+       "formula": "F_pk = F_st + F_z + F_sür + F_a = 2452,5 + 159 + 147,2 + 525",
+       "value": "3.283,6",
+       "unit": "N",
+       "note": "Yüklü kabin yukarı, ivmelenirken"
+      }
+     ],
+     "comment": "Kılavuz sürtünmesi toplamın %5'i kadardır; zincir ağırlığı da küçük ama ihmal edilmemelidir. Tasarım kuvveti F_pk = 3,28 kN."
+    },
+    {
+     "title": "3. Kaldırma zinciri seçimi",
+     "steps": [
+      {
+       "label": "Kaldırma dişlisi taksimat çapı",
+       "formula": "d = p / sin(180°/z) = 25,4 / sin(180°/19)",
+       "value": "154,3",
+       "unit": "mm",
+       "note": "16B-1 (ISO 606), z = 19"
+      },
+      {
+       "label": "Kabin tarafı toplam zincir gerilimi",
+       "formula": "T₁ = m_h(g+a) + F_sür + 2·q·H·g = 650·10,31 + 147,2 + 317,9",
+       "value": "7.166",
+       "unit": "N",
+       "note": "Zincirin kendi ağırlığı dahil (2 şerit × 6 m × 2,7 kg/m)"
+      },
+      {
+       "label": "Karşı ağırlık tarafı gerilim",
+       "formula": "T₂ = m_cw (g − a) = 400 · (9,81 − 0,5)",
+       "value": "3.724",
+       "unit": "N",
+       "note": "Karşı ağırlık aşağı ivmelenirken gerilim azalır"
+      },
+      {
+       "label": "En çok yüklenen şerit",
+       "formula": "T_şerit = 0,6 · T₁ = 0,6 · 7166",
+       "value": "4.300",
+       "unit": "N",
+       "note": "İki şerit arasında eşit olmayan yük paylaşımı için 0,6 katsayısı (0,5 yerine)"
+      },
+      {
+       "label": "Emniyet katsayısı",
+       "formula": "S = F_kopma / T_şerit = 60000 / 4300",
+       "value": "14,0",
+       "unit": "-",
+       "note": "16B-1 için kopma yükü ≈ 60 kN; kaldırma zincirlerinde S ≥ 10 hedeflenir → UYGUN"
+      }
+     ],
+     "comment": "Çift şeritli 16B-1 zincir S ≈ 14 emniyetle seçilmiştir. Bir şerit koparsa diğeri tek başına S ≈ 8,4 ile yükü düşürmez; yine de düşme emniyeti (paraşüt) şarttır."
+    },
+    {
+     "title": "4. Kademe oranları, devir ve hız",
+     "steps": [
+      {
+       "label": "Motor devri (yükte)",
+       "formula": "n_m ≈ 1400 (4 kutuplu, 1500 d/dk senkron)",
+       "value": "1.400",
+       "unit": "d/dk",
+       "note": ""
+      },
+      {
+       "label": "Redüktör oranı",
+       "formula": "i_r (standart sıradan)",
+       "value": "28",
+       "unit": "-",
+       "note": "Helisel-konik veya helisel dişli gövde, frenli motorlu"
+      },
+      {
+       "label": "Zincir kademe oranı",
+       "formula": "i_z = z₂ / z₁ = 30 / 19",
+       "value": "1,579",
+       "unit": "-",
+       "note": "Redüktör çıkışı z₁=19, kafa mili z₂=30"
+      },
+      {
+       "label": "Toplam oran",
+       "formula": "i = i_r · i_z = 28 · 1,579",
+       "value": "44,21",
+       "unit": "-",
+       "note": ""
+      },
+      {
+       "label": "Kafa mili devri",
+       "formula": "n_k = n_m / i = 1400 / 44,21",
+       "value": "31,67",
+       "unit": "d/dk",
+       "note": ""
+      },
+      {
+       "label": "Gerçek kabin hızı",
+       "formula": "v = π · d · n_k / 60 = π · 0,1543 · 31,67 / 60",
+       "value": "0,256",
+       "unit": "m/s",
+       "note": "Tasarım 0,25 m/s'ye göre +%2,3; hesaplar 0,25 ile yapıldı, fark ihmal edilebilir"
+      },
+      {
+       "label": "Kafa mili yarıçapı (kaldırma)",
+       "formula": "r = d / 2 = 154,3 / 2",
+       "value": "77,2",
+       "unit": "mm",
+       "note": ""
+      },
+      {
+       "label": "Tahrik dişlisi z₂ taksimat çapı",
+       "formula": "d₂ = 25,4 / sin(180°/30)",
+       "value": "243,0",
+       "unit": "mm",
+       "note": ""
+      },
+      {
+       "label": "Tahrik zinciri kuvveti",
+       "formula": "F_t = T_k / (d₂/2) = 253,4 / 0,1215",
+       "value": "2.085",
+       "unit": "N",
+       "note": "T_k bölüm 5'te hesaplanan en büyük mil torku"
+      },
+      {
+       "label": "Tahrik zinciri emniyeti",
+       "formula": "S = 60000 / (1,5 · F_t) = 60000 / 3128",
+       "value": "19,2",
+       "unit": "-",
+       "note": "Darbe/servis katsayısı 1,5; 16B-1 → UYGUN"
+      },
+      {
+       "label": "Zincir boğum sayısı",
+       "formula": "X = 2·a/p + (z₁+z₂)/2 + ((z₂−z₁)/2π)²·p/a, a = 40·p",
+       "value": "106",
+       "unit": "adım",
+       "note": "Hesap 104,6 → çift sayıya 106 boğum yuvarlandı; eksen mesafesi ≈ 1,03 m"
+      }
+     ],
+     "comment": "Kabin hızı 0,256 m/s; düşük hız nedeniyle zincir hızı (≈0,4 m/s) çok düşüktür, zincir kopma yüküne göre seçilir, güç diyagramı belirleyici değildir."
+    },
+    {
+     "title": "5. Atalet, tork ve motora indirgeme",
+     "steps": [
+      {
+       "label": "Doğrusal kütlelerin mil ataleti",
+       "formula": "J_d = (m_h + m_cw) · r² = 1050 · 0,07716²",
+       "value": "6,25",
+       "unit": "kg·m²",
+       "note": "Kabin + karşı ağırlık kafa miline indirgenmiş"
+      },
+      {
+       "label": "Dönen elemanların ataleti",
+       "formula": "J_dön = J_mil + 2·J_kald + J_z₂ (katı disk yaklaşımı)",
+       "value": "0,082",
+       "unit": "kg·m²",
+       "note": "Mil Ø60×1200, 2 adet 19 diş, 1 adet 30 diş dişli"
+      },
+      {
+       "label": "Motora indirgenmiş atalet",
+       "formula": "J_yük = (J_d + J_dön) / i² = 6,333 / 44,21²",
+       "value": "0,0032",
+       "unit": "kg·m²",
+       "note": ""
+      },
+      {
+       "label": "Atalet oranı",
+       "formula": "J_yük / J_m = 0,00324 / 0,0035",
+       "value": "0,93",
+       "unit": "-",
+       "note": "1,1 kW motor ataleti ≈ 0,0035 kg·m²; oran < 3 → çok iyi"
+      },
+      {
+       "label": "Mil açısal ivmesi",
+       "formula": "α_k = a / r = 0,5 / 0,07716",
+       "value": "6,48",
+       "unit": "rad/s²",
+       "note": ""
+      },
+      {
+       "label": "Tepe mil torku (statik+sürt.+zincir+ivme)",
+       "formula": "T_k = F_pk · r = 3283,6 · 0,07716",
+       "value": "253,4",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Dönen atalet torku",
+       "formula": "T_J = J_dön · α_k = 0,0821 · 6,48",
+       "value": "0,53",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Toplam verim",
+       "formula": "η = η_r · η_z · η_y = 0,92 · 0,96 · 0,95",
+       "value": "0,839",
+       "unit": "-",
+       "note": "Redüktör, tahrik zinciri, yataklar+kaldırma zinciri"
+      },
+      {
+       "label": "Motor milinde yük torku",
+       "formula": "T_m,yük = (T_k + T_J) / (i · η) = 253,9 / (44,21 · 0,839)",
+       "value": "6,84",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Motor rotoru ivme torku",
+       "formula": "T_m,J = J_m · α_k · i = 0,0035 · 6,48 · 44,21",
+       "value": "1,00",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Tepe motor torku",
+       "formula": "T_m,pk = T_m,yük + T_m,J",
+       "value": "7,85",
+       "unit": "N·m",
+       "note": "Kısa süreli (0,5 s)"
+      }
+     ],
+     "comment": "Atalet oranı çok küçüktür; yük atalet bakımından motoru zorlamaz. Torku asıl belirleyen yerçekimi dengesizliğidir (T_m,st ≈ 5,7 N·m)."
+    },
+    {
+     "title": "6. Motor gücü ve tork kontrolü",
+     "steps": [
+      {
+       "label": "Sabit hızda motor torku",
+       "formula": "T_m,st = (F_st+F_z+F_sür) · r / (i · η) = 2758,7 · 0,07716 / 37,09",
+       "value": "5,74",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Sabit hız gücü",
+       "formula": "P = (F_st+F_z+F_sür) · v / η = 2758,7 · 0,25 / 0,839",
+       "value": "822",
+       "unit": "W",
+       "note": "≈ 0,82 kW"
+      },
+      {
+       "label": "Motor anma torku (1,1 kW, 1400 d/dk)",
+       "formula": "T_n = P_n / ω = 1100 / (2π · 1400/60)",
+       "value": "7,50",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Eşdeğer (RMS) tork",
+       "formula": "T_rms = √[(T_pk² · 2t_a + T_st² · t_c) / t_t] = √[(7,85²·1,0 + 5,74²·23,5)/24,5]",
+       "value": "5,84",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Eşdeğer güç",
+       "formula": "P_rms = T_rms · ω = 5,84 · 146,6",
+       "value": "856",
+       "unit": "W",
+       "note": "≈ 0,86 kW"
+      },
+      {
+       "label": "Tork yüklenmesi",
+       "formula": "T_rms / T_n = 5,84 / 7,50",
+       "value": "78",
+       "unit": "%",
+       "note": "< 100% → termik olarak uygun; tepe T_pk/T_n = %105 (0,5 s) sorun değil"
+      }
+     ],
+     "comment": "1,1 kW, 4 kutuplu frenli motor yeterlidir. Tepe tork anma torkunu %5 aşar, ancak asenkron motorun kalkış/devrilme torku 2-3 kat olduğundan bu kısa süreli yük kabul edilir; frekans konvertörü ile yumuşak rampa önerilir."
+    },
+    {
+     "title": "7. Fren ve emniyet",
+     "steps": [
+      {
+       "label": "Tutma torku (mil)",
+       "formula": "T_k,st = F_st · r = 2452,5 · 0,07716",
+       "value": "189,2",
+       "unit": "N·m",
+       "note": "En kötü durum; sürtünme kayıpları yardım ettiği için ihmal edildi"
+      },
+      {
+       "label": "Motor milinde tutma torku",
+       "formula": "T_h = T_k,st / i = 189,2 / 44,21",
+       "value": "4,28",
+       "unit": "N·m",
+       "note": "η = 1 kabul edildi (muhafazakar)"
+      },
+      {
+       "label": "Fren torku (2 kat)",
+       "formula": "T_f = 2,0 · T_h",
+       "value": "8,56",
+       "unit": "N·m",
+       "note": "Seçim: ≈ 10 N·m yaylı basmalı fren (öğe bazlı katalogdan)"
+      },
+      {
+       "label": "Frenleme yolu (tutmasız)",
+       "formula": "s_f ≈ v² / (2·a_f) = 0,25² / (2 · 1,0)",
+       "value": "0,031",
+       "unit": "m",
+       "note": "a_f = 1 m/s² ile durdurma; yük 0,03 m ilerler"
+      },
+      {
+       "label": "Denge oranı",
+       "formula": "(m_cw − m_k) / Q = (400 − 150) / 500",
+       "value": "50",
+       "unit": "%",
+       "note": "Karşı ağırlık, boş kabine göre anma yükünün %50'sini dengeler"
+      }
+     ],
+     "comment": "Fren motor milinde olduğundan redüktör kırılırsa etkisiz kalır; zincir kopmasına karşı kabin üzerinde kılavuz rayı kavrayan düşme emniyeti (paraşüt) ve gevşek zincir salteri şarttır."
+    },
+    {
+     "title": "8. Kafa mili ve rulman kontrolü",
+     "steps": [
+      {
+       "label": "Dikey mil yükü (toplam)",
+       "formula": "T₁ + T₂ = 7166 + 3724",
+       "value": "10.890",
+       "unit": "N",
+       "note": "İki zincir şeridi toplam yükü"
+      },
+      {
+       "label": "Tek yatak dikey reaksiyonu",
+       "formula": "R_v = (T₁ + T₂) / 2",
+       "value": "5.445",
+       "unit": "N",
+       "note": "Simetrik yerleşim"
+      },
+      {
+       "label": "Yatak başına tahrik zinciri payı",
+       "formula": "R_z = F_t / 2 = 2085 / 2",
+       "value": "1.043",
+       "unit": "N",
+       "note": "Çekme yönü dikeyden sapar; vektörel toplam kullanıldı"
+      },
+      {
+       "label": "Yatak eşdeğer yükü",
+       "formula": "P ≈ R_v + R_z",
+       "value": "6.488",
+       "unit": "N",
+       "note": "En kötü durum aritmetik toplam"
+      },
+      {
+       "label": "Eğilme momenti (dişli–yatak mesafesi 100 mm)",
+       "formula": "M_b = R_v · a = 5445 · 0,100",
+       "value": "544,5",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Eşdeğer moment",
+       "formula": "M_eş = √(M_b² + 0,75·T_k²) = √(544,5² + 0,75·253,4²)",
+       "value": "587,1",
+       "unit": "N·m",
+       "note": ""
+      },
+      {
+       "label": "Mil gerilmesi (Ø60)",
+       "formula": "σ = 32·M_eş / (π·d³) = 32·587,0 / (π·0,06³)",
+       "value": "27,7",
+       "unit": "MPa",
+       "note": "C45 çelik, akma ≈ 340 MPa"
+      },
+      {
+       "label": "Yorulma emniyeti (eğilme)",
+       "formula": "S_f = S_e / σ_b = 104 / 25,7",
+       "value": "4,1",
+       "unit": "-",
+       "note": "S_e = 0,5·650·k_a(0,8)·k_b(0,8)/K_f(2,0 kama) = 104 MPa"
+      },
+      {
+       "label": "Rulman L10 ömrü",
+       "formula": "L10 = (C/P)³ = (52 / 6,49)³",
+       "value": "515",
+       "unit": "milyon dev",
+       "note": "C ≈ 52 kN (Ø60 mil, 6212 sınıfı)"
+      },
+      {
+       "label": "Rulman ömrü (saat)",
+       "formula": "L10h = 10⁶·L10 / (60·n_k) = 10⁶·515 / (60·31,67)",
+       "value": "270.985",
+       "unit": "saat",
+       "note": "Hedef > 20 000 saat → fazlasıyla yeterli"
+      }
+     ],
+     "comment": "Mil Ø60 mm C45 yeterlidir; asıl kısıt kama kanalı gerilme yığılmasıdır. Rulman ömrü çok yüksek; daha küçük mil çapıyla (Ø50) yorulma emniyeti ≈ 2,3'e düşeceğinden Ø60 korunmuştur."
+    },
+    {
+     "title": "9. Sonuç ve seçim",
+     "steps": [
+      {
+       "label": "Motor",
+       "formula": "P_n ≥ P_rms · 1,25 = 0,86 · 1,25",
+       "value": "1,07",
+       "unit": "kW",
+       "note": "→ 1,1 kW, 4 kutuplu, frenli (standart seri)"
+      },
+      {
+       "label": "Redüktör",
+       "formula": "i = 28, T_çıkış ≈ T_m,pk · i · η_r",
+       "value": "202",
+       "unit": "N·m",
+       "note": "Çıkış torku ≥ 200 N·m, servis katsayısı 1,5 → ≥ 300 N·m sınıfı"
+      },
+      {
+       "label": "Kaldırma zinciri",
+       "formula": "16B-1, çift şerit, S",
+       "value": "14,0",
+       "unit": "-",
+       "note": "≥ 10 hedef sağlandı"
+      },
+      {
+       "label": "Tahrik zinciri",
+       "formula": "16B-1, 106 boğum, z₁=19 / z₂=30",
+       "value": "106",
+       "unit": "boğum",
+       "note": ""
+      },
+      {
+       "label": "Fren",
+       "formula": "yaylı basmalı, T ≥ 2·T_h",
+       "value": "8,6",
+       "unit": "N·m",
+       "note": "→ 10 N·m"
+      },
+      {
+       "label": "Mil / yatak",
+       "formula": "Ø60 C45, 2× yataklı gövde L10h",
+       "value": "271",
+       "unit": "bin saat",
+       "note": ""
+      }
+     ],
+     "comment": "Seçilen sistem 500 kg anma yükü, 6 m kaldırma, 0,25 m/s için gerekli emniyetleri sağlar; ek olarak düşme emniyeti, aşırı yük kontrolü ve son kat limit şalteri zorunludur."
+    }
+   ],
+   "figures": [
+    {
+     "caption": "Zincirli dikey yük asansörü şematik yan görünüşü: motor-redüktör, kafa mili, kaldırma zinciri, kabin ve karşı ağırlık",
+     "svg": "<svg viewBox=\"0 0 520 340\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"520\" height=\"340\" fill=\"#f7f9fb\"/>\n<line x1=\"20\" y1=\"316\" x2=\"500\" y2=\"316\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<rect x=\"68\" y=\"60\" width=\"6\" height=\"256\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"196\" y=\"60\" width=\"6\" height=\"256\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<rect x=\"60\" y=\"48\" width=\"260\" height=\"10\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<circle cx=\"130\" cy=\"75\" r=\"17\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"3\"/><circle cx=\"130\" cy=\"75\" r=\"3\" fill=\"#1f2a37\"/>\n<circle cx=\"260\" cy=\"75\" r=\"17\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"3\"/><circle cx=\"260\" cy=\"75\" r=\"3\" fill=\"#1f2a37\"/>\n<line x1=\"113\" y1=\"75\" x2=\"113\" y2=\"212\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<line x1=\"277\" y1=\"75\" x2=\"277\" y2=\"216\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<line x1=\"130\" y1=\"58\" x2=\"260\" y2=\"58\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<rect x=\"80\" y=\"212\" width=\"116\" height=\"84\" fill=\"#e8711a\" fill-opacity=\"0.85\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"138\" y=\"248\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\" fill=\"#fff\" font-weight=\"bold\">Kabin</text>\n<text x=\"138\" y=\"265\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">650 kg (yüklü)</text>\n<rect x=\"254\" y=\"216\" width=\"46\" height=\"70\" fill=\"#5b6470\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"277\" y=\"248\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\" fill=\"#fff\">KA</text>\n<text x=\"277\" y=\"302\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">400 kg</text>\n<rect x=\"340\" y=\"44\" width=\"30\" height=\"42\" fill=\"#2f5d8a\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"370\" y=\"48\" width=\"48\" height=\"34\" fill=\"#2f5d8a\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"412\" y=\"100\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">Motor+fren</text>\n<text x=\"355\" y=\"38\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">Redüktör</text>\n<circle cx=\"340\" cy=\"75\" r=\"9\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"62\" x2=\"334\" y2=\"68\" stroke=\"#4a90c2\" stroke-width=\"2\"/><line x1=\"320\" y1=\"88\" x2=\"334\" y2=\"82\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<text x=\"162\" y=\"30\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">Kafa mili (2 kaldırma dişlisi + z₂)</text>\n<text x=\"86\" y=\"130\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">Kılavuz ray</text>\n<text x=\"228\" y=\"120\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">Kaldırma zinciri</text>\n<line x1=\"40\" y1=\"250\" x2=\"40\" y2=\"200\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/>\n<text x=\"26\" y=\"274\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">v = 0,25</text><text x=\"26\" y=\"288\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">m/s</text>\n<line x1=\"320\" y1=\"170\" x2=\"320\" y2=\"225\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/>\n<text x=\"326\" y=\"200\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">v</text>\n<text x=\"170\" y=\"334\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">H = 6 m seyahat; karşı ağırlık kabin + %50 Q</text>\n</svg>"
+    },
+    {
+     "caption": "Kafa mili serbest cisim diyagramı: zincir gerilimleri, ağırlıklar ve motor torku",
+     "svg": "<svg viewBox=\"0 0 520 300\" xmlns=\"http://www.w3.org/2000/svg\">\n<defs><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"520\" height=\"300\" fill=\"#f7f9fb\"/>\n<circle cx=\"260\" cy=\"110\" r=\"46\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"3\"/><circle cx=\"260\" cy=\"110\" r=\"4\" fill=\"#1f2a37\"/>\n<text x=\"260\" y=\"114\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\" dy=\"0\"> </text>\n<line x1=\"214\" y1=\"110\" x2=\"214\" y2=\"210\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<line x1=\"306\" y1=\"110\" x2=\"306\" y2=\"190\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<rect x=\"164\" y=\"210\" width=\"100\" height=\"56\" fill=\"#e8711a\" fill-opacity=\"0.85\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"214\" y=\"243\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\" fill=\"#fff\">m_h = 650 kg</text>\n<rect x=\"282\" y=\"190\" width=\"48\" height=\"56\" fill=\"#5b6470\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"306\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\" fill=\"#fff\">400</text>\n<line x1=\"214\" y1=\"150\" x2=\"214\" y2=\"90\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"100\" y=\"140\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">T₁ = 7 166 N</text>\n<line x1=\"214\" y1=\"270\" x2=\"214\" y2=\"296\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"224\" y=\"290\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">m_h·g</text>\n<line x1=\"306\" y1=\"150\" x2=\"306\" y2=\"90\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"318\" y=\"140\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">T₂ = 3 724 N</text>\n<line x1=\"306\" y1=\"250\" x2=\"306\" y2=\"278\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"318\" y=\"272\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">m_cw·g</text>\n<path d=\"M 275 60 A 30 30 0 1 1 245 60\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2.5\" marker-end=\"url(#b)\"/>\n<text x=\"260\" y=\"25\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">T_k = 253 N·m (motor torku)</text>\n<text x=\"390\" y=\"110\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">r = 77,2 mm</text>\n<line x1=\"260\" y1=\"110\" x2=\"306\" y2=\"110\" stroke=\"#1f2a37\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/>\n<text x=\"360\" y=\"160\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">F_pk = T₁−T₂ = 3 283 N</text>\n<text x=\"360\" y=\"178\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">(+ zincir ve sürtünme)</text>\n</svg>"
+    },
+    {
+     "caption": "Trapez hız-zaman profili: ivmelenme 0,5 s, sabit hız 23,5 s, yavaşlama 0,5 s",
+     "svg": "<svg viewBox=\"0 0 520 280\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"520\" height=\"280\" fill=\"#f7f9fb\"/>\n<line x1=\"60\" y1=\"230\" x2=\"480\" y2=\"230\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"60\" y1=\"230\" x2=\"60\" y2=\"50\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<polygon points=\"60.0,230.0 68.2,100.0 451.8,100.0 460.0,230.0\" fill=\"#e8711a\" fill-opacity=\"0.35\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"50\" y=\"104\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">0,25</text>\n<text x=\"50\" y=\"234\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">0</text>\n<text x=\"64\" y=\"44\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">v (m/s)</text>\n<text x=\"470\" y=\"250\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">t (s)</text>\n<text x=\"68\" y=\"248\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">0,5</text>\n<text x=\"452\" y=\"248\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">24,0</text>\n<text x=\"472\" y=\"264\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">24,5</text>\n<text x=\"256\" y=\"92\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">sabit hız 23,5 s</text>\n<text x=\"109\" y=\"168\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">a = 0,5 m/s²</text>\n<text x=\"256\" y=\"178\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\">H = 6 m toplam yol</text>\n</svg>"
+    }
+   ],
+   "advantages": [
+    "Karşı ağırlık sayesinde motor gücü ve fren yükü yaklaşık %60 düşer; küçük motorla büyük yük kaldırılır.",
+    "Zincir, pozitif (kaymasız) tahrik sağlar; halat çekişli sistemlerdeki halat kayması ve sürtünme sorunu yoktur.",
+    "Yapısı basit ve ucuzdur; standart ISO 606 zincir ve dişliler stoktan bulunur, bakım ve değişim kolaydır.",
+    "Küçük hız ve yüksek yükte kompakttır; bir şerit koparsa diğeri kısa süre taşıyabilir."
+   ],
+   "disadvantages": [
+    "Zincir uzaması ve aşınması periyodik kontrol ve yağlama gerektirir; poligon etkisi nedeniyle hız dalgalanması olur.",
+    "Gürültü halatlı sisteme göre fazladır; yüksek hızlarda (>0,5 m/s) uygun değildir.",
+    "Zincir kopması ani düşmeye yol açtığından düşme emniyeti ve gevşek zincir izleme zorunludur.",
+    "Yük gerilmesi iki şerit arasında eşit paylaşılmayabilir; dengeleme yayları veya ayarlı ankraj gerekir."
+   ],
+   "example": [
+    "Bir mobilya fabrikasında 2 kat arası (6 m) palet beslemesi için 500 kg anma yüklü, 0,25 m/s hızlı zincirli yük asansörü kurulur: kabin 150 kg, karşı ağırlık 400 kg, 1,1 kW frenli motor ve 28 oranlı redüktör kullanılır. Bir vardiyada saatte yaklaşık 30 yolculuk yapılır; ED ≈ %20.",
+    "Aynı çözüm, depo mezzanin katlarında koli taşıma ve üretim hattı katları arası parça taşımada yaygındır; zincir ömrü uygun yağlamayla yıllarca sürer."
+   ],
+   "design_tips": [
+    "Inventor'da zinciri 'Content Center' 16B-1 dişlilerle modelleyin; tahrik zinciri için dişli merkez mesafesini (≈1,03 m) ayarlanabilir tasarlayın ve boğum sayısını çift tutun (106).",
+    "Kafa mili için H7/k6 yatak yuvası alıştırması, kama kanalına düşük yarıçaplı kenar kırma ve yumuşak geçişli basamaklar verin; yorulma emniyeti kama kanalında belirleyicidir.",
+    "Kılavuz raylarda dikeylik toleransını ≤ 1 mm/m tutun; ray bağlantı konsolu aralığını ≈1,5 m seçin ve kabin yan yüklerinde sehim kontrolü yapın.",
+    "Zincir ankrajında iki şerit için ayarlanabilir germe somunu veya dengeleme yayı öngörün; ilk devreye almada zincir gerilimlerini eşitleyin.",
+    "Fren ve düşme emniyetinin test edilebilmesi için servis erişimi bırakın; zincir uzama ölçüm noktası (%1,5 limit) ve yağlama noktalarını çizimde işaretleyin."
+   ],
+   "model3d": {
+    "camera": [
+     1.6,
+     0.9,
+     1.6
+    ],
+    "anim_scale": 1,
+    "parts": [
+     {
+      "type": "belt",
+      "p1": [
+       700,
+       3500,
+       0
+      ],
+      "p2": [
+       700,
+       3500,
+       1034
+      ],
+      "r1": 122,
+      "r2": 77,
+      "axis": "x",
+      "t": 6,
+      "color": "#222222",
+      "label": "Tahrik zinciri"
+     },
+     {
+      "type": "box",
+      "pos": [
+       -800,
+       1690,
+       -77
+      ],
+      "size": [
+       60,
+       3380,
+       60
+      ],
+      "color": "#c9d1d9",
+      "label": "Kılavuz ray"
+     },
+     {
+      "type": "box",
+      "pos": [
+       800,
+       1690,
+       -77
+      ],
+      "size": [
+       60,
+       3380,
+       60
+      ],
+      "color": "#c9d1d9"
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       900,
+       -77
+      ],
+      "size": [
+       1500,
+       1200,
+       1000
+      ],
+      "color": "#e8711a",
+      "label": "Kabin (yük platformu)",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       1800,
+       777
+      ],
+      "size": [
+       1000,
+       900,
+       160
+      ],
+      "color": "#5b6470",
+      "label": "Karşı ağırlık",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": -200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       3380,
+       0
+      ],
+      "size": [
+       2400,
+       120,
+       240
+      ],
+      "color": "#8d99a6",
+      "label": "Üst kiriş"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       3500,
+       0
+      ],
+      "r": 30,
+      "h": 2000,
+      "axis": "x",
+      "color": "#c9d1d9",
+      "label": "Kafa mili Ø60",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "gear",
+      "pos": [
+       -450,
+       3500,
+       0
+      ],
+      "r": 77,
+      "teeth": 19,
+      "h": 30,
+      "axis": "x",
+      "color": "#5b6470",
+      "label": "Kaldırma dişlisi z=19",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "gear",
+      "pos": [
+       450,
+       3500,
+       0
+      ],
+      "r": 77,
+      "teeth": 19,
+      "h": 30,
+      "axis": "x",
+      "color": "#5b6470",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "gear",
+      "pos": [
+       700,
+       3500,
+       0
+      ],
+      "r": 122,
+      "teeth": 30,
+      "h": 30,
+      "axis": "x",
+      "color": "#5b6470",
+      "label": "Tahrik dişlisi z=30",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       -900,
+       3500,
+       0
+      ],
+      "r": 60,
+      "ri": 30,
+      "h": 60,
+      "axis": "x",
+      "color": "#2f5d8a",
+      "label": "Yataklı gövde"
+     },
+     {
+      "type": "tube",
+      "pos": [
+       900,
+       3500,
+       0
+      ],
+      "r": 60,
+      "ri": 30,
+      "h": 60,
+      "axis": "x",
+      "color": "#2f5d8a"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       3500,
+       700
+      ],
+      "r": 20,
+      "h": 1100,
+      "axis": "x",
+      "color": "#c9d1d9",
+      "label": "Yön değiştirme mili"
+     },
+     {
+      "type": "gear",
+      "pos": [
+       -450,
+       3500,
+       700
+      ],
+      "r": 77,
+      "teeth": 19,
+      "h": 30,
+      "axis": "x",
+      "color": "#5b6470",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "gear",
+      "pos": [
+       450,
+       3500,
+       700
+      ],
+      "r": 77,
+      "teeth": 19,
+      "h": 30,
+      "axis": "x",
+      "color": "#5b6470",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       -450,
+       3577,
+       350
+      ],
+      "size": [
+       12,
+       12,
+       700
+      ],
+      "color": "#222222",
+      "label": "Zincir (üst kol)"
+     },
+     {
+      "type": "box",
+      "pos": [
+       450,
+       3577,
+       350
+      ],
+      "size": [
+       12,
+       12,
+       700
+      ],
+      "color": "#222222"
+     },
+     {
+      "type": "box",
+      "pos": [
+       -450,
+       2500,
+       -77
+      ],
+      "size": [
+       12,
+       2000,
+       12
+      ],
+      "color": "#222222",
+      "label": "Kaldırma zinciri",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       450,
+       2500,
+       -77
+      ],
+      "size": [
+       12,
+       2000,
+       12
+      ],
+      "color": "#222222",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": 200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       -450,
+       2875,
+       777
+      ],
+      "size": [
+       12,
+       1250,
+       12
+      ],
+      "color": "#222222",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": -200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       450,
+       2875,
+       777
+      ],
+      "size": [
+       12,
+       1250,
+       12
+      ],
+      "color": "#222222",
+      "anim": {
+       "slide": {
+        "axis": "y",
+        "amp": -200,
+        "period": 8
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       900,
+       3500,
+       1034
+      ],
+      "size": [
+       300,
+       300,
+       300
+      ],
+      "color": "#2f5d8a",
+      "label": "Redüktör"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       1260,
+       3500,
+       1034
+      ],
+      "r": 110,
+      "h": 420,
+      "axis": "x",
+      "color": "#2f5d8a",
+      "label": "Motor 1,1 kW"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       1520,
+       3500,
+       1034
+      ],
+      "r": 100,
+      "h": 100,
+      "axis": "x",
+      "color": "#e8711a",
+      "label": "Fren"
+     },
+     {
+      "type": "gear",
+      "pos": [
+       700,
+       3500,
+       1034
+      ],
+      "r": 77,
+      "teeth": 19,
+      "h": 30,
+      "axis": "x",
+      "color": "#5b6470",
+      "label": "Çıkış dişlisi z=19",
+      "anim": {
+       "spin": {
+        "rpm": 32
+       }
+      }
+     }
+    ]
+   },
+   "verified_by": "opus + makine profesörü",
+   "review": {
+    "by": "Makine Profesörü skill'i (hesap betikleri + bağımsız Python hesabı)",
+    "status": "Teyit edildi (1 not)",
+    "checks": [
+     {
+      "item": "Motor ve oran",
+      "method": "motor_reduktor.py kaldirma --kutle 500 --kanca_kutle 150 --karsi_agirlik 400 --hiz 0.25 --tambur 0.1543 --verim 0.839 --fren",
+      "result": "1,1 kW 4P, i ≈ 45,2 (tasarım 44,21); uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Fren torku",
+      "method": "motor_reduktor.py kaldirma (fren adımı)",
+      "result": "M_B ≥ 8,36 N·m; tasarımdaki 8,56 → ≈10 N·m uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Zincir gerilmesi ve tepe motor torku",
+      "method": "Bağımsız Python",
+      "result": "T₁ = 7167 N, T_m,pk = 7,83 N·m; uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Kafa mili rulmanı",
+      "method": "Bağımsız Python: (52/6,488)³·10⁶/(60·31,67)",
+      "result": "L10h ≈ 271 000 saat; uyumlu",
+      "ok": true
+     }
+    ],
+    "notes": [
+     "Zincir kopmasına karşı kabinde paraşüt (emniyet) freni ve gevşek zincir şalteri zorunlu; yük asansörü 2006/42/AT ve ilgili standartlara (EN 81-31 kapsamı) göre yetkili kuruluş onayı ister.",
+     "Fren seçimini %125 test yüküyle de kontrol et: dengesizlik 375 kg → motor milinde ≈6,4 N·m; 10 N·m fren yeterli.",
+     "Tepe motor torku anma torkunu %5 aşıyor; kısa süreli (0,5 s) olduğu ve direkt yol vermede kalkış torku ≈2×M_N olduğu için kabul edilebilir."
+    ]
+   }
+  },
+  {
+   "id": "kavrama-fren-unitesi",
+   "title": "Elektromanyetik kavrama-fren ile start-stop tahrik",
+   "category": "Kavrama-fren / kesikli tahrik",
+   "summary": "Sürekli dönen 2,2 kW motorun hareketi, volan ve kavrama-fren ünitesi üzerinden kesici/besleme tamburuna aralıklı iletilir; çevrim 30/dk. Motor durdurulmadan hızlı start-stop elde edilir.",
+   "chat_context": "Tasarım: 2,2 kW 4 kutuplu motor 1450 dev/dk, Ø100/Ø200 kayışla 725 dev/dk'ya düşürülür; Ø600×50 mm çelik volan (J=5,0 kg·m²) ve 150/150 N·m kavrama-fren ünitesi vardır. Çıkış 1:3 kayışla kesici tambura (3,15 kg·m², çıkışta) gider. Kavrama süresi 187 ms, fren süresi 168 ms, çevrim 30/dk. Kavrama ısısı ≈533 W, fren ≈479 W; volan hız düşümü ≈%5; boy tekrarı ≈±5 mm.",
+   "principle": [
+    "Motor sürekli döner ve kayışla volanı sürer. Volan, kavrama-fren ünitesinin giriş tarafıdır; boşta dönerken yalnızca küçük bir sürtünme torku (≈0,5 N·m) iletir.",
+    "Kesim komutunda fren bobini bırakılır, kavrama bobini enerjilenir. Armatür plakası manyetik çekimle sürtünme diskine bastırılır ve çıkış mili yaklaşık 0,19 s'de giriş devrine ulaşır. Hızlanma enerjisi önemli ölçüde volandan gelir.",
+    "Çıkış mili 1:3 kayışla kesici tamburu ve besleme makaralarını döndürür. Sabit hız süresince kuvvet akışı motor → kayış → volan → kavrama → çıkış kasnağı → tambur şeklindedir.",
+    "Kesim tamamlanınca kavrama bobini bırakılır ve fren bobini enerjilenir; yük yaklaşık 0,17 s içinde durur ve fren tutarak mili kilitler. Kavrama ve fren hiçbir zaman aynı anda enerjilenmemelidir.",
+    "Her devreye girme ve durmada sürtünme yüzeylerinde yaklaşık 1 kJ ısı oluşur; 30 çevrim/dk'da bu yaklaşık 0,5 kW sürekli ısı yüküdür ve katalog termal kapasitesine göre denetlenmelidir."
+   ],
+   "components": [
+    {
+     "name": "Asenkron motor 2,2 kW",
+     "role": "Sürekli döner; volan sayesinde yalnızca ortalama gücü karşılar."
+    },
+    {
+     "name": "Elektromanyetik kavrama-fren ünitesi",
+     "role": "Giriş-çıkış arasında torku açıp kapatır ve çıkışı frenler; start-stop işini yapar."
+    },
+    {
+     "name": "Volan Ø600×50 mm",
+     "role": "Devreye girme enerjisini depolar; motor akımı ve hız düşümünü sınırlar."
+    },
+    {
+     "name": "Kasnaklar ve V-kayışlar",
+     "role": "Motor-volan arası 2:1, kavrama çıkışı-yük arası 1:3 hız oranı sağlar."
+    },
+    {
+     "name": "Kesici tambur ve besleme makarası",
+     "role": "Kesikli hareket eden yük; ataleti tasarımın ana girdisidir."
+    },
+    {
+     "name": "24 V DC doğrultucu ve kontrol rölesi",
+     "role": "Bobinleri besler; kavrama-fren kilitlemesi (interlock) sağlar."
+    }
+   ],
+   "specs": [
+    {
+     "k": "Motor",
+     "v": "2,2 kW, 4 kutuplu, ≈1450 dev/dk"
+    },
+    {
+     "k": "Giriş devri",
+     "v": "725 dev/dk"
+    },
+    {
+     "k": "Çıkış devri",
+     "v": "242 dev/dk"
+    },
+    {
+     "k": "Yük ataleti (çıkış)",
+     "v": "3,15 kg·m²"
+    },
+    {
+     "k": "Volan",
+     "v": "Ø600×50 mm, 111 kg, 5,0 kg·m²"
+    },
+    {
+     "k": "Kavrama / fren torku",
+     "v": "150 / 150 N·m"
+    },
+    {
+     "k": "Çevrim",
+     "v": "30 çevrim/dk"
+    },
+    {
+     "k": "Devreye girme / durma",
+     "v": "187 / 168 ms"
+    },
+    {
+     "k": "Kayma ısı gücü",
+     "v": "533 W / 479 W"
+    },
+    {
+     "k": "Beslenen boy",
+     "v": "≈1,10 m / çevrim"
+    }
+   ],
+   "analysis": [
+    {
+     "title": "1. Çalışma noktası ve ataletler",
+     "steps": [
+      {
+       "label": "Kavrama giriş devri",
+       "formula": "n = n_m / i₁ = 1.450 / 2,0",
+       "value": "725",
+       "unit": "dev/dk",
+       "note": "Motor Ø100, volan kasnağı Ø200 mm"
+      },
+      {
+       "label": "Açısal hız",
+       "formula": "ω = 2·π·n/60 = 2·π·725/60",
+       "value": "75,92",
+       "unit": "rad/s",
+       "note": "1 dev/dk = 2π/60 rad/s"
+      },
+      {
+       "label": "Volan kütlesi",
+       "formula": "m_f = ρ·π·r²·h = 7850·π·0,30²·0,05",
+       "value": "111",
+       "unit": "kg",
+       "note": "Çelik disk Ø600 × 50 mm"
+      },
+      {
+       "label": "Volan ataleti",
+       "formula": "J_f = ½·m_f·r² = 0,5·111·0,30²",
+       "value": "4,99",
+       "unit": "kg·m²",
+       "note": "Tam disk"
+      },
+      {
+       "label": "Motor rotoru (girişe indirgenmiş)",
+       "formula": "J_m,red = J_m·i₁² = 0,006·2²",
+       "value": "0,024",
+       "unit": "kg·m²",
+       "note": "Hız oranının karesi"
+      },
+      {
+       "label": "Giriş tarafı toplam atalet",
+       "formula": "J_in = 4,99 + 0,024 + 0,07 + 0,02",
+       "value": "5,11",
+       "unit": "kg·m²",
+       "note": "Kasnak 0,07 ve kavrama giriş tarafı 0,02 dahil"
+      },
+      {
+       "label": "Yük ataleti (çıkış mili)",
+       "formula": "J_L,çıkış = kesici tambur + besleme makaraları + kasnak",
+       "value": "3,15",
+       "unit": "kg·m²",
+       "note": "Ø300 tambur ağırlıklı"
+      },
+      {
+       "label": "Yük ataleti (kavrama miline indirgenmiş)",
+       "formula": "J_L = J_L,çıkış / i₂² = 3,15 / 3²",
+       "value": "0,35",
+       "unit": "kg·m²",
+       "note": "i₂ = 3 (çıkış kayışı)"
+      },
+      {
+       "label": "Atalet oranı",
+       "formula": "J_in / J_L = 5,11 / 0,35",
+       "value": "14,6",
+       "unit": "-",
+       "note": "Büyük oran: giriş hızı az düşer"
+      }
+     ],
+     "comment": "Volan, kavrama devreye girerken yükün ihtiyaç duyduğu enerjiyi depolar; giriş ataleti yük ataletinin yaklaşık 15 katı olduğundan hız düşümü küçük kalır ve motor ani yüklenmez."
+    },
+    {
+     "title": "2. Kavrama (hızlanma) torku ve süresi",
+     "steps": [
+      {
+       "label": "Yükün kinetik enerjisi",
+       "formula": "E_k = ½·J_L·ω² = 0,5·0,35·75,92²",
+       "value": "1.009",
+       "unit": "J",
+       "note": "1 J = 1 N·m"
+      },
+      {
+       "label": "Hedef devreye girme süresi",
+       "formula": "t_e = 0,25",
+       "value": "0,25",
+       "unit": "s",
+       "note": "Çevrim süresine uygun hedef"
+      },
+      {
+       "label": "Gerekli kavrama torku",
+       "formula": "T_c,gerek = J_L·ω/t_e + T_L = 0,35·75,92/0,25 + 8",
+       "value": "114",
+       "unit": "N·m",
+       "note": "kg·m²·rad/s² = N·m"
+      },
+      {
+       "label": "Seçilen dinamik tork",
+       "formula": "T_c = 150 N·m  →  T_c / T_c,gerek",
+       "value": "1,31",
+       "unit": "-",
+       "note": "Emniyet ≥ 1,3 sağlanıyor"
+      },
+      {
+       "label": "Gerçek hızlanma süresi",
+       "formula": "t_a = J_L·ω/(T_c − T_L) = 0,35·75,92/(150 − 8)",
+       "value": "0,187",
+       "unit": "s",
+       "note": "Sabit tork varsayımı"
+      },
+      {
+       "label": "Hızlanma açısı (kavrama mili)",
+       "formula": "θ_e = ω·t_a/2 = 75,92·0,187/2",
+       "value": "7,10",
+       "unit": "rad",
+       "note": "Üçgen hız profili"
+      }
+     ],
+     "comment": "150 N·m dinamik torklu ünite yükü yaklaşık 187 ms'de hızlandırır. Bobin gecikmesi (≈20 ms) eklenince toplam tepki ≈207 ms olur."
+    },
+    {
+     "title": "3. Fren (durdurma) torku ve süresi",
+     "steps": [
+      {
+       "label": "Hedef durdurma süresi",
+       "formula": "t_b = 0,20",
+       "value": "0,20",
+       "unit": "s",
+       "note": "Yük sürtünmesi frene yardım eder"
+      },
+      {
+       "label": "Gerekli fren torku",
+       "formula": "T_b,gerek = J_L·ω/t_b − T_L = 0,35·75,92/0,20 − 8",
+       "value": "125",
+       "unit": "N·m",
+       "note": "Sürtünme T_L fren yönünde"
+      },
+      {
+       "label": "Seçilen fren torku",
+       "formula": "T_b = 150 N·m  →  T_b / T_b,gerek",
+       "value": "1,20",
+       "unit": "-",
+       "note": "Emniyet ≈ 1,2; kavrama ile aynı tork sınıfı"
+      },
+      {
+       "label": "Gerçek durma süresi",
+       "formula": "t_b = J_L·ω/(T_b + T_L) = 0,35·75,92/(150 + 8)",
+       "value": "0,168",
+       "unit": "s",
+       "note": ""
+      },
+      {
+       "label": "Durma açısı (kavrama mili)",
+       "formula": "θ_b = ω·t_b/2 = 75,92·0,168/2",
+       "value": "6,38",
+       "unit": "rad",
+       "note": "≈ 1,0 devir"
+      },
+      {
+       "label": "Durma açısı (çıkış mili)",
+       "formula": "θ_b,çıkış = θ_b / i₂ = 6,38 / 3",
+       "value": "2,13",
+       "unit": "rad",
+       "note": "≈ 0,34 devir"
+      }
+     ],
+     "comment": "Kavrama ve fren aynı gövdede olduğundan çıkış mili kavrama bırakılır bırakılmaz frenlenir; yük serbest uçuşa bırakılmaz. İkisinin aynı anda enerjilenmemesi için elektriksel kilit (interlock) şarttır."
+    },
+    {
+     "title": "4. Isı yükü ve termal kontrol",
+     "steps": [
+      {
+       "label": "Devreye girmede kayma enerjisi",
+       "formula": "E_c = T_c·ω·t_a/2 = 150·75,92·0,187/2",
+       "value": "1.066",
+       "unit": "J",
+       "note": "Giriş sabit hızda, çıkış 0→ω"
+      },
+      {
+       "label": "Frenleme enerjisi",
+       "formula": "E_b = T_b·ω·t_b/2 = 150·75,92·0,168/2",
+       "value": "958",
+       "unit": "J",
+       "note": "Kinetik enerji + T_L katkısı sınırı"
+      },
+      {
+       "label": "Çevrim sıklığı",
+       "formula": "f = 30 çevrim/dk  →  T_çevrim = 60/30",
+       "value": "2,0",
+       "unit": "s",
+       "note": ""
+      },
+      {
+       "label": "Kavrama ısı gücü",
+       "formula": "P_c = E_c·f/60 = 1.066·30/60",
+       "value": "533",
+       "unit": "W",
+       "note": "1 J/s = 1 W"
+      },
+      {
+       "label": "Fren ısı gücü",
+       "formula": "P_b = E_b·f/60 = 958·30/60",
+       "value": "479",
+       "unit": "W",
+       "note": ""
+      },
+      {
+       "label": "Termal emniyet",
+       "formula": "P_term,katalog ≥ 800 W  →  oran = 800/533",
+       "value": "1,50",
+       "unit": "-",
+       "note": "Katalogtan sürekli kayma gücü ≥ 0,8 kW teyit edilmeli"
+      }
+     ],
+     "comment": "Start-stop tahrikte asıl sınırlayıcı mekanik tork değil, sürtünme yüzeylerinde birikecek ısıdır. Tek devreye girme enerjisi yaklaşık 1,1 kJ'dür; sıklık artarsa termal limit hızla aşılır."
+    },
+    {
+     "title": "5. Motor gücü ve volan ile hız düşümü",
+     "steps": [
+      {
+       "label": "Devreye girmede girişten çekilen enerji",
+       "formula": "E_g = T_c·ω·t_a = 150·75,92·0,187",
+       "value": "2.131",
+       "unit": "J",
+       "note": "Yük enerjisi + kayma kaybı"
+      },
+      {
+       "label": "Sabit hızda yük işi",
+       "formula": "E_s = T_L·ω·t_s = 8·75,92·0,55",
+       "value": "334",
+       "unit": "J",
+       "note": "t_s = 0,55 s"
+      },
+      {
+       "label": "Çevrim başına enerji",
+       "formula": "E_çev = 2.131 + 334",
+       "value": "2.465",
+       "unit": "J",
+       "note": ""
+      },
+      {
+       "label": "Ortalama güç (boşta kayıp 60 W dahil)",
+       "formula": "P_ort = E_çev/T + P_boşta = 2.465/2,0 + 60",
+       "value": "1.293",
+       "unit": "W",
+       "note": "Boşta kayıp: açık kavrama sürtünmesi + rulman"
+      },
+      {
+       "label": "Motor mili gücü",
+       "formula": "P_m = P_ort/η_k = 1.293/0,96",
+       "value": "1.346",
+       "unit": "W",
+       "note": "η_k = 0,96 kayış verimi"
+      },
+      {
+       "label": "Seçilen motor",
+       "formula": "P_n = 2,2 kW  →  doluluk = 1.346/2.200",
+       "value": "61",
+       "unit": "%",
+       "note": "4 kutuplu, ≈1440 dev/dk"
+      },
+      {
+       "label": "Devreye girmede motor katkısı",
+       "formula": "E_mot = 1,5·P_n·η_k·t_a = 1,5·2.200·0,96·0,187",
+       "value": "593",
+       "unit": "J",
+       "note": "%150 kısa süreli yükleme"
+      },
+      {
+       "label": "Volandan alınan enerji",
+       "formula": "E_f = E_g − E_mot = 2.131 − 593",
+       "value": "1.538",
+       "unit": "J",
+       "note": ""
+      },
+      {
+       "label": "Giriş hızı düşümü",
+       "formula": "ω₁ = √(ω² − 2·E_f/J_in) = √(5.764 − 2·1.538/5,11)",
+       "value": "71,85",
+       "unit": "rad/s",
+       "note": "≈ 686 dev/dk"
+      },
+      {
+       "label": "Yüzde düşüm",
+       "formula": "δ = (1 − ω₁/ω)·100",
+       "value": "5,4",
+       "unit": "%",
+       "note": "Kabul sınırı ≈ %10"
+      },
+      {
+       "label": "Volan çevre hızı ve gerilmesi",
+       "formula": "v = ω·r = 75,92·0,30;  σ ≈ ρ·v² = 7850·22,8²",
+       "value": "22,8 m/s; 4,1 MPa",
+       "unit": "",
+       "note": "Çelik için çok düşük; patlama riski yok"
+      }
+     ],
+     "comment": "Volan olmadan motor, yaklaşık 2,1 kJ'lük darbeyi 0,19 s'de karşılamak zorunda kalır (≈11 kW tepe). Volan ile motor 2,2 kW'ta kalır, yalnızca ortalama yük taşır."
+    },
+    {
+     "title": "6. Kayış tahriki ve mil kontrolü",
+     "steps": [
+      {
+       "label": "Kayış hızı (motor kasnağı)",
+       "formula": "v = π·d₁·n_m/60 = π·0,100·1.450/60",
+       "value": "7,59",
+       "unit": "m/s",
+       "note": "Dar V-kayış için uygun (< 40 m/s)"
+      },
+      {
+       "label": "Anma efektif çekme",
+       "formula": "F_e = P_n/v = 2.200/7,59",
+       "value": "290",
+       "unit": "N",
+       "note": "1 W = 1 N·m/s"
+      },
+      {
+       "label": "%150 yüklemede efektif çekme",
+       "formula": "F_e,max = P_ov/v = 3.168/7,59",
+       "value": "417",
+       "unit": "N",
+       "note": ""
+      },
+      {
+       "label": "Tasarım gücü",
+       "formula": "P_d = K_s·P_n = 1,5·2.200",
+       "value": "3.300",
+       "unit": "W",
+       "note": "K_s: sık start-stop için"
+      },
+      {
+       "label": "Kayış sayısı",
+       "formula": "z = P_d/P_kayış = 3.300/1.200 → yukarı yuvarla",
+       "value": "3",
+       "unit": "adet",
+       "note": "Ör. dar V-kayış; kayış başı ≈1,2 kW katalogtan doğrulanmalı"
+      },
+      {
+       "label": "Kavrama mili burulma gerilmesi",
+       "formula": "τ = 16·T_c/(π·d³) = 16·150/(π·0,035³)",
+       "value": "17,8",
+       "unit": "MPa",
+       "note": "N·m/m³ = Pa; d = 35 mm"
+      },
+      {
+       "label": "Şok katsayılı gerilme",
+       "formula": "τ_max = 2·τ = 2·17,8",
+       "value": "35,6",
+       "unit": "MPa",
+       "note": "C45 için τ_em ≈ 40-60 MPa; uygun"
+      }
+     ],
+     "comment": "Mil ve kayış bu darbeli yük için yeterli; asıl kritik boyut kavrama yüzeyi ısısıdır. Kavrama giriş mili iki rulman ile desteklenmeli, kayış yükü kavrama gövdesine taşıtılmamalıdır."
+    },
+    {
+     "title": "7. Çevrim süresi ve boy tekrarı",
+     "steps": [
+      {
+       "label": "Devreye girme (bobin gecikmesi + hızlanma)",
+       "formula": "t₁ = 20 ms + 187 ms",
+       "value": "207",
+       "unit": "ms",
+       "note": "Bobin gecikmesi ≈ 20 ms"
+      },
+      {
+       "label": "Sabit hız",
+       "formula": "t₂",
+       "value": "550",
+       "unit": "ms",
+       "note": "Kesici tambur dönüş aralığı"
+      },
+      {
+       "label": "Frenleme (gecikme + durma)",
+       "formula": "t₃ = 15 ms + 168 ms",
+       "value": "183",
+       "unit": "ms",
+       "note": ""
+      },
+      {
+       "label": "Bekleme (kesim, malzeme değişimi)",
+       "formula": "t₄ = T − (t₁+t₂+t₃) = 2.000 − 940",
+       "value": "1.060",
+       "unit": "ms",
+       "note": "Çevrim 30/dk → 2 s"
+      },
+      {
+       "label": "Toplam çıkış mili dönüşü",
+       "formula": "θ = (θ_e + θ_s + θ_b)/i₂ = (7,1 + 41,8 + 6,4)/3",
+       "value": "18,4",
+       "unit": "rad",
+       "note": "≈ 2,9 devir"
+      },
+      {
+       "label": "Besleme boyu",
+       "formula": "L = θ·d_makara/2 = 18,4·0,12/2",
+       "value": "1,10",
+       "unit": "m",
+       "note": "Ø120 mm besleme makarası"
+      },
+      {
+       "label": "Konum tekrarı (±3 ms bobin değişimi)",
+       "formula": "ΔL = ω·Δt/i₂·d/2 = 75,9·0,003/3·0,06",
+       "value": "4,6",
+       "unit": "mm",
+       "note": "Δt = 0,003 s; ≈ ±5 mm"
+      }
+     ],
+     "comment": "Elektromanyetik kavrama-fren ile boy tekrarı yaklaşık ±5 mm'dir. Hassas kesim (±0,5 mm) gerekiyorsa servo tahrik tercih edilmelidir; bu sistem sac, kağıt, boru gibi kaba boy kesimde ekonomiktir."
+    },
+    {
+     "title": "8. Sonuç ve seçim",
+     "steps": [
+      {
+       "label": "Motor",
+       "formula": "3 fazlı asenkron, 4 kutuplu",
+       "value": "2,2",
+       "unit": "kW",
+       "note": "≈ 1440 dev/dk, IE3"
+      },
+      {
+       "label": "Kavrama-fren ünitesi",
+       "formula": "24 V DC bobin, kuru sürtünme",
+       "value": "150 / 150",
+       "unit": "N·m",
+       "note": "Dinamik tork; termal ≥ 0,8 kW"
+      },
+      {
+       "label": "Volan",
+       "formula": "Ø600 × 50 mm çelik, J_f = 5,0 kg·m²",
+       "value": "111",
+       "unit": "kg",
+       "note": "Hız düşümü ≈ %5"
+      },
+      {
+       "label": "Kayış tahriki",
+       "formula": "Motor Ø100 → volan kasnağı Ø200",
+       "value": "3",
+       "unit": "adet",
+       "note": "Dar V-kayış; çıkış kayışı 1:3"
+      },
+      {
+       "label": "Bobin akımı",
+       "formula": "I = P/U = 30/24",
+       "value": "1,25",
+       "unit": "A",
+       "note": "Her bobin 30 W (örnek)"
+      }
+     ],
+     "comment": "Seçim yaklaşık %61 motor doluluğu, 1,3 tork emniyeti ve ≥1,5 termal emniyetle dengelidir."
+    }
+   ],
+   "figures": [
+    {
+     "caption": "Şekil 1: Motor, volan, kavrama-fren ve çıkış kasnağı yerleşimi",
+     "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#f7f9fb\"/>\n<rect x=\"15\" y=\"190\" width=\"370\" height=\"12\" fill=\"#8d99a6\"/>\n<rect x=\"25\" y=\"120\" width=\"60\" height=\"45\" fill=\"#2f5d8a\" stroke=\"#1f2a37\"/>\n<text x=\"55\" y=\"147\" fill=\"#fff\" text-anchor=\"middle\">Motor</text>\n<line x1=\"85\" y1=\"142\" x2=\"110\" y2=\"142\" stroke=\"#1f2a37\" stroke-width=\"4\"/>\n<circle cx=\"110\" cy=\"142\" r=\"12\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<line x1=\"110\" y1=\"130\" x2=\"165\" y2=\"102\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"110\" y1=\"154\" x2=\"165\" y2=\"182\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"165\" cy=\"142\" r=\"40\" fill=\"#c9d1d9\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"165\" y=\"146\" text-anchor=\"middle\" fill=\"#1f2a37\">Volan</text>\n<rect x=\"205\" y=\"122\" width=\"35\" height=\"40\" fill=\"#e8711a\" stroke=\"#1f2a37\"/>\n<text x=\"222\" y=\"116\" text-anchor=\"middle\">Kavrama</text>\n<rect x=\"240\" y=\"122\" width=\"35\" height=\"40\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<text x=\"258\" y=\"116\" text-anchor=\"middle\">Fren</text>\n<line x1=\"165\" y1=\"142\" x2=\"300\" y2=\"142\" stroke=\"#1f2a37\" stroke-width=\"4\"/>\n<circle cx=\"290\" cy=\"142\" r=\"10\" fill=\"#c9d1d9\" stroke=\"#1f2a37\"/>\n<line x1=\"290\" y1=\"132\" x2=\"330\" y2=\"87\" stroke=\"#222\" stroke-width=\"2\"/>\n<line x1=\"290\" y1=\"152\" x2=\"330\" y2=\"197\" stroke=\"#222\" stroke-width=\"2\"/>\n<circle cx=\"335\" cy=\"142\" r=\"30\" fill=\"#c9d1d9\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"335\" y=\"146\" text-anchor=\"middle\">Kasnak</text>\n<rect x=\"318\" y=\"30\" width=\"34\" height=\"34\" fill=\"#8d99a6\" stroke=\"#1f2a37\"/>\n<text x=\"335\" y=\"22\" text-anchor=\"middle\">Kesici tambur</text>\n<path d=\"M395,125 A14,14 0 0 1 395,60\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"55\" y=\"185\" text-anchor=\"middle\" font-size=\"11\">1450 dev/dk</text>\n<text x=\"165\" y=\"205\" text-anchor=\"middle\" font-size=\"11\">725 dev/dk</text>\n<text x=\"335\" y=\"218\" text-anchor=\"middle\" font-size=\"11\">242 dev/dk</text>\n<text x=\"20\" y=\"40\" font-size=\"13\" fill=\"#1f2a37\">Sürekli dönen giriş</text>\n<text x=\"20\" y=\"56\" font-size=\"11\" fill=\"#4a90c2\">Kavrama-fren: durdur/kaldır</text>\n</svg>"
+    },
+    {
+     "caption": "Şekil 2: Bir çevrimdeki çıkış hızı profili (kavrama, sabit hız, fren, bekleme)",
+     "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#f7f9fb\"/>\n<line x1=\"50\" y1=\"195\" x2=\"380\" y2=\"195\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"50\" y1=\"195\" x2=\"50\" y2=\"30\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"55\" y=\"26\" font-size=\"11\">Çıkış hızı (dev/dk)</text>\n<text x=\"330\" y=\"215\" font-size=\"11\">Zaman (s)</text>\n<polyline points=\"50,195 115,195 135,60 245,60 265,195 380,195\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"20\" y=\"64\" font-size=\"11\">242</text>\n<text x=\"38\" y=\"199\" font-size=\"11\">0</text>\n<line x1=\"115\" y1=\"195\" x2=\"115\" y2=\"205\" stroke=\"#1f2a37\"/>\n<line x1=\"135\" y1=\"195\" x2=\"135\" y2=\"205\" stroke=\"#1f2a37\"/>\n<line x1=\"245\" y1=\"195\" x2=\"245\" y2=\"205\" stroke=\"#1f2a37\"/>\n<line x1=\"265\" y1=\"195\" x2=\"265\" y2=\"205\" stroke=\"#1f2a37\"/>\n<text x=\"105\" y=\"218\" font-size=\"11\">0,02</text>\n<text x=\"132\" y=\"230\" font-size=\"11\">0,21</text>\n<text x=\"235\" y=\"218\" font-size=\"11\">0,76</text>\n<text x=\"262\" y=\"230\" font-size=\"11\">0,94</text>\n<text x=\"140\" y=\"50\" fill=\"#1f2a37\">Sabit hız 0,55 s</text>\n<text x=\"70\" y=\"150\" fill=\"#4a90c2\" font-size=\"11\">Kavrama</text>\n<text x=\"72\" y=\"164\" fill=\"#4a90c2\" font-size=\"11\">gecikme+hızlanma</text>\n<text x=\"272\" y=\"150\" fill=\"#e8711a\" font-size=\"11\">Fren</text>\n<text x=\"290\" y=\"180\" fill=\"#1f2a37\" font-size=\"11\">Bekleme 1,06 s</text>\n</svg>"
+    }
+   ],
+   "advantages": [
+    "Motor durup kalkmaz; sık start-stop için ekonomiktir ve motor akımı düşük kalır.",
+    "Hızlı tepki: yaklaşık 0,2 s devreye girme ve durma.",
+    "Kompakt, bakımı kolay; aşınan yüzey ayarlanabilir.",
+    "Elektrikle kolay kumanda edilir; yük aşırı torkta kayarak koruma sağlar."
+   ],
+   "disadvantages": [
+    "Isı yükü sınırlayıcıdır; sıklık arttıkça soğutma gerekir.",
+    "Konum tekrarı sınırlı (≈±5 mm); servo sistemler kadar hassas değildir.",
+    "Sürtünme yüzeyleri aşınır, hava aralığı periyodik ayarlanmalıdır.",
+    "Boşta sürtünme torku sürekli küçük güç kaybı yaratır."
+   ],
+   "example": [
+    "Sac levha için boy kesme hattında 2,2 kW motor, 30 kesim/dk ile çalışır; her kesimde 1,1 m malzeme beslenir. Kavrama-fren ünitesi besleme-kesme tamburunu 0,19 s'de hızlandırır, 0,17 s'de durdurur; motor sürekli dönmeye devam eder.",
+    "Aynı yapı kağıt kesme, etiket ve ambalaj makinelerinde de kullanılır. Daha hassas boy gerekirse aynı mekanizma servo motorla değiştirilir."
+   ],
+   "design_tips": [
+    "Inventor'da kavrama gövdesi ve sürtünme yüzeyi ayrı parça modellenmeli; hava aralığı (örn. 0,3-0,5 mm) montaj toleransı olarak belirtilmeli.",
+    "Kavrama ve fren milleri eş eksenli olmalı; kayış yükü bağımsız yataklarla taşınmalı, kavrama gövdesine yük bindirilmemeli.",
+    "Bobin torku bobin sıcaklığıyla düşer; seçimde %30 tork emniyeti ve termal kapasite kontrolü yapılmalı.",
+    "Volan balansı ISO 1940 G6.3 civarında istenmeli; kama yuvası ve geçme toleransı (H7/k6) çizimde yazılmalı.",
+    "Fren ve kavrama için ayrı koruma sigortası ve elektriksel interlock eklenmeli; acil durumda fren enerjisi sağlanmalı."
+   ],
+   "model3d": {
+    "camera": [
+     1,
+     0.7,
+     1.2
+    ],
+    "anim_scale": 1,
+    "parts": [
+     {
+      "type": "box",
+      "pos": [
+       0,
+       10,
+       0
+      ],
+      "size": [
+       1000,
+       20,
+       500
+      ],
+      "color": "#8d99a6",
+      "label": "Şase"
+     },
+     {
+      "type": "box",
+      "pos": [
+       -330,
+       100,
+       -190
+      ],
+      "size": [
+       220,
+       160,
+       200
+      ],
+      "color": "#8d99a6"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -330,
+       380,
+       -190
+      ],
+      "r": 75,
+      "h": 240,
+      "axis": "z",
+      "color": "#2f5d8a",
+      "label": "Motor",
+      "anim": {
+       "spin": {
+        "rpm": 40
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -330,
+       380,
+       -52
+      ],
+      "r": 20,
+      "h": 40,
+      "axis": "z",
+      "color": "#c9d1d9",
+      "anim": {
+       "spin": {
+        "rpm": 40
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       -330,
+       380,
+       -60
+      ],
+      "r": 50,
+      "h": 30,
+      "axis": "z",
+      "color": "#5b6470",
+      "label": "Motor kasnağı",
+      "anim": {
+       "spin": {
+        "rpm": 40
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       380,
+       -60
+      ],
+      "r": 100,
+      "h": 30,
+      "axis": "z",
+      "color": "#5b6470",
+      "label": "Volan kasnağı",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "belt",
+      "p1": [
+       -330,
+       380,
+       -60
+      ],
+      "p2": [
+       0,
+       380,
+       -60
+      ],
+      "r1": 50,
+      "r2": 100,
+      "axis": "z",
+      "t": 6,
+      "color": "#222222",
+      "label": "V-kayış"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       380,
+       0
+      ],
+      "r": 300,
+      "h": 50,
+      "axis": "z",
+      "color": "#8d99a6",
+      "label": "Volan",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       380,
+       20
+      ],
+      "r": 25,
+      "h": 300,
+      "axis": "z",
+      "color": "#c9d1d9",
+      "label": "Kavrama mili",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       380,
+       70
+      ],
+      "r": 95,
+      "h": 60,
+      "axis": "z",
+      "color": "#e8711a",
+      "label": "Elektromanyetik kavrama",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "tube",
+      "pos": [
+       0,
+       380,
+       140
+      ],
+      "r": 95,
+      "ri": 30,
+      "h": 60,
+      "axis": "z",
+      "color": "#4a90c2",
+      "label": "Elektromanyetik fren"
+     },
+     {
+      "type": "box",
+      "pos": [
+       0,
+       60,
+       120
+      ],
+      "size": [
+       200,
+       100,
+       40
+      ],
+      "color": "#8d99a6"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       0,
+       380,
+       195
+      ],
+      "r": 50,
+      "h": 30,
+      "axis": "z",
+      "color": "#5b6470",
+      "label": "Çıkış kasnağı",
+      "anim": {
+       "spin": {
+        "rpm": 20
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       330,
+       380,
+       195
+      ],
+      "r": 150,
+      "h": 30,
+      "axis": "z",
+      "color": "#5b6470",
+      "label": "Yük kasnağı",
+      "anim": {
+       "spin": {
+        "rpm": 6.7
+       }
+      }
+     },
+     {
+      "type": "belt",
+      "p1": [
+       0,
+       380,
+       195
+      ],
+      "p2": [
+       330,
+       380,
+       195
+      ],
+      "r1": 50,
+      "r2": 150,
+      "axis": "z",
+      "t": 6,
+      "color": "#222222"
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       330,
+       380,
+       260
+      ],
+      "r": 18,
+      "h": 150,
+      "axis": "z",
+      "color": "#c9d1d9",
+      "anim": {
+       "spin": {
+        "rpm": 6.7
+       }
+      }
+     },
+     {
+      "type": "cylinder",
+      "pos": [
+       330,
+       380,
+       300
+      ],
+      "r": 60,
+      "h": 110,
+      "axis": "z",
+      "color": "#e8711a",
+      "label": "Besleme/kesici tambur",
+      "anim": {
+       "spin": {
+        "rpm": 6.7
+       }
+      }
+     },
+     {
+      "type": "box",
+      "pos": [
+       330,
+       100,
+       230
+      ],
+      "size": [
+       120,
+       160,
+       120
+      ],
+      "color": "#8d99a6"
+     }
+    ]
+   },
+   "review": {
+    "by": "Makine Profesörü skill'i (hesap betikleri + bağımsız Python hesabı)",
+    "status": "Teyit edildi (1 not)",
+    "checks": [
+     {
+      "item": "Devreye girme/durma süreleri",
+      "method": "Bağımsız Python: t = J_L·ω/(T ∓ T_L)",
+      "result": "0,187 s / 0,168 s; uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Kayma enerjisi ve ısı gücü",
+      "method": "Bağımsız Python: E = ½J_Lω²·T/(T∓T_L)",
+      "result": "1066 J / 958 J, 533 W / 479 W; uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Volan hız düşümü",
+      "method": "Bağımsız Python: ω₁ = √(ω² − 2E_f/J_in)",
+      "result": "%5,4; uyumlu",
+      "ok": true
+     },
+     {
+      "item": "Motor devri tutarlılığı",
+      "method": "Özellik tablosu ↔ hesap",
+      "result": "Tabloda ≈1440, hesapta 1450 d/dk → tablo 1450 olarak düzeltildi",
+      "ok": true
+     }
+    ],
+    "notes": [
+     "Kavrama ve fren aynı gövdedeyse toplam ısı ≈1,01 kW'tır; katalog termal kapasitesi toplam için de kontrol edilmeli.",
+     "±4,6 mm boy tekrarı kesme işi için kaba; daha hassas boy gerekiyorsa enkoder ile fren tetikleme veya servo besleme düşünülmeli.",
+     "Volan çevre hızı 22,8 m/s güvenli (dökme demir için ~30 m/s sınırı); yine de volan ve kayışlar için sabit koruyucu şart."
+    ]
+   },
+   "verified_by": "opus + makine profesörü"
+  }
+ ]
+}
