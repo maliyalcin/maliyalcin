@@ -1,0 +1,327 @@
+{
+ "date": "2026-12-10",
+ "generated_at": "2026-12-09T22:39:15+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "adaptif-kaba-isleme",
+   "term": "Adaptif kaba işleme",
+   "en": "Adaptive clearing (high-efficiency roughing)",
+   "category": "CAD/CAM/CAE",
+   "short": "Adaptif kaba işleme, takımın malzemeyle temas (sarılma) açısını yol boyunca sabit tutan, küçük radyal (ae) ve büyük eksenel (ap) kesme derinliğiyle yüksek ilerlemede talaş kaldıran CAM kaba işleme stratejisidir.",
+   "explanation": [
+    "Klasik ofset kaba işlemede köşelerde ve dar bölgelerde takımın malzemeyle temas ettiği yay (sarılma açısı) aniden büyür. Kesme kuvveti sıçrar, titreşim ve takım kırılması artar; bu yüzden ilerleme en kötü köşeye göre düşük seçilir.",
+    "Adaptif stratejide CAM yazılımı takım yolunu, sarılma açısı hiç büyümeyecek şekilde hesaplar: düz yerde düz, köşede yuvarlatılmış ve trokoidal (halka halka) hareketler üretir. Böylece radyal kesme derinliği ae küçük (kabaca takım çapının %5-15'i) kalır, ama takımın tüm kesici boyu kullanılır (ap = 1,5-3 × D).",
+    "Mini örnek: Ø12 mm, 4 kesici ağızlı karbür freze, vc = 200 m/dk. Devir n = 1000·vc/(π·D) = 1000·200/(π·12) ≈ 5305 dev/dk. fz = 0,08 mm/diş ise vf = fz·z·n = 0,08·4·5305 ≈ 1698 mm/dk.",
+    "Talaş kaldırma debisi Q = ap·ae·vf: ap = 24 mm, ae = 1,2 mm (%10 D) için Q = 24·1,2·1698 ≈ 48 900 mm³/dk ≈ 48,9 cm³/dk. Kesme ısısı kesici boya yayıldığı için takım ömrü uzar; bedeli, çok sayıda yol (uzun program) ve rijit tezgah/yüksek ilerleme için hızlı kontrol ihtiyacıdır."
+   ],
+   "analogy": "Karı kürekle atarken her seferinde kürek ağzını tamamen doldurup köşede zorlanmak yerine, hep aynı dilim kalınlığında, ritmik ve boydan boya kürek vurmak gibi: yük her an aynıdır, yorulmazsın.",
+   "mnemonic": "ADAPTİF = ADAPTe olur: köşede de yüke ayak uydurur. 'Dar ae, Derin ap' (D-D): dar yan, derin boy.",
+   "etymology": "Latince 'adaptare' (uydurmak) kökünden İngilizce 'adaptive'; 'kaba işleme' (roughing) ince işlemeden önceki ana talaş kaldırma. Yazılımlarda ayrıca 'Volumill', 'Dynamic Milling', 'Adaptive Clearing' gibi ticari adlarla geçer; hepsi sabit sarılma açısı ilkesine dayanır.",
+   "example": "Inventor CAM'de 7075 alüminyum bir kalıp yuvası (100×60 mm, derinlik 24 mm) açacaksın. 2D Adaptive Clearing seçip Ø12 mm freze, Optimal Load = 1,2 mm (ae), maksimum kesme derinliği 24 mm (tek paso), vf ≈ 1700 mm/dk giriyorsun. Klasik cep kaba işlemede ap = 6 mm ile 4 paso gerekirdi; adaptifte tek paso ve aynı takım çok daha uzun yaşar.",
+   "confusions": [
+    {
+     "term": "Trokoidal frezeleme",
+     "diff": "Trokoidal, kanal açmada sabit yarıçaplı dairesel halkalarla ilerleyen bir harekettir; adaptif ise aynı fikri serbest cep/formlara yayan, sarılma açısını hesaplayan genel stratejidir."
+    },
+    {
+     "term": "Klasik ofset (konturla paralel) kaba işleme",
+     "diff": "Ofsette yol geometriyi içe doğru öteler ve köşede sarılma açısı artar; adaptifte yük sabit tutulur."
+    },
+    {
+     "term": "Finiş (ince) işleme",
+     "diff": "Adaptif talaş hacmi kaldırmak içindir; yüzey kalitesi ve toleransı finiş işleme verir."
+    }
+   ],
+   "related": [
+    "Sarılma açısı",
+    "Kesme parametreleri (vc, fz, ap, ae)",
+    "Trokoidal frezeleme"
+   ],
+   "figure": {
+    "caption": "Klasik ofset kaba işlemede köşede takım yükü sıçrar; adaptifte sarılma açısı sabit tutulur (dar ae, derin ap).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<text x=\"100\" y=\"16\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Klasik ofset</text>\n<text x=\"300\" y=\"16\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Adaptif</text>\n<rect x=\"20\" y=\"30\" width=\"160\" height=\"110\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<path d=\"M30 120 L30 40 L170 40 L170 120 L30 120\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<path d=\"M60 105 L60 55 L140 55 L140 105 Z\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<circle cx=\"30\" cy=\"40\" r=\"9\" fill=\"#e8711a\" fill-opacity=\"0.5\" stroke=\"#e8711a\"/>\n<text x=\"100\" y=\"158\" text-anchor=\"middle\" fill=\"#e8711a\">Köşede sarılma açısı artar</text>\n<text x=\"100\" y=\"172\" text-anchor=\"middle\" fill=\"#1f2a37\">yük sıçrar, takım kırılır</text>\n<rect x=\"220\" y=\"30\" width=\"160\" height=\"110\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<path d=\"M232 120 C250 60 270 120 290 60 C310 120 330 60 345 110 C355 70 365 80 368 45\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<circle cx=\"290\" cy=\"60\" r=\"9\" fill=\"#e8711a\" fill-opacity=\"0.5\" stroke=\"#e8711a\"/>\n<text x=\"300\" y=\"158\" text-anchor=\"middle\" fill=\"#e8711a\">Sarılma açısı sabit</text>\n<text x=\"300\" y=\"172\" text-anchor=\"middle\" fill=\"#1f2a37\">yük düzgün, hız yüksek</text>\n<line x1=\"20\" y1=\"195\" x2=\"60\" y2=\"195\" stroke=\"#e8711a\" stroke-width=\"6\"/>\n<text x=\"68\" y=\"199\" fill=\"#1f2a37\">ae: radyal kesme (küçük, ~%10 D)</text>\n<line x1=\"20\" y1=\"215\" x2=\"20\" y2=\"230\" stroke=\"#4a90c2\" stroke-width=\"6\"/>\n<text x=\"68\" y=\"226\" fill=\"#1f2a37\">ap: eksenel derinlik (büyük, ~2×D)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Derin bir çelik cepte klasik kaba işlemede köşelerde titreşim ve takım kırılması yaşanıyor. Adaptif kaba işlemenin bu soruna çözümü aşağıdakilerden hangisidir?",
+    "options": [
+     "Tüm yolda devri düşürüp radyal kesmeyi (ae) takım çapına çıkarmak",
+     "Köşelerde ilerlemeyi sabit tutup eksenel derinliği (ap) 1 mm'ye indirmek",
+     "Sarılma açısını sabit tutan yolla küçük ae ve büyük ap kullanarak yükü düzgün dağıtmak",
+     "Takım yerine daha kısa ve daha kalın bir kesici kullanıp yolu aynı bırakmak"
+    ],
+    "answer": 2,
+    "why": "Adaptif strateji, takımın temas yayını yol boyunca sabit tutar; küçük ae ve tüm kesici boyunu kullanan büyük ap sayesinde kuvvet ve ısı düzgün dağılır, ilerleme artırılabilir. Diğer şıklar ya yükü büyütür ya da verimi düşürür, köşedeki sarılma sorununu çözmez."
+   }
+  },
+  {
+   "id": "basma-yayi",
+   "term": "Basma yayı",
+   "en": "Compression spring",
+   "category": "Makine elemanları",
+   "short": "Basma yayı, eksenel basma yükü altında kısalıp yükü kaldırınca eski boyuna dönen, enerjiyi elastik şekil değiştirme (tel burulması) olarak depolayan helisel sarımlı makine elemanıdır.",
+   "explanation": [
+    "Yay eksenel basılırken tel kıvrılmaz, burulma gerilmesi altında çalışır. Bu yüzden hesapta kayma gerilmesi ve kayma modülü G (çelik için yaklaşık 79 300 N/mm² = 79,3 GPa) kullanılır.",
+    "Yay sabiti (rijitlik) k = G·d⁴ / (8·D³·n_a); d tel çapı (mm), D ortalama sarım çapı (mm), n_a aktif sarım sayısı. Birim N/mm'dir. Kuvvet F = k·x (x = sıkışma, mm). Tel çapı dördüncü kuvvetle, ortalama çap üçüncü kuvvetle etki eder: d'yi biraz büyütmek yayı çok sertleştirir.",
+    "Mini örnek: d = 2 mm, D = 16 mm, n_a = 8, G = 79 300 N/mm². k = 79 300·16 / (8·4096·8) ≈ 4,84 N/mm. 10 mm sıkıştırınca F = 4,84·10 ≈ 48,4 N. Yay indeksi C = D/d = 8; Wahl faktörü Kw = (4C−1)/(4C−4) + 0,615/C ≈ 1,18. Gerilme τ = Kw·8·F·D/(π·d³) ≈ 1,18·8·48,4·16/(π·8) ≈ 292 N/mm² (MPa).",
+    "Konstrüksiyon kontrolleri: uçlardaki sıkı sarımlar nedeniyle toplam sarım n_t = n_a + 2 (uçları taşlanmış). Blok (tam sıkışık) boy L_s = n_t·d = 10·2 = 20 mm. Yay, blok boya kadar sıkıştırılmaz; çalışma stroğu genelde blok boyun üzerinde en az %10-15 boşlukla sınırlanır. Uzun ve ince yaylar burkulabilir, bu yüzden mil/kovan ile yönlendirilir."
+   ],
+   "analogy": "Kalem mekanizmasındaki yay ya da otomobil tamponunun altındaki sarmal: bastıkça sertleşen bir 'sünger' gibi, ne kadar bastırırsan o kadar geri iter ve elini çekince eski haline döner.",
+   "mnemonic": "BASMA = BAS-ma: bastıkça kısalır, bırakınca açılır. Formülde 'Dört d, Üç D': d⁴ yukarıda, D³ aşağıda; kalın tel sert, büyük çap yumuşak.",
+   "etymology": "Türkçe 'basmak' fiilinden 'basma' (yük basarak çalışan); karşıtı 'çekme yayı'. İngilizce 'compression spring' Latince 'comprimere' (sıkıştırmak) kökünden gelir. 'Yay' kelimesi ok atan eğik silah yayından gelir.",
+   "example": "Inventor'da Design Accelerator > Spring > Compression ile bir kalıp çıkarıcı yayı tasarlıyorsun: d = 2 mm, D = 16 mm, serbest boy L0 = 40 mm, n_a = 8. Gereken ön yük 48 N ise yay 10 mm sıkıştırılmalı (k ≈ 4,84 N/mm); blok boy 20 mm olduğundan 20 mm'lik toplam strok emniyetle sağlanır. Dış çap D + d = 18 mm, iç çap D − d = 14 mm olur; yayı Ø18 mm kovan deliği içinde ve Ø13 mm kılavuz pimle yönlendirirsin.",
+   "confusions": [
+    {
+     "term": "Çekme yayı",
+     "diff": "Çekme yayında sarımlar başlangıçta sıkı ve uçlarında kancalar vardır, çekilince uzar; basma yayında sarımlar aralıklıdır ve sıkışınca kısalır."
+    },
+    {
+     "term": "Burulma yayı",
+     "diff": "Burulma yayı bir eksen etrafında moment (N·mm) taşıyıp bacakları döner; basma yayı eksenel kuvvet (N) taşır."
+    },
+    {
+     "term": "Disk (Belleville) yay",
+     "diff": "Disk yay konik tabakalı, çok kısa boyda çok yüksek yük taşıyan ve doğrusal olmayan karakteristikli bir elemandır; basma yayı helisel ve yaklaşık doğrusaldır."
+    }
+   ],
+   "related": [
+    "Yay sabiti (rijitlik)",
+    "Wahl faktörü",
+    "Blok boy"
+   ],
+   "figure": {
+    "caption": "Basma yayı serbest ve yüklü halde: F kuvveti x = F/k kadar kısalma yapar; k = G·d⁴/(8·D³·n).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<text x=\"90\" y=\"16\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Serbest (L0 = 40 mm)</text>\n<text x=\"290\" y=\"16\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Yüklü (F = 48,4 N)</text>\n<line x1=\"50\" y1=\"30\" x2=\"130\" y2=\"30\" stroke=\"#1f2a37\" stroke-width=\"4\"/>\n<line x1=\"50\" y1=\"220\" x2=\"130\" y2=\"220\" stroke=\"#1f2a37\" stroke-width=\"4\"/>\n<path d=\"M70 32 L110 46 L70 62 L110 78 L70 94 L110 110 L70 126 L110 142 L70 158 L110 174 L70 190 L110 206 L90 218\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"220\" stroke=\"#1f2a37\" stroke-width=\"1\"/>\n<text x=\"146\" y=\"128\" fill=\"#1f2a37\">L0</text>\n<line x1=\"250\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#1f2a37\" stroke-width=\"4\"/>\n<line x1=\"250\" y1=\"220\" x2=\"330\" y2=\"220\" stroke=\"#1f2a37\" stroke-width=\"4\"/>\n<path d=\"M270 32 L310 44 L270 56 L310 68 L270 80 L310 92 L270 104 L310 116 L270 128 L310 140 L270 152 L310 164 L270 176 L290 190\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\" transform=\"translate(0,0)\"/>\n<line x1=\"290\" y1=\"190\" x2=\"290\" y2=\"218\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<line x1=\"290\" y1=\"2\" x2=\"290\" y2=\"28\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<polygon points=\"290,30 284,18 296,18\" fill=\"#e8711a\"/>\n<text x=\"300\" y=\"8\" fill=\"#e8711a\">F</text>\n<text x=\"340\" y=\"105\" fill=\"#e8711a\">x = F/k</text>\n<text x=\"340\" y=\"119\" fill=\"#e8711a\">= 10 mm</text>\n<text x=\"200\" y=\"236\" text-anchor=\"middle\" fill=\"#1f2a37\">k = G·d⁴ / (8·D³·n) = 4,84 N/mm  (d=2, D=16, n=8)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Aynı malzeme ve aynı D, n_a ile tel çapı d = 2 mm'den 3 mm'ye çıkarılırsa basma yayının yay sabiti yaklaşık kaç katına çıkar?",
+    "options": [
+     "1,5 katına",
+     "Yaklaşık 5 katına (1,5⁴ ≈ 5,06)",
+     "3 katına",
+     "Değişmez, çünkü yay sabiti yalnızca G'ye bağlıdır"
+    ],
+    "answer": 1,
+    "why": "k = G·d⁴/(8·D³·n_a) olduğundan k, d⁴ ile orantılıdır: (3/2)⁴ = 81/16 ≈ 5,06. Diğer şıklar tel çapının etkisini doğrusal veya hiç yok sayar."
+   }
+  },
+  {
+   "id": "alan-atalet-momenti",
+   "term": "Alan atalet momenti",
+   "en": "Second moment of area (area moment of inertia)",
+   "category": "Mukavemet ve analiz",
+   "short": "Alan atalet momenti, bir kesitin alanının eğilme eksenine olan uzaklıklarının karesiyle ağırlıklandırılmış toplamıdır (I = ∫y² dA) ve kesitin eğilmeye karşı direncini gösterir.",
+   "explanation": [
+    "Bir kirişi eğdiğinizde kesitin üst lifleri çekilir, alt lifleri sıkışır. Tarafsız eksene yakın lifler az, uzak lifler çok gerilir. Alan atalet momenti I = ∫y² dA bu etkiyi tek sayıda toplar: malzemeyi eksenden uzağa koydukça I çok hızlı artar, çünkü uzaklık karesiyle girer. Birimi mm⁴ (veya m⁴, cm⁴).",
+    "Eğilme gerilmesi σ = M·y/I formülüyle bulunur (M: eğilme momenti N·mm, y: tarafsız eksenden uzaklık mm, I: mm⁴, σ: MPa). Sehim de EI ile ters orantılıdır; yani I büyüdükçe kiriş hem daha az gerilir hem daha az sehim yapar.",
+    "Temel formüller: dikdörtgen (b genişlik, h eğilme yönündeki yükseklik) I = b·h³/12; dolu daire I = π·d⁴/64; boru I = π(D⁴ − d⁴)/64. Eksen kaydırma (Steiner) teoremi: I = Ic + A·d², yani ağırlık merkezinden geçen eksene göre I'ya A·d² eklenir.",
+    "Sayısal örnek: 40x60 mm kesit dik durursa (h = 60) I = 40·60³/12 = 720 000 mm⁴; yatık durursa (h = 40) I = 60·40³/12 = 320 000 mm⁴. Aynı malzeme, aynı alan, I oranı (60/40)² = 2,25 kat. M = 1 kN·m = 10⁶ N·mm için dikte σ = 10⁶·30/720 000 = 41,7 MPa, yatıkta σ = 10⁶·20/320 000 = 62,5 MPa."
+   ],
+   "analogy": "Cetveli düz yatırıp ucundan bastırırsanız kolayca eğilir, kenarı üstte dik tutup bastırırsanız neredeyse hiç eğilmez. Cetvelin malzemesi ve alanı aynıdır; değişen tek şey malzemenin eğilme eksenine olan uzaklığıdır.",
+   "mnemonic": "\"Uzağa koy, karesi say\": malzemeyi eksenden uzağa koyarsan I, uzaklığın karesiyle büyür (y²). Dikdörtgende h³ geldiği için yüksekliği çevir, direnci kap.",
+   "etymology": "İngilizce \"moment of inertia\" / \"second moment of area\"; moment Latince momentum (hareket, etki), inertia ise Latince iners (eylemsiz, hareketsiz). \"İkinci moment\" denmesi, alanın eksene uzaklığının ikinci kuvvetini (y²) içermesindendir. Türkçede \"atalet\" Arapça kökenli eylemsizlik anlamındadır.",
+   "example": "Inventor'da bir 40x60 mm dikdörtgen profili kiriş olarak kullanıyorsunuz ve 1 kN·m eğilme momenti var. Profili 60 mm yükseklik yönünde (dik) monte ederseniz Ix = 720 000 mm⁴ ve σ ≈ 41,7 MPa, yatık monte ederseniz Ix = 320 000 mm⁴ ve σ ≈ 62,5 MPa çıkar. Boş boruda da aynı mantık: Ø50 dolu çubuk I ≈ 306 800 mm⁴ (alan 1963 mm²), Ø50x5 boru (iç Ø40) I ≈ 181 100 mm⁴ ama alan sadece 707 mm²; yani %36 malzemeyle I'nın %59'u elde edilir.",
+   "confusions": [
+    {
+     "term": "Kütle atalet momenti",
+     "diff": "Kütle atalet momenti dönen cismin dönmeye direncidir (kg·m²), alan atalet momenti ise kesitin eğilmeye direncidir (mm⁴); Inventor iProperties'teki \"atalet momentleri\" kütle atalet momentleridir."
+    },
+    {
+     "term": "Polar atalet momenti",
+     "diff": "Polar atalet momenti (J = Ix + Iy) burulma için kullanılır, daire için J = π·d⁴/32; Ix ise tek bir eksene göre eğilme içindir."
+    },
+    {
+     "term": "Mukavemet momenti",
+     "diff": "Mukavemet momenti W = I/y_max mm³ birimindedir ve σ = M/W ile doğrudan gerilme verir; I ise mm⁴ birimindedir."
+    },
+    {
+     "term": "Eğilme momenti",
+     "diff": "Eğilme momenti (M, N·mm) yükten doğan iç etkidir; alan atalet momenti ise yalnızca kesit geometrisine bağlı bir özelliktir."
+    }
+   ],
+   "related": [
+    "Mukavemet momenti",
+    "Eğilme gerilmesi",
+    "Tarafsız eksen",
+    "Steiner teoremi",
+    "Sehim"
+   ],
+   "figure": {
+    "caption": "Aynı 40x60 mm kesit dik ve yatık konumda: dik durunca I = 720 000 mm⁴, yatık durunca 320 000 mm⁴; aynı M = 1 kN·m için gerilme 41,7 MPa'ya karşı 62,5 MPa.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"200\" y=\"16\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">Aynı 40x60 mm kesit, farklı duruş</text>\n<line x1=\"90\" y1=\"26\" x2=\"90\" y2=\"48\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"102\" y=\"40\" fill=\"#e8711a\">F</text>\n<rect x=\"50\" y=\"50\" width=\"80\" height=\"120\" fill=\"#4a90c2\" fill-opacity=\"0.25\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"30\" y1=\"110\" x2=\"150\" y2=\"110\" stroke=\"#e8711a\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n<text x=\"152\" y=\"114\" fill=\"#e8711a\" font-size=\"11\">x</text>\n<text x=\"90\" y=\"188\" text-anchor=\"middle\" fill=\"#1f2a37\">40</text>\n<text x=\"40\" y=\"145\" text-anchor=\"middle\" fill=\"#1f2a37\">60</text>\n<text x=\"90\" y=\"208\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Dik: Ix = 720 000 mm⁴</text>\n<text x=\"90\" y=\"224\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">σmax = 41,7 MPa</text>\n<line x1=\"290\" y1=\"26\" x2=\"290\" y2=\"78\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"302\" y=\"50\" fill=\"#e8711a\">F</text>\n<rect x=\"230\" y=\"80\" width=\"120\" height=\"80\" fill=\"#4a90c2\" fill-opacity=\"0.25\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"210\" y1=\"120\" x2=\"370\" y2=\"120\" stroke=\"#e8711a\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n<text x=\"372\" y=\"124\" fill=\"#e8711a\" font-size=\"11\">x</text>\n<text x=\"290\" y=\"178\" text-anchor=\"middle\" fill=\"#1f2a37\">60</text>\n<text x=\"222\" y=\"124\" text-anchor=\"end\" fill=\"#1f2a37\">40</text>\n<text x=\"290\" y=\"208\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Yatık: Ix = 320 000 mm⁴</text>\n<text x=\"290\" y=\"224\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">σmax = 62,5 MPa</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "30 mm genişlikli, 90 mm yüksekliğinde dikdörtgen kesitli bir kiriş, yük 90 mm'lik yükseklik yönünde eğilecek şekilde monte edilmiştir. Eğilme eksenine göre alan atalet momenti kaçtır?",
+    "options": [
+     "202 500 mm⁴",
+     "607 500 mm⁴",
+     "1 822 500 mm⁴",
+     "21 870 000 mm⁴"
+    ],
+    "answer": 2,
+    "why": "I = b·h³/12 = 30·90³/12 = 30·729 000/12 = 1 822 500 mm⁴. 202 500 mm⁴ kesit 90 mm genişlik, 30 mm yükseklik olacak şekilde yatık durduğunda bulunur; 21 870 000 değeri ise 12'ye bölmeyi unutmaktır."
+   }
+  },
+  {
+   "id": "frezeleme",
+   "term": "Frezeleme",
+   "en": "Milling",
+   "category": "İmalat teknikleri",
+   "short": "Frezeleme, çok kesici ağızlı dönen bir takımın (freze çakısı) sabitlenmiş veya ilerleyen iş parçasından talaş kaldırarak yüzey, cep, kanal ve profil oluşturduğu talaşlı imalat yöntemidir.",
+   "explanation": [
+    "Tornalamada parça döner, takım sabit gider; frezelemede tam tersine takım döner, parça (veya takım) ilerler. Takımın her dişi dönüş sırasında kısa bir virgül biçiminde talaş koparır ve bu kesme kesikli olduğu için diş boşta soğur. Düzlem, cep, kanal, dişli, alın yüzeyi ve 3 eksenli şekilli yüzeyler frezelenir.",
+    "Temel parametreler: kesme hızı vc (m/dk), devir sayısı n (dev/dk), diş başına ilerleme fz (mm/diş), diş sayısı z ve tabla ilerlemesi vf (mm/dk). Formüller: n = 1000·vc/(π·D) ve vf = fz·z·n; D takım çapı mm cinsindendir.",
+    "İki kesme yönü vardır: zıt yönlü (konvansiyonel) frezelemede talaş sıfırdan kalınlaşarak başlar, takım sürtünür; eşyönlü (climb) frezelemede talaş kalın başlayıp inceleşerek biter, yüzey daha iyidir ama tezgâhta boşluk (backlash) olmamalıdır. CNC tezgâhlarda genelde eşyönlü tercih edilir.",
+    "Sayısal örnek: Ø63 mm, 5 dişli alın freze, vc = 200 m/dk, fz = 0,1 mm/diş. n = 1000·200/(π·63) ≈ 1010 dev/dk; vf = 0,1·5·1010 ≈ 505 mm/dk. 300 mm'lik yüzey bu ilerlemeyle yaklaşık 300/505 ≈ 0,6 dk'da geçilir."
+   ],
+   "analogy": "Dönen bir rende veya tahtayı yüzen çok bıçaklı bir rondo düşünün: bıçaklar döner, siz tahtayı yavaşça içeri itersiniz. Her bıçak bir kıymık kaldırır, hepsinin toplamı yüzeyi oluşturur.",
+   "mnemonic": "Freze = fraise = çilek: çilek tohumları gibi dişler yüzeyin her yerinde dizili. \"Takım döner, parça yürür\" (torna tersi).",
+   "etymology": "Türkçe \"freze\" Fransızca fraise sözcüğünden gelir (fraise = çilek; takımın çilek benzeri dişli görünümünden veya eski \"fraiser\" fiilinden türediği söylenir). İngilizce \"milling\" Latince molere (öğütmek) kökünden gelen \"mill\" (değirmen) sözcüğüdür; sektörde \"milling machine\" olarak geçer.",
+   "example": "Inventor'da 120x80 mm alüminyum plakada 10 mm derinliğinde bir cep tasarladınız. Atölyede Ø10 mm, 3 dişli parmak freze ile vc = 150 m/dk, fz = 0,05 mm seçerseniz n = 1000·150/(π·10) ≈ 4775 dev/dk, vf = 0,05·3·4775 ≈ 716 mm/dk bulunur. Cep köşe yarıçapı takım yarıçapından (5 mm) küçük çizilirse takım o köşeyi yapamaz; iç köşe R ≥ 5 mm olmalıdır.",
+   "confusions": [
+    {
+     "term": "Tornalama",
+     "diff": "Tornalamada iş parçası döner ve takım tek kesici ağızla ilerler, frezelemede ise çok ağızlı takım döner ve parça veya takım ilerler."
+    },
+    {
+     "term": "Delme (matkapla)",
+     "diff": "Matkap yalnızca eksenel ilerleyerek delik açar, freze ise yanal ilerleyerek cep, kanal ve yüzey oluşturur."
+    },
+    {
+     "term": "Taşlama",
+     "diff": "Taşlamada çok sayıda tanımsız geometrili aşındırıcı tane çok ince talaş kaldırır, frezelemede ise tanımlı geometrili birkaç diş vardır."
+    },
+    {
+     "term": "Eşyönlü ve zıt yönlü frezeleme",
+     "diff": "Eşyönlü frezelemede takım dönüşü ile parça ilerlemesi talaş kesim noktasında aynı yöndedir (talaş kalından inceye), zıt yönlüde ters yöndedir (inceden kalına)."
+    }
+   ],
+   "related": [
+    "Kesme hızı",
+    "Diş başına ilerleme",
+    "CNC tezgâh",
+    "Parmak freze",
+    "Talaş kaldırma"
+   ],
+   "figure": {
+    "caption": "Alın freze: takım n devriyle döner, iş parçası (veya takım) vf ile ilerler; her diş küçük bir talaş koparır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"200\" y=\"16\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">Frezeleme: dönen takım + ilerleyen parça</text>\n<rect x=\"30\" y=\"160\" width=\"340\" height=\"50\" fill=\"#4a90c2\" fill-opacity=\"0.25\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"60\" y=\"190\" fill=\"#1f2a37\">İş parçası</text>\n<circle cx=\"200\" cy=\"105\" r=\"50\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<polygon points=\"187.1,153.3 174.8,158.3 171.3,145.9\" fill=\"#1f2a37\"/>\n<polygon points=\"150.1,107.6 141.5,97.5 152.2,90.3\" fill=\"#1f2a37\"/>\n<polygon points=\"182.1,58.3 189.1,47.0 199.2,55.0\" fill=\"#1f2a37\"/>\n<polygon points=\"238.9,73.5 251.8,76.7 247.3,88.8\" fill=\"#1f2a37\"/>\n<polygon points=\"241.9,132.2 242.9,145.5 230.1,145.0\" fill=\"#1f2a37\"/>\n<circle cx=\"200\" cy=\"105\" r=\"4\" fill=\"#1f2a37\"/>\n<path d=\"M170,80 A38,38 0 0 1 232,82\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"200\" y=\"68\" text-anchor=\"middle\" fill=\"#e8711a\" font-weight=\"bold\">n (dev/dk)</text>\n<line x1=\"250\" y1=\"105\" x2=\"250\" y2=\"105\" stroke=\"#1f2a37\"/>\n<line x1=\"60\" y1=\"140\" x2=\"130\" y2=\"140\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"60\" y=\"132\" fill=\"#e8711a\" font-weight=\"bold\">vf (mm/dk)</text>\n<line x1=\"150\" y1=\"105\" x2=\"250\" y2=\"105\" stroke=\"#4a90c2\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<text x=\"318\" y=\"108\" text-anchor=\"middle\" fill=\"#4a90c2\">çap D</text>\n<line x1=\"300\" y1=\"105\" x2=\"262\" y2=\"105\" stroke=\"#4a90c2\" stroke-width=\"1\" marker-end=\"url(#a)\"/>\n<polygon points=\"250,166 258,160 262,168\" fill=\"#1f2a37\"/>\n<polygon points=\"266,162 275,158 276,166\" fill=\"#1f2a37\"/>\n<text x=\"290\" y=\"156\" fill=\"#1f2a37\" font-size=\"11\">talaş</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">Her diş parçadan küçük bir talaş koparır (fz)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø100 mm, 4 dişli bir freze ile vc ≈ 157 m/dk ve fz = 0,15 mm/diş kullanılacaktır. Yaklaşık tabla ilerlemesi vf kaç mm/dk olur?",
+    "options": [
+     "150 mm/dk",
+     "300 mm/dk",
+     "600 mm/dk",
+     "1200 mm/dk"
+    ],
+    "answer": 1,
+    "why": "n = 1000·157/(π·100) ≈ 500 dev/dk. vf = fz·z·n = 0,15·4·500 = 300 mm/dk. Diğer şıklar diş sayısı yanlış alındığında çıkar: z = 2 ile 150, z = 8 ile 600, z = 16 ile 1200 mm/dk."
+   }
+  },
+  {
+   "id": "paslanmaz-celik-304-316",
+   "term": "Paslanmaz çelik 304/316",
+   "en": "Stainless steel grades 304 and 316",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "304 (EN 1.4301) yaklaşık %18 Cr ve %8 Ni içeren genel amaçlı paslanmaz çeliktir; 316 (EN 1.4401) buna yaklaşık %2 Mo ekleyerek klorürlü ortamda çukurcuk korozyonuna karşı daha dayanıklıdır.",
+   "explanation": [
+    "Paslanmaz çelik, en az %10,5 krom içeren çeliktir. Krom havadaki oksijenle birleşip yüzeyde birkaç nanometre kalınlığında, görünmez ve kendini yenileyen bir Cr2O3 pasif tabakası oluşturur. Tabaka çizilse bile oksijenle yeniden kapanır; paslanmazlık budur.",
+    "304 östenitik bir çeliktir: yaklaşık %18 Cr, %8 Ni, karbon en çok %0,07. Tavlı halde manyetik değildir, kolay şekillenir ve kaynaklanır. Yoğunluğu yaklaşık 7,9 g/cm³, akma dayanımı (Rp0,2) yaklaşık 210 MPa civarındadır. Gıda, mutfak, genel sac imalatı için standart seçimdir.",
+    "316 aynı yapıya yaklaşık %2 molibden (Mo) ekler (tipik %16-18 Cr, %10-14 Ni, %2-3 Mo). Klorür (tuz, klorlu temizlik maddesi) pasif tabakayı noktasal deler; buna çukurcuk (pitting) korozyonu denir. Direnç ölçütü PREN = %Cr + 3,3 x %Mo + 16 x %N formülüyle verilir: 304 için yaklaşık 18, 316 için 17 + 3,3 x 2,1 = yaklaşık 24.",
+    "Sayısal örnek: 304'ün ısıl genleşme katsayısı yaklaşık 17,3 x 10^-6 1/K, karbon çeliğinin yaklaşık 12 x 10^-6 1/K değeridir. 2 m (2000 mm) boyundaki sac 100 K ısınırsa: dL = 17,3e-6 x 2000 x 100 = yaklaşık 3,5 mm uzar; aynı sac karbon çeliğinde yaklaşık 2,4 mm uzar. Isı iletimi ise çeliğin kabaca üçte biridir (yaklaşık 16 W/(m·K)), bu yüzden kaynakta ısı birikir ve çarpılma artar. Kaynaklı yapıda karbon çökelmesini (hassaslaşma, 450-850 °C aralığı) önlemek için düşük karbonlu 304L/316L (C en çok %0,03) seçilir."
+   ],
+   "analogy": "304 sade bir yağmurluk gibidir: yağmurda iş görür. 316 ise denizci tulumudur: tuzlu su sıçramasına karşı ekstra kaplaması (molibden) vardır.",
+   "mnemonic": "304 = '3-0-4' içinde 'sade' 18/8 (18 Cr, 8 Ni). 316 = 304 + Mo (molibden). 'L' = Low carbon, kaynak için.",
+   "etymology": "304 ve 316, AISI (American Iron and Steel Institute) üç haneli sınıf numaralarıdır; 300 serisi östenitik demektir. Avrupa karşılıkları EN 1.4301 ve 1.4401'dir. 'Östenit' adı metalurji bilimci William Chandler Roberts-Austen'dan gelir. 'Stainless' = lekelenmeyen.",
+   "example": "Süt tankı için 3 mm 304 sac kullanılıyor. Deniz kenarındaki tesiste ve klorlu CIP temizlik yapılan hatta aynı tank 316L ile yapıldı. Sac boyu 2000 mm, kaynak sonrası 100 K ısınma farkında yaklaşık 3,5 mm uzama payı bırakıldı. Inventor'da malzeme olarak 'Paslanmaz çelik, 304' seçilip yoğunluk 7,9 g/cm³ ile kütle hesabı alındı; 2000 x 1000 x 3 mm bir sac için kütle yaklaşık 47,4 kg.",
+   "confusions": [
+    {
+     "term": "430 paslanmaz çelik",
+     "diff": "430 ferritik ve manyetiktir, nikel içermez, 304'ten ucuzdur ama daha az korozyon dirençlidir."
+    },
+    {
+     "term": "304L / 316L",
+     "diff": "L düşük karbon demektir (C en çok %0,03); kaynak sonrası tane sınırı korozyonuna karşı kullanılır, mukavemet biraz düşer."
+    },
+    {
+     "term": "Karbon çeliği (S235)",
+     "diff": "Karbon çeliği pasif tabaka oluşturmaz; boya/galvaniz olmadan paslanır."
+    }
+   ],
+   "related": [
+    "Pasivasyon",
+    "Kaynak sonrası dekapaj",
+    "Hassaslaşma (tane sınırı korozyonu)",
+    "Çukurcuk korozyonu (pitting)"
+   ],
+   "figure": {
+    "caption": "304 ve 316'nın tipik krom, nikel ve molibden oranları; molibden 316'yı klorüre dayanıklı yapar (PREN 18'den 24'e).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<text x=\"200\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Tipik bileşim (% ağırlık) ve PREN</text>\n<line x1=\"50\" y1=\"200\" x2=\"380\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"70\" y=\"56\" width=\"40\" height=\"144\" fill=\"#4a90c2\"/><text x=\"90\" y=\"50\" text-anchor=\"middle\" fill=\"#1f2a37\">18</text>\n<rect x=\"120\" y=\"120\" width=\"40\" height=\"80\" fill=\"#e8711a\"/><text x=\"140\" y=\"114\" text-anchor=\"middle\" fill=\"#1f2a37\">8</text>\n<text x=\"115\" y=\"218\" text-anchor=\"middle\" fill=\"#1f2a37\">304: Cr / Ni / Mo=0</text>\n<rect x=\"220\" y=\"64\" width=\"40\" height=\"136\" fill=\"#4a90c2\"/><text x=\"240\" y=\"58\" text-anchor=\"middle\" fill=\"#1f2a37\">17</text>\n<rect x=\"270\" y=\"96\" width=\"40\" height=\"104\" fill=\"#e8711a\"/><text x=\"290\" y=\"90\" text-anchor=\"middle\" fill=\"#1f2a37\">12</text>\n<rect x=\"320\" y=\"180\" width=\"40\" height=\"20\" fill=\"#7a8794\"/><text x=\"340\" y=\"174\" text-anchor=\"middle\" fill=\"#1f2a37\">2</text>\n<text x=\"290\" y=\"218\" text-anchor=\"middle\" fill=\"#1f2a37\">316: Cr / Ni / Mo</text>\n<text x=\"200\" y=\"236\" text-anchor=\"middle\" fill=\"#1f2a37\">PREN: 304 ≈ 18, 316 ≈ 24 (yüksek = klorüre dayanıklı)</text>\n<rect x=\"60\" y=\"28\" width=\"10\" height=\"10\" fill=\"#4a90c2\"/><text x=\"74\" y=\"37\" fill=\"#1f2a37\">Cr</text>\n<rect x=\"100\" y=\"28\" width=\"10\" height=\"10\" fill=\"#e8711a\"/><text x=\"114\" y=\"37\" fill=\"#1f2a37\">Ni</text>\n<rect x=\"140\" y=\"28\" width=\"10\" height=\"10\" fill=\"#7a8794\"/><text x=\"154\" y=\"37\" fill=\"#1f2a37\">Mo</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Deniz kenarında tuzlu su püskürtmesine maruz kalan 304 bir korkuluğun yüzeyinde kahverengi çukurcuklar oluştu. Yeniden yapımda en uygun çözüm hangisidir?",
+    "options": [
+     "Aynı 304'ü daha kalın sacdan yapmak, çünkü pitting kalınlıkla azalır",
+     "316 veya 316L kullanmak; yaklaşık %2 molibden klorüre karşı direnci artırır",
+     "Karbon çeliğine geçip boyamak, çünkü 304 deniz ortamında hiç kullanılamaz",
+     "304 malzemenin mıknatıs tutmadığını kontrol edip sorunu yok saymak"
+    ],
+    "answer": 1,
+    "why": "Pitting klorürün pasif tabakayı delmesiyle oluşur; sac kalınlığı nedeni değiştirmez. Molibden içeren 316 (PREN yaklaşık 24, 304'te yaklaşık 18) klorürlü ortamda doğru seçimdir. Mıknatıs testi korozyon direncini göstermez."
+   }
+  },
+  {
+   "id": "alistirma-gecme",
+   "term": "Alıştırma (geçme)",
+   "en": "Fit",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Alıştırma, birbirine geçecek bir delik ile milin ölçü farkına göre oluşan boşluklu, geçiş veya sıkı bağlantı türüdür (ISO 286).",
+   "explanation": [
+    "Aynı nominal ölçüdeki delik ve mil, toleranslar yüzünden gerçekte hiçbir zaman tam aynı ölçüde olmaz. Alıştırma, delik ölçüsü eksi mil ölçüsünün sonucudur: pozitifse boşluk, negatifse sıkılık (girişim) vardır.",
+    "Üç tür vardır. Boşluklu: mil her zaman delikten küçüktür (en küçük boşluk > 0), kayma ve dönme için. Sıkı (girişimli): mil her zaman delikten büyüktür, presle veya ısıtarak takılır, tork aktarır. Geçiş: toleranslara göre bazen çok az boşluk, bazen çok az sıkılık oluşur, merkezleme için.",
+    "ISO 286'da delik ve mil toleransları harf (konum) ve rakam (kalite, IT) ile yazılır. Tek delik sistemi çok yaygındır: delik H7 (alt sapma 0) sabit kalır, mil harfi değişir. Hesap: en büyük boşluk = delik üst sınırı - mil alt sınırı; en küçük boşluk = delik alt sınırı - mil üst sınırı.",
+    "Sayısal örnek, Ø30 H7/g6: delik +0,021/0 mm, mil -0,007/-0,020 mm. En küçük boşluk = 0 - (-0,007) = 0,007 mm; en büyük boşluk = 0,021 - (-0,020) = 0,041 mm. Ø30 H7/p6: mil +0,035/+0,022 mm. En küçük sıkılık = 0,022 - 0,021 = 0,001 mm; en büyük sıkılık = 0,035 - 0 = 0,035 mm. Ø30 H7/k6: mil +0,015/+0,002 mm; en büyük boşluk 0,019 mm, en büyük sıkılık 0,015 mm (geçiş)."
+   ],
+   "analogy": "Kapı ve çerçeve gibi düşün: boşluklu geçme kapının rahat açılması, sıkı geçme kapıyı çerçeveye çakıp bir daha çıkarmamak, geçiş geçmesi ise biraz zorlayınca oturan kapıdır.",
+   "mnemonic": "H7/g6 'gevşek' (g harfi boşluk), H7/k6 'kıpırdamaz-ama-çıkar' (geçiş), H7/p6 'pres' (sıkı). Harf alfabede ilerledikçe mil büyür: g, k, p.",
+   "etymology": "İngilizce 'fit' (uymak, oturmak); Almanca 'Passung'. Türkçede 'geçme' birbirine geçmeden, 'alıştırma' parçaların birbirine alıştırılmasından gelir. Standart: ISO 286 (TS 450 ile uyumlu).",
+   "example": "Ø30 mm bir rulman yatağında mil için H7/g6 seçildi: yağ filmi için 0,007-0,041 mm boşluk. Aynı mil üzerindeki bir dişli göbeğine tork aktarmak için H7/p6 (0,001-0,035 mm sıkılık) kullanıldı. Inventor'da ölçü düzenleme penceresinin Tolerans sekmesinden 'Ø30 H7' ve 'Ø30 p6' girilir; program sapmaları otomatik hesaplar.",
+   "confusions": [
+    {
+     "term": "Tolerans",
+     "diff": "Tolerans tek bir ölçünün izin verilen değişimidir; alıştırma iki parçanın (delik ve mil) toleranslarının birlikte sonucudur."
+    },
+    {
+     "term": "Sapma",
+     "diff": "Sapma, bir sınır ölçüsünün nominal ölçüden farkıdır; alıştırma bu sapmalardan hesaplanır."
+    },
+    {
+     "term": "Tek mil sistemi",
+     "diff": "Tek delik sistemi H deliğini sabit tutar; tek mil sisteminde h mili sabittir ve delik değişir."
+    }
+   ],
+   "related": [
+    "ISO 286 IT kalitesi",
+    "Tek delik sistemi",
+    "Yüzey pürüzlülüğü",
+    "Sıkı geçme (presle/ısıtarak)"
+   ],
+   "figure": {
+    "caption": "Delik (mavi) ve mil (turuncu) tolerans bölgeleri: mil deliğin altındaysa boşluk, üstündeyse sıkılık, kesişiyorsa geçiş.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<text x=\"200\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Delik (mavi) ve mil (turuncu) tolerans bölgeleri</text>\n<line x1=\"10\" y1=\"110\" x2=\"390\" y2=\"110\" stroke=\"#1f2a37\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<text x=\"14\" y=\"104\" fill=\"#1f2a37\">sıfır çizgisi (30 mm)</text>\n<rect x=\"30\" y=\"110\" width=\"30\" height=\"42\" fill=\"#4a90c2\"/><rect x=\"70\" y=\"146\" width=\"30\" height=\"36\" fill=\"#e8711a\"/>\n<text x=\"65\" y=\"205\" text-anchor=\"middle\" fill=\"#1f2a37\">H7/g6</text><text x=\"65\" y=\"221\" text-anchor=\"middle\" fill=\"#1f2a37\">boşluklu</text>\n<rect x=\"160\" y=\"110\" width=\"30\" height=\"42\" fill=\"#4a90c2\"/><rect x=\"200\" y=\"80\" width=\"30\" height=\"48\" fill=\"#e8711a\"/>\n<text x=\"195\" y=\"205\" text-anchor=\"middle\" fill=\"#1f2a37\">H7/k6</text><text x=\"195\" y=\"221\" text-anchor=\"middle\" fill=\"#1f2a37\">geçiş</text>\n<rect x=\"290\" y=\"110\" width=\"30\" height=\"42\" fill=\"#4a90c2\"/><rect x=\"330\" y=\"50\" width=\"30\" height=\"48\" fill=\"#e8711a\"/>\n<text x=\"325\" y=\"205\" text-anchor=\"middle\" fill=\"#1f2a37\">H7/p6</text><text x=\"325\" y=\"221\" text-anchor=\"middle\" fill=\"#1f2a37\">sıkı</text>\n<text x=\"200\" y=\"40\" text-anchor=\"middle\" fill=\"#1f2a37\">Mil deliğin altında: boşluk, üstünde: sıkılık</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø25 mm deliğin sınırları +0,021/0, milin sınırları -0,007/-0,020 mm ise alıştırma türü ve en büyük boşluk nedir?",
+    "options": [
+     "Sıkı geçme, en büyük sıkılık 0,041 mm",
+     "Geçiş geçmesi, en büyük boşluk 0,014 mm",
+     "Boşluklu geçme, en büyük boşluk 0,041 mm",
+     "Boşluklu geçme, en büyük boşluk 0,007 mm"
+    ],
+    "answer": 2,
+    "why": "Mil tamamen delik sıfır çizgisinin altında olduğundan boşluklu geçmedir. En büyük boşluk = delik üst sınırı - mil alt sınırı = 0,021 - (-0,020) = 0,041 mm. En küçük boşluk ise 0,007 mm'dir."
+   }
+  }
+ ]
+}
