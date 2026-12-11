@@ -1,0 +1,319 @@
+{
+ "date": "2026-12-12",
+ "generated_at": "2026-12-11T22:39:19+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "ayna-chuck",
+   "term": "Ayna (chuck)",
+   "en": "Chuck",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "Ayna, torna tezgâhında iş milinin ucuna bağlanan, iş parçasını çeneleriyle radyal sıkıp mille birlikte döndüren ve merkezleyen tutucudur.",
+   "explanation": [
+    "Ayna, gövdesi içindeki mekanizma (spiral disk, kama veya hidrolik piston) sayesinde çenelerini aynı anda merkeze doğru hareket ettirir. Üç çeneli öz merkezleyen aynada çeneler 120° aralıklıdır ve birlikte hareket eder; yuvarlak parça otomatik olarak mil eksenine oturur. Dört çeneli aynada her çene ayrı ayarlanır; kare, düzensiz veya eksantrik parçalar için kullanılır, ama merkezleme saat komparatörüyle elle yapılır.",
+    "Her çenenin uyguladığı radyal kuvvet F ise toplam sıkma kuvveti Ft = n·F olur (n = çene sayısı). Örnek: 3 çene × 10 kN = 30 kN. Parçanın dönmeden tutulması için kesme momentinin sürtünme momentinden küçük olması gerekir: Mt ≈ μ·Ft·d/2. μ = 0,15, Ft = 30 kN, d = 0,06 m için Mt ≈ 0,15 × 30000 N × 0,03 m = 135 N·m.",
+    "Devir arttıkça merkezkaç kuvveti çeneleri dışarı iter ve sıkma kuvveti düşer. Bu yüzden her aynanın izin verilen en yüksek devri vardır (örn. Ø200 mm bir aynada yaklaşık 4000 dev/dk; değer üreticinin kataloğundan alınır). Tezgâh devri n = 1000·Vc/(π·D) ile bulunur: Vc = 120 m/dk ve D = 60 mm için n = 1000×120/(π×60) ≈ 637 dev/dk, yani limitin çok altında.",
+    "Sert çeneler hassas olmayan, kaba parçalar ve yüksek sıkma içindir. Yumuşak çeneler (alüminyum veya yumuşak çelik) aynanın üzerinde parçanın çapına göre delinip tornalanır; böylece ezilme izi bırakmadan ve 0,02 mm civarı salgıyla sıkar. Pratik kural: aynaya bağlı serbest uzunluk L, çapın D yaklaşık 3 katını (L/D ≤ 3) aşıyorsa uç punta ile desteklenir."
+   ],
+   "analogy": "Üç parmakla bir kalemi aynı anda eşit güçle sıkmak gibi: parmaklar eşit kuvvetle yaklaştığı için kalem kendiliğinden ortada kalır. Dönen aynada ise bu parmaklar hiç gevşemeyen çelik parmaklardır.",
+   "mnemonic": "AYNA: üç çene = üç nokta = tek merkez. 'Üç parmak kalemi ortada tutar' diye düşün; ne kadar sıkarsan o kadar ortalar.",
+   "etymology": "İngilizce 'chuck' sözcüğü tutma, sıkıştırma işlevinden gelen eski bir atölye terimidir (kökeni kesin değildir). Türkçede 'ayna', tornanın dönen yuvarlak yüzlü disk biçimli tutucusuna verilen addır.",
+   "example": "Atölyede Ø60 mm, 150 mm boyunda C45 mil üç çeneli aynada sert çenelerle tutulur; aynadan 120 mm dışarı çıkar, L/D = 120/60 = 2 < 3 olduğu için punta gerekmez. Vc = 120 m/dk için tezgâh yaklaşık 640 dev/dk'ya ayarlanır. İşlenmiş yüzeyli parça için çeneler yumuşak çenelerle değiştirilir ve Ø60 mm'ye tornalanır. Inventor'da tutma ölçüsü çizimde 'ayna payı 30 mm' olarak bırakılır.",
+   "confusions": [
+    {
+     "term": "Pens (collet)",
+     "diff": "Pens, küçük çaplı parçayı tüm çevresinden eşit saran, daha hassas fakat dar çap aralıklı tutucudur; ayna ise çeneleriyle geniş çap aralığında noktasal sıkar."
+    },
+    {
+     "term": "Punta",
+     "diff": "Punta parçanın ucunu merkez deliğinden destekler ve dönmeyi taşımaz; ayna ise parçayı tutup döndüren elemandır."
+    },
+    {
+     "term": "Plaka (faceplate)",
+     "diff": "Plaka, parçanın cıvata ve kelepçelerle yüzeyinden bağlandığı düz disktir; ayna çenelerle sıkar."
+    }
+   ],
+   "related": [
+    "Punta",
+    "Pens",
+    "Yumuşak çene",
+    "Kesme hızı"
+   ],
+   "figure": {
+    "caption": "Üç çeneli öz merkezleyen aynanın önden görünüşü: çeneler eşit F kuvvetiyle radyal sıkar.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<circle cx=\"125\" cy=\"120\" r=\"100\" fill=\"#f3f6f9\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<g id=\"j\"><rect x=\"110\" y=\"155\" width=\"30\" height=\"46\" fill=\"#cfe3f3\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"125\" y1=\"196\" x2=\"125\" y2=\"162\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/></g>\n<g transform=\"rotate(120 125 120)\"><rect x=\"110\" y=\"155\" width=\"30\" height=\"46\" fill=\"#cfe3f3\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"125\" y1=\"196\" x2=\"125\" y2=\"162\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/></g>\n<g transform=\"rotate(240 125 120)\"><rect x=\"110\" y=\"155\" width=\"30\" height=\"46\" fill=\"#cfe3f3\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"125\" y1=\"196\" x2=\"125\" y2=\"162\" stroke=\"#e8711a\" stroke-width=\"2.5\" marker-end=\"url(#a)\"/></g>\n<circle cx=\"125\" cy=\"120\" r=\"36\" fill=\"#9fb3c4\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"125\" cy=\"120\" r=\"2.5\" fill=\"#1f2a37\"/>\n<text x=\"125\" y=\"124\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">Ø d</text>\n<line x1=\"214\" y1=\"60\" x2=\"250\" y2=\"40\" stroke=\"#1f2a37\"/><text x=\"252\" y=\"44\" fill=\"#1f2a37\">Ayna gövdesi</text>\n<line x1=\"125\" y1=\"198\" x2=\"250\" y2=\"190\" stroke=\"#4a90c2\"/><text x=\"252\" y=\"194\" fill=\"#4a90c2\">Çene (3 adet, 120°)</text>\n<line x1=\"150\" y1=\"105\" x2=\"250\" y2=\"100\" stroke=\"#1f2a37\"/><text x=\"252\" y=\"104\" fill=\"#1f2a37\">İş parçası</text>\n<text x=\"252\" y=\"140\" fill=\"#e8711a\">F: her çene</text><text x=\"252\" y=\"156\" fill=\"#e8711a\">radyal içe kuvvet</text>\n<text x=\"252\" y=\"80\" fill=\"#1f2a37\" font-size=\"11\">Öz merkezleyen</text>\n<text x=\"252\" y=\"224\" fill=\"#1f2a37\" font-size=\"11\">Ft = 3·F (örn. 3×10 kN = 30 kN)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø30 mm bir mil aynadan 150 mm dışarı çıkarak işlenecek (L/D = 5). Bu durumda en doğru önlem hangisidir?",
+    "options": [
+     "Ayna tek başına yeterlidir, ek destek gerekmez",
+     "Parçanın serbest ucunu puntayla desteklemek",
+     "Kesme derinliğini iki katına çıkarmak",
+     "Devri aynanın limit devrinin üzerine çıkarmak"
+    ],
+    "answer": 1,
+    "why": "L/D = 5 > 3 olduğundan parça kesme kuvvetiyle eğilir ve titreşir; serbest uç puntayla desteklenir. Limit devri aşmak ayna kuvvetini düşürür ve tehlikelidir, derinliği artırmak eğilmeyi büyütür."
+   }
+  },
+  {
+   "id": "poisson-orani",
+   "term": "Poisson oranı",
+   "en": "Poisson's ratio",
+   "category": "Mukavemet ve analiz",
+   "short": "Poisson oranı (ν), eksenel yükte malzemenin yanal birim şekil değiştirmesinin eksenel birim şekil değiştirmesine oranının eksi işaretlisidir: ν = −ε_yanal/ε_eksen.",
+   "explanation": [
+    "Bir çubuğu çekince uzar, aynı anda inceleşir. Uzama oranı ε_eksen = ΔL/L, daralma oranı ε_yanal = ΔD/D (eksi) olur. Oran birimsizdir (mm/mm bölü mm/mm). Çelikte ν ≈ 0,30, alüminyumda ≈ 0,33, kauçukta ≈ 0,5, mantarda ≈ 0'dır. Izotropik malzemede teorik sınırlar −1 < ν < 0,5'tir.",
+    "Sayısal örnek: Ø20 mm çelik çubuk (E = 210 GPa, ν = 0,30) 50 kN çekme alır. A = π×20²/4 ≈ 314,2 mm², σ = 50000/314,2 ≈ 159,2 MPa, ε_eksen = 159,2/210000 ≈ 7,58·10⁻⁴. Yanal şekil değiştirme ε_yanal = −0,30 × 7,58·10⁻⁴ ≈ −2,27·10⁻⁴ olur. Çap değişimi ΔD = −2,27·10⁻⁴ × 20 mm ≈ −0,0045 mm, yani yaklaşık 4,5 µm daralır.",
+    "Poisson oranı elastik sabitleri birbirine bağlar: G = E/[2(1+ν)] ve K = E/[3(1−2ν)]. Çelik için G = 210/2,6 ≈ 80,8 GPa. Hacim değişimi ΔV/V ≈ ε_eksen(1−2ν): ν = 0,5 için sıfırdır; yani kauçuk gibi malzeme sıkıştırılamaz kabul edilir.",
+    "Mühendislikte neden önemlidir: sonlu elemanlar analizinde malzeme tanımında E ile birlikte ν de girilir (Inventor Stress Analysis'te çelik için 0,30). Çok eksenli gerilmelerde (Hooke yasasının genel hali) ve presli geçmelerde göbek ile mil arasındaki sıkılığın hesabında da kullanılır."
+   ],
+   "analogy": "Uzatılan bir lastik bandı düşünün: boyu uzarken kalınlığı ince kalır. Poisson oranı, bandın 'ne kadar uzayıp ne kadar incelediği' arasındaki sabit pazarlık oranıdır.",
+   "mnemonic": "POİSSON: çekince boy 'pozitif', kalınlık 'eksi'. ν ≈ 0,3: boyda 10 birim uzama, enine yaklaşık 3 birim daralma.",
+   "etymology": "Fransız matematikçi ve fizikçi Siméon Denis Poisson'un (1781-1840) adına verilmiştir; elastisite kuramına katkısı vardır. İngilizce 'Poisson's ratio' aynen kullanılır, Yunan harfi nu (ν) ile gösterilir.",
+   "example": "Inventor'da Ø20 mm S355 çelik miline Stress Analysis ile 50 kN çekme uygulanırken malzeme özelliklerinde E = 210 GPa ve ν = 0,30 girilir. Analiz sonuçta çapın yaklaşık 4,5 µm daraldığını verir. Bu daralma, mil bir yatak deliğinde kayıyorsa boşluktan çok küçük (H7/g6 boşluğu onlarca µm) olduğu için sorun oluşturmaz.",
+   "confusions": [
+    {
+     "term": "Elastisite modülü (E)",
+     "diff": "E gerilmenin şekil değiştirmeye oranıdır ve birimi MPa'dır; ν ise iki şekil değiştirmenin oranıdır ve birimsizdir."
+    },
+    {
+     "term": "Kayma modülü (G)",
+     "diff": "G, kayma gerilmesi/kayma birim şekil değiştirmesi oranıdır; Poisson oranı ν ile E üzerinden G = E/[2(1+ν)] bağıntısıyla ilişkilidir."
+    },
+    {
+     "term": "Birim şekil değiştirme (ε)",
+     "diff": "ε tek yöndeki göreli boy değişimidir; ν iki yöndeki ε'nin birbirine oranıdır."
+    }
+   ],
+   "related": [
+    "Elastisite modülü",
+    "Kayma modülü",
+    "Hooke yasası",
+    "Birim şekil değiştirme"
+   ],
+   "figure": {
+    "caption": "Çekilen çubuk uzar (ΔL), aynı anda çapı daralır (ΔD); kesikli çizgi başlangıç hali (daralma abartılı çizilmiştir).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect x=\"60\" y=\"70\" width=\"200\" height=\"60\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n<rect x=\"60\" y=\"76\" width=\"230\" height=\"48\" fill=\"#cfe3f3\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"292\" y1=\"100\" x2=\"335\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<line x1=\"58\" y1=\"100\" x2=\"20\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"338\" y=\"95\" fill=\"#e8711a\">F</text><text x=\"12\" y=\"92\" fill=\"#e8711a\">F</text>\n<line x1=\"60\" y1=\"148\" x2=\"260\" y2=\"148\" stroke=\"#4a90c2\"/><line x1=\"260\" y1=\"148\" x2=\"290\" y2=\"148\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"110\" y=\"164\" fill=\"#4a90c2\">L (başlangıç)</text><text x=\"262\" y=\"164\" fill=\"#e8711a\">ΔL</text>\n<line x1=\"150\" y1=\"70\" x2=\"150\" y2=\"76\" stroke=\"#e8711a\" stroke-width=\"2\"/><text x=\"156\" y=\"62\" fill=\"#e8711a\">ΔD/2 daralma</text>\n<text x=\"70\" y=\"55\" fill=\"#4a90c2\">kesikli: önce</text><text x=\"170\" y=\"115\" fill=\"#1f2a37\">sonra</text>\n<text x=\"20\" y=\"196\" fill=\"#1f2a37\">ε_eksen = ΔL/L (+)   ε_yanal = ΔD/D (−)</text>\n<text x=\"20\" y=\"218\" fill=\"#1f2a37\" font-size=\"14\">ν = − ε_yanal / ε_eksen</text>\n<text x=\"250\" y=\"218\" fill=\"#e8711a\" font-size=\"12\">çelik ν ≈ 0,30</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø30 mm alüminyum çubuğa (ν = 0,33) eksenel çekmede ε_eksen = 0,001 oluştu. Çapın değişimi yaklaşık nedir?",
+    "options": [
+     "−0,030 mm",
+     "+0,0099 mm",
+     "−0,0099 mm",
+     "−0,33 mm"
+    ],
+    "answer": 2,
+    "why": "ΔD = −ν·ε_eksen·D = −0,33 × 0,001 × 30 mm ≈ −0,0099 mm. Çekmede çap daralır (işaret eksi); 0,030 mm ν'nin hiç hesaba katılmaması, 0,33 mm ise ε'nin unutulmasıdır."
+   }
+  },
+  {
+   "id": "dijital-ikiz",
+   "term": "Dijital ikiz",
+   "en": "Digital twin",
+   "category": "CAD/CAM/CAE",
+   "short": "Dijital ikiz, gerçek bir makinenin ya da sürecin sensör verisiyle sürekli güncellenen ve davranışını simüle edebilen canlı sanal kopyasıdır.",
+   "explanation": [
+    "Normal bir 3B model (Inventor dosyası) yalnızca geometriyi tutar ve donuktur. Dijital ikiz ise bu modele fizik hesabını (kinematik, sonlu elemanlar, ısı modeli) ve gerçek makineden gelen sensör verisini bağlar. Gerçek makine değiştikçe sanal kopya da değişir; veri makineden modele sürekli akar; tam ikizde model de makineye geri karar bildirebilir.",
+    "Üç parçadan oluşur: (1) fiziksel varlık ve sensörleri, (2) sanal model, (3) ikisini bağlayan veri hattı. Üretim sistemleri için çerçeve ISO 23247 serisinde tanımlanır. Veri tek yönlü ise (sadece izleme) 'dijital gölge', model makineyi geri yönlendiriyorsa tam dijital ikizdir.",
+    "Sayısal mini örnek: Bir rulman gövdesindeki 3 eksenli ivmeölçer 1 kHz örnekler ve her örnek 2 bayt ise veri hızı 1000 x 3 x 2 = 6000 bayt/s = 6 kB/s olur. Bir saatte 6000 x 3600 = 21,6 MB veri üretir. İkiz bu veriyle ölçülen titreşimi model tahminiyle karşılaştırır; fark büyürse arıza erken uyarısı verir.",
+    "Faydası: Pahalı denemeyi sanal ortamda yapmak, bakımı arıza olmadan planlamak ve hat devreye alınmadan önce çevrim süresini doğrulamaktır."
+   ],
+   "analogy": "Uçağın kara kutusu ve yer simülatörü bir arada: her uçuşta uçaktan gelen veriyle yerdeki sanal uçak da aynı anda uçar, sorun olursa yerde önce o denenir.",
+   "mnemonic": "İKİZ = İki kopya, Kesintisiz veri Izgarası, Zamanla eşleşir. Ayna gibi ama canlı: makine öksürünce ikizi de öksürür.",
+   "etymology": "İngilizce 'digital twin'. Kavram NASA'nın Apollo 13 sonrası yer tabanlı eş simülatör uygulamalarına dayanır; 'twin' (ikiz) adı, gerçek aracın birebir sanal eşi olmasından gelir. 'Digital' Latince 'digitus' (parmak, sayma) kökündendir.",
+   "example": "Trafo dalga duvar hattında 12 s çevrim süreli bir fin kaynak istasyonunun ikizi kurulur. Saatte 3600/12 = 300 parça beklenir. Kaynak akımı ve sıcaklık sensörleri ikize bağlıdır. İkiz, tabla sıcaklığı 80 °C eşiğini aştığında çevrimin 12 s yerine 13,5 s'ye çıkacağını (saatte 267 parça) tahmin eder ve bakımı vardiya arasına planlar.",
+   "confusions": [
+    {
+     "term": "3B CAD modeli",
+     "diff": "CAD modeli donuk geometridir; dijital ikiz gerçek makineden gelen canlı veriyle sürekli güncellenir."
+    },
+    {
+     "term": "Simülasyon",
+     "diff": "Simülasyon varsayılan girdilerle çalışır, ikiz ise gerçek varlığın anlık verisiyle beslenir."
+    },
+    {
+     "term": "Dijital gölge",
+     "diff": "Gölgede veri yalnızca makineden modele akar; ikizde model kararı makineye de geri bildirebilir."
+    }
+   ],
+   "related": [
+    "Sonlu elemanlar analizi",
+    "Kestirimci bakım",
+    "Nesnelerin interneti (IoT)",
+    "ISO 23247"
+   ],
+   "figure": {
+    "caption": "Gerçek makineden sensör verisi sanal modele akar; modelin tahmini ve uyarısı makineye geri döner.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><rect x=\"10\" y=\"50\" width=\"130\" height=\"120\" stroke=\"#1f2a37\" fill=\"none\" stroke-width=\"2\"/><rect x=\"35\" y=\"95\" width=\"80\" height=\"50\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"120\" r=\"12\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"75\" y=\"40\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\">Gerçek makine</text><text x=\"75\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Sensör: 6 kB/s</text><rect x=\"260\" y=\"50\" width=\"130\" height=\"120\" stroke=\"#1f2a37\" fill=\"none\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><rect x=\"285\" y=\"95\" width=\"80\" height=\"50\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"325\" cy=\"120\" r=\"12\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"325\" y=\"40\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\">Sanal ikiz</text><text x=\"325\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Model + fizik</text><line x1=\"145\" y1=\"90\" x2=\"255\" y2=\"90\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"200\" y=\"82\" font-size=\"11\" text-anchor=\"middle\" fill=\"#e8711a\">veri</text><line x1=\"255\" y1=\"130\" x2=\"145\" y2=\"130\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"200\" y=\"152\" font-size=\"11\" text-anchor=\"middle\" fill=\"#e8711a\">tahmin / uyarı</text><text x=\"200\" y=\"220\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">Çift yönlü canlı bağ = dijital ikiz</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir pres hattının Inventor modeline sensör verisi bağlanmıyor, yalnızca devreye alma öncesi elle girilen çevrim süresiyle simülasyon yapılıyor. Bu yapı neden dijital ikiz sayılmaz?",
+    "options": [
+     "Model 3B olmadığı için",
+     "Gerçek makineden canlı veri akışı ve sürekli eşleşme olmadığı için",
+     "Simülasyonlar hiçbir zaman fizik içermediği için",
+     "Çevrim süresi saniye cinsinden verildiği için"
+    ],
+    "answer": 1,
+    "why": "Dijital ikizin ayırt edici özelliği, fiziksel varlıktan gelen canlı veriyle modelin sürekli güncellenmesidir. Elle girilen sabit değerlerle yapılan çalışma klasik simülasyondur."
+   }
+  },
+  {
+   "id": "gerilim-giderme-tavi",
+   "term": "Gerilim giderme tavı",
+   "en": "Stress relief annealing",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "Gerilim giderme tavı, parçayı dönüşüm sıcaklığının altında (çelikte yaklaşık 550-650 °C) bekletip yavaş soğutarak kaynak ve talaşlı imalattan kalan artık gerilmeleri azaltan ısıl işlemdir.",
+   "explanation": [
+    "Kaynakta ısınan bölge soğurken büzülmek ister ama çevresindeki soğuk metal buna izin vermez. Sonuçta parçada dışarıdan yük yokken bile iç gerilmeler kalır (artık gerilme). Bu gerilmeler talaş alınca serbest kalır ve parça eğilir ya da ölçüsünden çıkar.",
+    "Isıl işlemde sıcaklık yükselince akma dayanımı düşer; iç gerilmeler küçük plastik akmayla gevşer. Faz dönüşümü (östenitleşme, yaklaşık 723 °C üzeri) olmadığı için mikroyapı ve sertlik büyük ölçüde korunur. Bu yüzden 'tav' adını taşısa da sertleştirme değildir.",
+    "Tipik uygulama: Isıtma hızı en çok yaklaşık 150 °C/saat, bekletme kalınlığa göre yaklaşık 25 mm başına 1 saat (en az 1 saat), fırında yavaş soğutma yaklaşık 100 °C/saat ile 300 °C'ye kadar, sonra havada. Örnek: 40 mm kalınlık için 40/25 = 1,6, yukarı yuvarlanır, 2 saat bekletme. 20 °C'den 600 °C'ye 580/150 yaklaşık 3,9 saat; 600 °C'den 300 °C'ye 300/100 = 3 saat sürer.",
+    "Uygulanan değerler malzemeye ve standarda (ör. kaynak prosedürü, basınçlı kap kodları) göre değişir; kesin değer her zaman o belgeden alınır."
+   ],
+   "analogy": "Sıkıca bükülüp kilitlenmiş bir yay gibi: iç gerilmeli parçayı sıcak fırında 'dinlendirirsin', yay kendi kendine gevşer ve sonra şekli değişmez.",
+   "mnemonic": "GERİLİM-GİDERME: parça 'gerilmiş yay' gibi; fırın 'spa'. Sıcak banyoda yavaşça soğur, yoksa yeniden gerilir. Hızlı soğutma = yeni gerilim.",
+   "etymology": "İngilizce 'stress relief annealing'. 'Anneal' Eski İngilizce 'onælan' (yakmak, ısıtmak) kökündendir; 'stress' Latince 'strictus' (sıkılmış) kökünden gelir. Türkçede 'tav' sıcakta bekletilip yumuşatılan metal için kullanılır.",
+   "example": "Trafo tankı için S355 çelikten 40 mm kalınlıkta kaynaklı bir taban çerçevesi (2400 x 1200 mm) frezelenecek. Frezelemeden önce 600 °C'de 2 saat bekletilip fırında soğutulur. Aksi halde talaş alındıkça serbest kalan artık gerilmeler 2400 mm boyda onda birkaç mm mertebesinde eğrilik yaratabilir; tavlı parçada bu sapma belirgin biçimde küçülür. Kaba işleme payı bırakılıp tavdan sonra son ölçüye işlenir.",
+   "confusions": [
+    {
+     "term": "Normalizasyon",
+     "diff": "Normalizasyon dönüşüm sıcaklığının üstüne çıkarak tane yapısını yeniler; gerilim giderme dönüşüm sıcaklığının altında kalır."
+    },
+    {
+     "term": "Yumuşatma tavı",
+     "diff": "Yumuşatma tavı sertliği düşürmeyi amaçlar; gerilim giderme esas olarak iç gerilmeyi azaltır, sertliği çok az değiştirir."
+    },
+    {
+     "term": "Menevişleme",
+     "diff": "Menevişleme sertleştirilmiş parçanın kırılganlığını azaltır; gerilim giderme ise kaynak ve işleme gerilmesini hedefler."
+    }
+   ],
+   "related": [
+    "Artık gerilme",
+    "Normalizasyon",
+    "Menevişleme",
+    "Kaynak çarpılması"
+   ],
+   "figure": {
+    "caption": "Sıcaklık-zaman eğrisi: yavaş ısıtma, 600 °C bekletme, fırında yavaş soğutma; dönüşüm çizgisinin (723 °C) altında kalınır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"50\" y1=\"200\" x2=\"380\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"25\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"215\" y=\"226\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">Zaman (saat)</text><text x=\"14\" y=\"115\" font-size=\"12\" fill=\"#1f2a37\" transform=\"rotate(-90 14 115)\" text-anchor=\"middle\">Sıcaklık (°C)</text><line x1=\"50\" y1=\"73\" x2=\"380\" y2=\"73\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"300\" y=\"66\" font-size=\"11\" fill=\"#4a90c2\">723 °C dönüşüm sınırı</text><polyline points=\"50,200 120,95 220,95 300,160 340,200\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\"/><line x1=\"50\" y1=\"95\" x2=\"120\" y2=\"95\" stroke=\"#1f2a37\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"46\" y=\"99\" font-size=\"11\" text-anchor=\"end\" fill=\"#1f2a37\">600</text><text x=\"85\" y=\"140\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">ısıtma</text><text x=\"85\" y=\"153\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">150 °C/sa</text><text x=\"170\" y=\"85\" font-size=\"11\" text-anchor=\"middle\" fill=\"#e8711a\">bekletme 2 sa</text><text x=\"305\" y=\"125\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">fırında</text><text x=\"305\" y=\"138\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">100 °C/sa</text><text x=\"345\" y=\"190\" font-size=\"11\" fill=\"#1f2a37\">hava</text></svg>"
+   },
+   "quiz": {
+    "q": "40 mm kalınlıkta kaynaklı bir çelik çerçeveyi frezelemeden önce gerilim giderme tavına sokacaksınız. Hangi seçenek doğru uygulamadır?",
+    "options": [
+     "900 °C'ye çıkıp suda hızlı soğutmak",
+     "600 °C civarında yaklaşık 2 saat bekletip fırında yavaş soğutmak",
+     "200 °C'de 10 dakika bekletip havada soğutmak",
+     "600 °C'de bekletip buzlu suya daldırmak"
+    ],
+    "answer": 1,
+    "why": "Gerilim giderme dönüşüm sıcaklığının altında (yaklaşık 550-650 °C), kalınlığa göre (40/25 yaklaşık 2 saat) bekletme ve yavaş soğutma ister. Hızlı soğutma yeni gerilme ve çarpılma yaratır; 900 °C ise dönüşüm sıcaklığının üstüdür."
+   }
+  },
+  {
+   "id": "tolerans",
+   "term": "Tolerans",
+   "en": "Tolerance",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Tolerans, bir ölçünün imalatta izin verilen en büyük ve en küçük sınırı arasındaki farktır; parçanın çalışması için kabul edilen sapma aralığıdır.",
+   "explanation": [
+    "Hiçbir parça tam ölçüsünde üretilemez. Tolerans, nominal ölçüden ne kadar sapmanın kabul edileceğini söyler: Tolerans = üst sınır - alt sınır. Örneğin Ø25 +0,021/0 ölçüsünde alt sınır 25,000 mm, üst sınır 25,021 mm, tolerans 0,021 mm = 21 µm'dir.",
+    "ISO 286 sistemi toleransı iki parçayla verir: temel sapma (harf; delikte büyük, milde küçük harf, konumu belirler) ve IT kalitesi (rakam, bölgenin genişliğini belirler). H7 deliği 'alt sapması sıfır, genişliği IT7' demektir. Ø18-30 mm aralığında IT7 = 21 µm, IT6 = 13 µm'dir.",
+    "İki parça birleşirken geçme oluşur. Ø25 H7/g6 için delik 0 ... +21 µm, mil -7 ... -20 µm. En küçük boşluk = delik alt - mil üst = 0-(-7) = 7 µm; en büyük boşluk = delik üst - mil alt = 21-(-20) = 41 µm. Her iki durumda da boşluk pozitiftir, yani bu bir boşluklu geçmedir.",
+    "Dar tolerans maliyeti hızla artırır (taşlama, hassas ölçüm gerekir). Kural: işlevin gerektirdiği en geniş toleransı seç."
+   ],
+   "analogy": "Kapı ile çerçeve gibi: kapı çerçeveye tam sıfır boşlukla girmez; birkaç milimetre pay bırakılır ki hem açılsın hem rüzgar geçirmesin. Tolerans bu payın izinli aralığıdır.",
+   "mnemonic": "TOLERANS = 'TOL'ere edilen 'ERANS': tolere edilen sapma. Delik BÜYÜK harf (H), mil küçük harf (g): büyük delik, küçük mil.",
+   "etymology": "Latince tolerare (katlanmak, dayanmak) kökünden, Fransızca tolérance yoluyla Türkçeye girmiştir; imalatta 'ölçü sapmasına katlanılan sınır' anlamındadır.",
+   "example": "Inventor çiziminde Ø25 ölçüsünü düzenleyip (Edit Dimension > Precision and Tolerance) Limits/Fits seçeneğiyle delik için H7, mil için g6 girersiniz. Çizim 25 +0,021/0 ve 25 -0,007/-0,020 gösterir. Atölye deliği 25,010 mm, mili 24,985 mm üretirse boşluk 0,025 mm olur ve 7-41 µm aralığındadır; parça kabul edilir.",
+   "confusions": [
+    {
+     "term": "Geçme (fit)",
+     "diff": "Tolerans tek bir ölçünün izinli sapmasıdır; geçme, iki parçanın toleranslarının birleşiminden doğan boşluk veya sıkılık ilişkisidir."
+    },
+    {
+     "term": "Hata / sapma",
+     "diff": "Sapma ölçünün nominalden gerçek farkıdır; tolerans bu farkın izin verilen aralığıdır."
+    },
+    {
+     "term": "Yüzey pürüzlülüğü",
+     "diff": "Tolerans ölçü boyutunu sınırlar; pürüzlülük (Ra) yüzeyin mikro düzensizliğini sınırlar."
+    }
+   ],
+   "related": [
+    "Geçme (boşluklu, sıkı)",
+    "ISO 286 IT kaliteleri",
+    "Nominal ölçü",
+    "Geometrik tolerans (GD&T)"
+   ],
+   "figure": {
+    "caption": "Ø25 H7/g6: delik bölgesi sıfır çizgisinin üstünde, mil bölgesi altında; aralarındaki fark boşluktur (7-41 µm).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f2a37\"/></marker></defs>\n<text x=\"200\" y=\"20\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1f2a37\">Ø25 H7/g6 geçme bölgeleri (µm)</text>\n<line x1=\"40\" y1=\"120\" x2=\"360\" y2=\"120\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"46\" y=\"114\" font-size=\"11\" fill=\"#1f2a37\">Sıfır çizgisi (25,000 mm)</text>\n<rect x=\"60\" y=\"56\" width=\"110\" height=\"64\" fill=\"#4a90c2\" fill-opacity=\"0.45\" stroke=\"#1f2a37\"/>\n<text x=\"115\" y=\"82\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\">Delik H7</text>\n<text x=\"115\" y=\"100\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">0 ... +21</text>\n<rect x=\"230\" y=\"120\" width=\"110\" height=\"52\" fill=\"#e8711a\" fill-opacity=\"0.5\" stroke=\"#1f2a37\"/>\n<text x=\"285\" y=\"142\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\">Mil g6</text>\n<text x=\"285\" y=\"160\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">-7 ... -20</text>\n<line x1=\"200\" y1=\"120\" x2=\"200\" y2=\"60\" stroke=\"#1f2a37\" marker-end=\"url(#a)\"/>\n<text x=\"204\" y=\"72\" font-size=\"11\" fill=\"#1f2a37\">+21</text>\n<line x1=\"200\" y1=\"120\" x2=\"200\" y2=\"172\" stroke=\"#1f2a37\" marker-end=\"url(#a)\"/>\n<text x=\"204\" y=\"170\" font-size=\"11\" fill=\"#1f2a37\">-20</text>\n<text x=\"200\" y=\"205\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">Boşluk min = 0-(-7) = 7 µm</text>\n<text x=\"200\" y=\"224\" font-size=\"12\" text-anchor=\"middle\" fill=\"#e8711a\">Boşluk maks = 21-(-20) = 41 µm</text></svg>"
+   },
+   "quiz": {
+    "q": "Delik Ø20 +0,021/0, mil Ø20 -0,007/-0,020 ise en büyük boşluk kaç mm'dir?",
+    "options": [
+     "0,007 mm",
+     "0,028 mm",
+     "0,041 mm",
+     "0,013 mm"
+    ],
+    "answer": 2,
+    "why": "En büyük boşluk = delik üst sınırı - mil alt sınırı = 0,021-(-0,020) = 0,041 mm. 0,007 en küçük boşluktur; 0,028 ve 0,013 yanlış işaret kullanımından çıkar."
+   }
+  },
+  {
+   "id": "mekanik-verim",
+   "term": "Mekanik verim",
+   "en": "Mechanical efficiency",
+   "category": "Tahrik ve hareket",
+   "short": "Mekanik verim, bir mekanizmanın çıkış gücünün giriş gücüne oranıdır (η = P_çıkış / P_giriş); sürtünme gibi kayıplar yüzünden her zaman 1'den küçüktür.",
+   "explanation": [
+    "Güç sistemde yok olmaz, ısıya dönüşür. η = P_çıkış / P_giriş, birimsizdir (0-1 arası veya yüzde). Kayıp güç P_kayıp = P_giriş - P_çıkış = P_giriş (1-η) olur ve genelde sürtünme, yağ çalkalama, yatak ve sızdırmazlık direncinden gelir.",
+    "Seri bağlı elemanlarda verimler çarpılır: η_toplam = η1 x η2 x ... Örnek: 2,2 kW motor, kayış η=0,96, redüktör η=0,94. η_toplam = 0,96 x 0,94 = 0,902; çıkış = 2,2 x 0,902 = 1,985 kW; kayıp = 0,215 kW.",
+    "Güç P = T·ω olduğundan çıkış momenti de verimle etkilenir: T[N·m] = 9550 x P[kW] / n[dev/dk]. Çıkış mili 145 dev/dk ise T = 9550 x 1,985 / 145 = 130,7 N·m. Verim hesaba katılmazsa moment fazla tahmin edilir.",
+    "Tipik değerler: düz dişli çifti 0,97-0,99, kayış 0,94-0,97, zincir 0,90-0,97, sonsuz vida çok değişken (0,4-0,9). Verimi %50'nin altında olan sonsuz vidalar genellikle kendinden kilitlidir."
+   ],
+   "analogy": "Delikli bir kovayla su taşımak gibi: 10 litre koyarsın, yolda sızan kadar eksilir, varışta 9 litre kalır. Verim, varan suyun koyulan suya oranıdır.",
+   "mnemonic": "VERİM = 'ver' ve 'im': verdiğin kadar (giriş) değil, alabildiğin kadar (çıkış) önemlidir; çıkan / giren.",
+   "etymology": "Türkçe 'vermek' fiilinden türemiştir; İngilizce efficiency, Latince efficere (meydana getirmek) kökünden gelir. Mühendislikte yapılan işin harcanan işe oranı anlamındadır.",
+   "example": "Bir konveyör için 2,2 kW'lık motor seçilmiş. Tahrik zincirinde kayış (0,96) ve redüktör (0,94) varsa tamburda en fazla 1,985 kW kullanılabilir. Tambur 2 kW isteseydi motor 2,2 kW'a yetmezdi; bir üst seri olan 3 kW seçilmelidir.",
+   "confusions": [
+    {
+     "term": "Isıl verim",
+     "diff": "Isıl verim yakıt/ısı enerjisinin işe dönüşme oranıdır; mekanik verim mekanik güç aktarımındaki kayıpları ölçer."
+    },
+    {
+     "term": "Toplam verim",
+     "diff": "Mekanik verim tek mekanizmaya ya da zincirin mekanik kısmına bakar; toplam verim motorun elektriksel ve diğer tüm kayıplarını da içerir."
+    },
+    {
+     "term": "Güç aktarma oranı (çevrim)",
+     "diff": "Çevrim oranı hızı/momenti değiştirir; verim ise çıkan gücün ne kadarının kaldığını söyler."
+    }
+   ],
+   "related": [
+    "Güç ve moment (P = T·ω)",
+    "Sürtünme kayıpları",
+    "Redüktör",
+    "Kendinden kilitleme"
+   ],
+   "figure": {
+    "caption": "Seri güç akışı: her eleman gücün bir kısmını ısıya çevirir; verimler çarpılır (2,2 kW giriş, 1,985 kW çıkış).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f2a37\"/></marker><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"200\" y=\"20\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1f2a37\">Güç akışı: kayıplar çarpılarak birikir</text>\n<rect x=\"10\" y=\"60\" width=\"70\" height=\"50\" fill=\"#4a90c2\" fill-opacity=\"0.4\" stroke=\"#1f2a37\"/>\n<text x=\"45\" y=\"82\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Motor</text><text x=\"45\" y=\"98\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">2,2 kW</text>\n<rect x=\"150\" y=\"60\" width=\"90\" height=\"50\" fill=\"none\" stroke=\"#1f2a37\"/>\n<text x=\"195\" y=\"82\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Kayış</text><text x=\"195\" y=\"98\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">η = 0,96</text>\n<rect x=\"290\" y=\"60\" width=\"100\" height=\"50\" fill=\"none\" stroke=\"#1f2a37\"/>\n<text x=\"340\" y=\"82\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Redüktör</text><text x=\"340\" y=\"98\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">η = 0,94</text>\n<line x1=\"80\" y1=\"85\" x2=\"150\" y2=\"85\" stroke=\"#1f2a37\" stroke-width=\"4\" marker-end=\"url(#a)\"/>\n<line x1=\"240\" y1=\"85\" x2=\"290\" y2=\"85\" stroke=\"#1f2a37\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<line x1=\"195\" y1=\"110\" x2=\"195\" y2=\"150\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#b)\"/>\n<line x1=\"340\" y1=\"110\" x2=\"340\" y2=\"150\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#b)\"/>\n<text x=\"195\" y=\"166\" font-size=\"11\" text-anchor=\"middle\" fill=\"#e8711a\">Isı 0,088 kW</text>\n<text x=\"340\" y=\"166\" font-size=\"11\" text-anchor=\"middle\" fill=\"#e8711a\">Isı 0,127 kW</text>\n<text x=\"200\" y=\"205\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">η toplam = 0,96 x 0,94 = 0,902</text>\n<text x=\"200\" y=\"224\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">Çıkış = 2,2 x 0,902 = 1,985 kW (kayıp 0,215 kW)</text></svg>"
+   },
+   "quiz": {
+    "q": "3 kW giriş gücü, η=0,95 olan dişli kutusuna ve ardından η=0,90 olan zincire aktarılıyor. Çıkış gücü kaç kW olur?",
+    "options": [
+     "2,85 kW",
+     "2,565 kW",
+     "2,70 kW",
+     "2,775 kW"
+    ],
+    "answer": 1,
+    "why": "Seri verim çarpılır: 0,95 x 0,90 = 0,855; 3 x 0,855 = 2,565 kW. 2,85 yalnız dişli kutusunu, 2,70 yalnız zinciri, 2,775 ise verimlerin ortalamasını (0,925) kullanır; üçü de yanlıştır."
+   }
+  }
+ ]
+}
