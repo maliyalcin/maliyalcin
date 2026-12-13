@@ -1,0 +1,320 @@
+{
+ "date": "2026-12-13",
+ "generated_at": "2026-12-12T22:39:39+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "skec-kisiti",
+   "term": "Skeç kısıtı",
+   "en": "Sketch constraint",
+   "category": "CAD/CAM/CAE",
+   "short": "Skeç kısıtı, 2B bir çizimdeki elemanların şeklini ve konumunu kilitleyen geometrik ilişki (paralel, teğet, eş merkezli vb.) veya ölçüdür; her kısıt bir serbestlik derecesini (veya birkaçını) ortadan kaldırır.",
+   "explanation": [
+    "Parametrik CAD'de (Inventor, SolidWorks) skeç, noktalar ve çizgilerden oluşan bir denklem sistemidir. Her eleman serbestlik derecesi (DOF) taşır: bir nokta 2 (x, y), bir doğru parçası 4, bir daire 3 (merkez x, y ve yarıçap). Kısıtlar bu serbestlikleri teker teker alır.",
+    "İki tür kısıt vardır. Geometrik kısıtlar ilişkidir: çakışık (coincident), yatay, dikey, paralel, dik, teğet, eş merkezli, eşit, sabit (fix). Boyutsal kısıtlar ise ölçüdür: uzunluk, çap, açı. Geometrik kısıt şeklin niyetini, ölçü ise büyüklüğünü belirler.",
+    "Sayısal örnek: dikdörtgen 4 doğru = 16 DOF. 4 köşe çakışması 8 DOF alır (kalan 8). 2 yatay + 2 dikey kısıt 4 DOF alır (kalan 4: konum x, y, genişlik, yükseklik). Bir köşeyi orijine bağlamak 2 DOF alır (kalan 2). Genişlik 120 mm ve yükseklik 80 mm ölçüsü kalan 2 DOF'u alır: 0 kalır, skeç tam kısıtlıdır.",
+    "Kısıtların fazla olması da hatadır: zaten sağlanan bir ilişkiyi tekrar vermek 'aşırı kısıt' uyarısı üretir. Kısıt eksikse eleman sürüklenince şekil bozulur; ölçü değişince beklenmedik yere kayar."
+   ],
+   "analogy": "Masaya serilmiş bir ip ile çivilenmiş bir levha farkı gibidir: kısıtsız skeç, masada kayan bir ipin şekli; her kısıt, ipi bir noktadan çivilemek veya bir cetvele yaslamaktır. Yeterince çivi çakılınca şekil artık oynamaz.",
+   "mnemonic": "Kısıt = kısıtla: her kısıt bir 'kıs' hareketi; DOF sayısı sıfıra kısılana kadar kıs. (Inventor'da 'tam kısıtlı' yazısı = DOF 0.)",
+   "etymology": "İngilizce 'constraint' < Latince 'constringere' (sıkıca bağlamak). 'Sketch' ise Hollandaca 'schets' / İtalyanca 'schizzo' (çabuk çizim) kökünden gelir. Tasarım yazılımında şekli 'sıkıştırıp bağladığı' için bu ad kullanılır.",
+   "example": "Inventor'da 120 x 80 mm bir plaka profili çiziyorsunuz. Sol alt köşeyi orijine bağlayıp yatay/dikey kısıtları ve iki ölçüyü verirsiniz. Daha sonra genişliği 120'den 150 mm'ye değiştirdiğinizde profil bozulmadan uzar; 4 adet Ø10 deliği 'eşit' ve 'yatay hizalı' kısıtla bağladıysanız delikler de düzenli kalır.",
+   "confusions": [
+    {
+     "term": "Montaj kısıtı (assembly constraint)",
+     "diff": "Skeç kısıtı tek bir 2B çizimin içindeki elemanları bağlar; montaj kısıtı ise ayrı parçaların birbirine göre konumunu (mate, flush) belirler."
+    },
+    {
+     "term": "Ölçü (dimension) ile geometrik kısıt",
+     "diff": "Ölçü bir büyüklük değeri (mm, derece) verir, geometrik kısıt ise değersiz bir ilişkidir (paralel, teğet)."
+    },
+    {
+     "term": "Sabit (fix) kısıtı",
+     "diff": "Fix, elemanı olduğu yere çivileyerek tüm serbestliğini alır; fazla kullanılırsa tasarımın parametrik esnekliği kaybolur."
+    }
+   ],
+   "related": [
+    "Serbestlik derecesi (DOF)",
+    "Parametrik modelleme",
+    "Aşırı kısıt",
+    "Ölçülendirme"
+   ],
+   "figure": {
+    "caption": "Solda kısıtsız, eğik 4 çizgi (16 DOF); sağda yatay/dikey, orijin ve 120 x 80 ölçüleriyle tam kısıtlı dikdörtgen (0 DOF).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/><text x=\"20\" y=\"22\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">Önce: 16 serbestlik (kısıtsız)</text><text x=\"215\" y=\"22\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">Sonra: tam kısıtlı (0)</text><line x1=\"20\" y1=\"60\" x2=\"95\" y2=\"50\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"105\" y1=\"62\" x2=\"110\" y2=\"130\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"100\" y1=\"140\" x2=\"30\" y2=\"150\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"22\" y1=\"135\" x2=\"18\" y2=\"70\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"20\" y=\"185\" fill=\"#4a90c2\">Çizgiler birbirinden ayrık, eğik</text><text x=\"20\" y=\"202\" fill=\"#4a90c2\">ve ölçüsüz; her biri serbestçe</text><text x=\"20\" y=\"219\" fill=\"#4a90c2\">oynar.</text><rect x=\"225\" y=\"50\" width=\"130\" height=\"90\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/><circle cx=\"225\" cy=\"140\" r=\"5\" fill=\"#e8711a\"/><text x=\"232\" y=\"157\" fill=\"#e8711a\">orijine bağlı (coincident)</text><text x=\"270\" y=\"36\" fill=\"#e8711a\">120</text><line x1=\"225\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#e8711a\"/><text x=\"362\" y=\"100\" fill=\"#e8711a\">80</text><line x1=\"372\" y1=\"50\" x2=\"372\" y2=\"140\" stroke=\"#e8711a\"/><text x=\"215\" y=\"185\" fill=\"#4a90c2\">Yatay/dikey kısıtlar ve 2 ölçü:</text><text x=\"215\" y=\"202\" fill=\"#4a90c2\">şekil artık değişmez.</text></svg>"
+   },
+   "quiz": {
+    "q": "Inventor'da tek bir daire çizdiniz (3 DOF). Merkezini orijin noktasına 'çakışık' (coincident) kısıtla bağladınız ama çap ölçüsü vermediniz. Kaç serbestlik derecesi kalır?",
+    "options": [
+     "3",
+     "2",
+     "0",
+     "1"
+    ],
+    "answer": 3,
+    "why": "Daire 3 DOF taşır (merkez x, y ve yarıçap). Merkezi orijine bağlamak 2 DOF alır; geriye yarıçap, yani 1 DOF kalır. Çap ölçüsü verilince 0 olur."
+   }
+  },
+  {
+   "id": "enkoder",
+   "term": "Enkoder",
+   "en": "Encoder",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "Enkoder, bir milin dönme açısını veya lineer konumunu elektriksel darbe ya da sayısal kod olarak ölçen konum algılayıcısıdır; CNC'de eksenin nerede olduğunu denetleyiciye bildirir.",
+   "explanation": [
+    "Mil üzerine bir kodlayıcı disk takılır; diskin çizgileri ışık veya manyetik alanı keser ve sensör bunu darbeye çevirir. Artımlı (incremental) enkoder yalnızca hareketi sayar: A ve B kanalları 90° faz farklı iki kare dalgadır; hangisinin önce geldiği dönüş yönünü verir. Z (index) darbesi devirde bir kez gelir ve referans noktasıdır.",
+    "Mutlak (absolute) enkoder ise her açıya ayrı bir kod verir; enerji kesilse bile konum kaybolmaz, tezgâh açılınca referans (home) çekmeye gerek kalmaz. Örneğin 17 bitlik mutlak enkoder bir devri 2^17 = 131072 konuma böler (yaklaşık 0,0027°).",
+    "Çözünürlük formülü: sayım/devir = PPR x 4 (dört kat/quadrature okuma). 1024 PPR enkoder 4096 sayım/devir verir; açısal çözünürlük 360 / 4096 = 0,088°.",
+    "Sayısal örnek: bu enkoder hatvesi 10 mm olan bilyalı vidaya doğrudan bağlıysa, bir sayımın karşılığı 10 mm / 4096 = 0,00244 mm, yani yaklaşık 2,44 µm olur. Lineer cetvel (scale) ise bu dönüştürmeyi aradan çıkarıp konumu doğrudan ölçer."
+   ],
+   "analogy": "Bisiklet kilometre sayacındaki tekerlek sensörü gibi: tekerlekte tek bir mıknatıs varsa tur sayarsınız; çok mıknatıs olsa tekerleğin tam kaç derece döndüğünü bilirsiniz. Enkoder, milin 'adım sayarı'dır.",
+   "mnemonic": "EN-KODER: dönüşü KODa çeviren alet. A önde ise bir yön, B önde ise öbür yön.",
+   "etymology": "İngilizce 'encode' (kodlamak) + '-er'; Latince 'in-' + Fransızca 'code' (kod) kökünden. Türkçede 'enkoder', 'kodlayıcı' ya da 'konum geri besleme elemanı' olarak geçer.",
+   "example": "CNC torna X ekseninde servo motor arkasında 2500 PPR artımlı enkoder var, bilyalı vida hatvesi 5 mm. Dört kat okumayla 10000 sayım/devir elde edilir; sayım başına 5 / 10000 = 0,0005 mm = 0,5 µm hareket. Tezgâh 'enkoder hatası' verirse kablo, topraklama ve kirlenmiş disk kontrol edilir.",
+   "confusions": [
+    {
+     "term": "Resolver",
+     "diff": "Resolver sinüs/kosinüs sinyali veren analog, çok dayanıklı bir algılayıcıdır; enkoder ise sayısal darbe veya kod üretir ve genelde daha yüksek çözünürlüktedir."
+    },
+    {
+     "term": "Lineer cetvel (linear scale)",
+     "diff": "Enkoder milin dönüşünü ölçer, cetvel doğrudan eksenin düz hareketini ölçer; cetvel vida boşluğundan ve hatve hatasından etkilenmez."
+    },
+    {
+     "term": "Takometre",
+     "diff": "Takometre yalnızca hızı verir, enkoder ise konumu ve (türevle) hızı birlikte verir."
+    }
+   ],
+   "related": [
+    "Servo motor",
+    "Bilyalı vida",
+    "Lineer cetvel",
+    "Geri besleme (feedback)"
+   ],
+   "figure": {
+    "caption": "Çizgili disk ve sensör; A/B kanalları 90° faz farklıdır, dört kat okumayla 1024 PPR enkoder 4096 sayım/devir üretir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/><text x=\"20\" y=\"22\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">Enkoder: mil dönüşü sayıma çevrilir</text><circle cx=\"110\" cy=\"120\" r=\"70\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"120\" r=\"12\" fill=\"#4a90c2\"/><g stroke=\"#1f2a37\" stroke-width=\"5\"><line x1=\"110\" y1=\"52\" x2=\"110\" y2=\"66\"/><line x1=\"142\" y1=\"60\" x2=\"136\" y2=\"73\"/><line x1=\"165\" y1=\"86\" x2=\"152\" y2=\"92\"/><line x1=\"172\" y1=\"120\" x2=\"158\" y2=\"120\"/><line x1=\"165\" y1=\"154\" x2=\"152\" y2=\"148\"/><line x1=\"142\" y1=\"180\" x2=\"136\" y2=\"167\"/><line x1=\"110\" y1=\"188\" x2=\"110\" y2=\"174\"/><line x1=\"78\" y1=\"180\" x2=\"84\" y2=\"167\"/><line x1=\"55\" y1=\"154\" x2=\"68\" y2=\"148\"/><line x1=\"48\" y1=\"120\" x2=\"62\" y2=\"120\"/><line x1=\"55\" y1=\"86\" x2=\"68\" y2=\"92\"/><line x1=\"78\" y1=\"60\" x2=\"84\" y2=\"73\"/></g><text x=\"40\" y=\"218\" fill=\"#4a90c2\">Kodlayıcı disk (çizgili)</text><rect x=\"104\" y=\"30\" width=\"12\" height=\"16\" fill=\"#e8711a\"/><text x=\"122\" y=\"42\" fill=\"#e8711a\">ışık / sensör</text><polyline points=\"215,90 235,90 235,70 255,70 255,90 275,90 275,70 295,70 295,90 315,90\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/><polyline points=\"215,110 225,110 225,130 245,130 245,110 265,110 265,130 285,130 285,110 305,110\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\"/><text x=\"322\" y=\"85\" fill=\"#1f2a37\">A</text><text x=\"322\" y=\"128\" fill=\"#e8711a\">B</text><text x=\"215\" y=\"160\" fill=\"#1f2a37\">A ve B 90° faz farklı:</text><text x=\"215\" y=\"177\" fill=\"#1f2a37\">yön ve 4x sayım elde edilir.</text><text x=\"215\" y=\"200\" fill=\"#4a90c2\">1024 PPR x 4 = 4096 sayım/devir</text><text x=\"215\" y=\"217\" fill=\"#4a90c2\">= 0,088° çözünürlük</text></svg>"
+   },
+   "quiz": {
+    "q": "Hatvesi 5 mm olan bilyalı vidaya doğrudan bağlı 2500 PPR enkoder dört kat (x4) okunuyor. Sayım başına eksen hareketi (çözünürlük) ne kadardır?",
+    "options": [
+     "2 µm",
+     "5 µm",
+     "0,5 µm",
+     "0,125 µm"
+    ],
+    "answer": 2,
+    "why": "Sayım/devir = 2500 x 4 = 10000. Bir devirde eksen 5 mm gider; 5 mm / 10000 = 0,0005 mm = 0,5 µm."
+   }
+  },
+  {
+   "id": "poka-yoke",
+   "term": "Poka-yoke",
+   "en": "Mistake-proofing / error-proofing",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Poka-yoke, bir parçanın ya da işlemin yanlış yapılmasını tasarımla imkânsız kılan (veya anında fark ettiren) hata önleme düzeneğidir.",
+   "explanation": [
+    "Poka-yoke fikri şudur: operatörün dikkatine güvenme, hatayı fiziksel olarak engelle. Parçaya asimetrik bir delik, tek yöne oturan bir pim, farklı çaplı soketler ya da bir sensör eklenir; yanlış montaj ya hiç yapılamaz ya da hemen belli olur.",
+    "İki ana türü vardır. Önleyici (kontrol) poka-yoke yanlış hareketi tamamen engeller: USB fişinin ters takılamaması gibi. Uyarıcı poka-yoke ise hatayı yapılmasına izin verip ışık, ses veya sensörle bildirir: bağlama sırasında vida sayısı eksikse makinenin çevrimi başlatmaması gibi.",
+    "Sayısal mini örnek: Dört deliği olan dikdörtgen bir plaka simetrikse kalıba 180° ters çevrilmiş halde de oturur. Deliklerden biri 5 mm kaydırılırsa plaka yalnızca tek bir yönde oturur; yanlış seçenek ortadan kalkar. Günde 500 parçada %2 ters montaj 10 hatalı parça demektir; poka-yoke ile bu sayı 0'a iner.",
+    "Mühendislikte kural: maliyeti düşük, tasarımda yer alan, her parçada çalışan çözüm seçilir. Tolerans açısından pim ve delik uyumu önemlidir; örneğin Ø8 H7 delik ile Ø8 h6 pim kolay takılır, ters yönde ise 5 mm ofset nedeniyle pim parçaya çarpar."
+   ],
+   "analogy": "Sim kartın bir köşesi kesiktir; ters çevirirsen telefona girmez. Kimse kullanım kılavuzu okumaz, çünkü şekil zaten doğrusunu söyler.",
+   "mnemonic": "POKA-YOKE: 'Poka' = hata, 'yoke' = önle. 'Pokemon'u yakala' gibi: hatayı yakalayıp kafese koy. Ya da: 'Bozuk şekil, bozuk takış' - asimetriyi bilerek bozarız.",
+   "etymology": "Japoncada 'poka' (dikkatsizlik hatası) ve 'yokeru' (önlemek) sözcüklerinden gelir. Toyota Üretim Sistemi'nden Shigeo Shingo tarafından 1960'larda yaygınlaştırılmıştır; önceki adı 'baka-yoke' (aptal korumalı) kibarlaştırılarak değiştirilmiştir.",
+   "example": "Atölyede 80×60 mm bir flanşı bağlama aparatına takıyorsunuz. Dört M8 deliğinden biri flanşın kenarına 25 mm yerine 30 mm uzaklıkta açılıyor; aparatta Ø8 mm bir kılavuz pim yalnızca bu delikle çakışıyor. Flanş ters çevrilirse pim 5 mm kayık kalır ve parça oturmaz. Inventor'da bu ofseti eskizde 30 mm olarak ölçülendirir ve tolerans kutusuna ±0,1 mm yazarsınız.",
+   "confusions": [
+    {
+     "term": "Muayene / kalite kontrol (inspection)",
+     "diff": "Kontrol hatayı sonradan bulur; poka-yoke hatanın oluşmasını baştan engeller."
+    },
+    {
+     "term": "Kılavuz pim (locating pin)",
+     "diff": "Kılavuz pim konumlandırır; poka-yoke ise o pimin yanlış yönde de kullanılmasını imkânsız hale getiren tasarım ilkesidir."
+    },
+    {
+     "term": "Emniyet kilidi (interlock)",
+     "diff": "Interlock güvenlik amaçlı çalışmayı durdurur; poka-yoke kalite hatasını önlemeye yöneliktir (ikisi çakışabilir)."
+    }
+   ],
+   "related": [
+    "Kılavuz pim",
+    "Asimetrik tasarım",
+    "Jig ve fikstür",
+    "Toyota Üretim Sistemi"
+   ],
+   "figure": {
+    "caption": "Solda asimetrik delik ve pim doğru yönde çakışır; sağda ters yönde delik pimle buluşmaz ve montaj olmaz.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"100\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Doğru yön: takılır</text>\n<text x=\"300\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Ters yön: takılamaz</text>\n<rect x=\"30\" y=\"50\" width=\"140\" height=\"110\" stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\"/>\n<circle cx=\"60\" cy=\"80\" r=\"9\" fill=\"#e8711a\"/>\n<circle cx=\"60\" cy=\"130\" r=\"9\" fill=\"#4a90c2\"/>\n<rect x=\"75\" y=\"75\" width=\"70\" height=\"60\" stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/>\n<text x=\"100\" y=\"105\" text-anchor=\"middle\" fill=\"#1f2a37\">Parça</text>\n<circle cx=\"110\" cy=\"80\" r=\"6\" fill=\"#1f2a37\"/>\n<text x=\"100\" y=\"185\" text-anchor=\"middle\" fill=\"#1f2a37\">Pim pozisyona oturur</text>\n<text x=\"100\" y=\"202\" text-anchor=\"middle\" fill=\"#4a90c2\">Kayıt deliği (Ø8) = pim (Ø8)</text>\n<rect x=\"230\" y=\"50\" width=\"140\" height=\"110\" stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\"/>\n<circle cx=\"260\" cy=\"80\" r=\"9\" fill=\"#e8711a\"/>\n<circle cx=\"260\" cy=\"130\" r=\"9\" fill=\"#4a90c2\"/>\n<rect x=\"275\" y=\"75\" width=\"70\" height=\"60\" stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/>\n<circle cx=\"310\" cy=\"130\" r=\"6\" fill=\"#1f2a37\"/>\n<line x1=\"248\" y1=\"68\" x2=\"272\" y2=\"92\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<line x1=\"272\" y1=\"68\" x2=\"248\" y2=\"92\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"300\" y=\"185\" text-anchor=\"middle\" fill=\"#1f2a37\">Delik pimle çakışmaz</text>\n<text x=\"300\" y=\"202\" text-anchor=\"middle\" fill=\"#e8711a\">Hata imkânsız hale gelir</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">Turuncu: simetriyi bozan pim, mavi: boş kayıt</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bir braket simetrik olduğu için yanlış yönde monte edilebiliyor. Poka-yoke ilkesine en uygun çözüm hangisidir?",
+    "options": [
+     "Operatöre uyarı etiketi yapıştırmak",
+     "Deliklerden birini ofsetleyerek braketi yalnızca bir yönde takılır hale getirmek",
+     "Montaj sonrası her braketi gözle kontrol ettirmek",
+     "Operatörü yeniden eğitmek"
+    ],
+    "answer": 1,
+    "why": "Poka-yoke, hatayı insan dikkatine bırakmadan tasarımla imkânsız kılar. Etiket, gözle kontrol ve eğitim insana bağlıdır; asimetrik delik ise hatayı fiziksel olarak engeller."
+   }
+  },
+  {
+   "id": "reduksiyon-orani",
+   "term": "Redüksiyon oranı",
+   "en": "Reduction ratio / gear ratio",
+   "category": "Tahrik ve hareket",
+   "short": "Redüksiyon oranı (i), tahrik eden milin devrinin tahrik edilen milin devrine oranıdır (i = n1/n2 = z2/z1); devri düşürürken torku aynı oranda artırır.",
+   "explanation": [
+    "Bir dişli çiftinde giriş (pinyon) küçük, çıkış dişlisi büyükse çıkış daha yavaş döner. Oran i = n1/n2 = z2/z1 ile bulunur (n: dev/dk, z: diş sayısı). Birimsiz bir orandır; i = 4 demek 4:1 redüksiyon demektir.",
+    "Güç kayıpsızsa P = T·ω sabittir; bu yüzden devir i kat düşerken tork i kat artar. Kayıplı durumda T2 = T1·i·η (η: verim). Motor torku T1 = 9550·P/n formülüyle bulunur (P: kW, n: dev/dk, T: N·m).",
+    "Sayısal örnek: P = 0,75 kW, n1 = 1400 dev/dk motor için T1 = 9550×0,75/1400 ≈ 5,1 N·m. z1 = 18, z2 = 72 olan dişli çiftinde i = 72/18 = 4. Çıkış devri n2 = 1400/4 = 350 dev/dk. η = 0,9 ile T2 = 5,1×4×0,9 ≈ 18,4 N·m.",
+    "Çok kademeli sistemlerde oranlar çarpılır: itop = i1 × i2 × ... Örneğin 4 × 5 = 20. Kayış-kasnak sisteminde i = D2/D1 (çaplar oranı) ile bulunur: D1 = 100 mm, D2 = 200 mm için i = 2."
+   ],
+   "analogy": "Bisikletin küçük ön dişlisi ile büyük arka dişlisi: pedal çok döner ama tekerlek az döner; yokuşta kolay çıkarsınız çünkü hız yerine kuvvet kazanırsınız.",
+   "mnemonic": "İ = GİRİŞ / ÇIKIŞ devri. 'İ' harfi 'İçeri giren' hız ile başlar. Redüksiyon = 'azaltım': devir düşer, tork yükselir (ters orantı: bir kazanırken diğeri kaybeder).",
+   "etymology": "Latince 'reducere' (geri götürmek, azaltmak) sözcüğünden Fransızca 'réduction' yoluyla gelir. Sektörde 'redüktör' devri düşüren dişli kutusu anlamında kullanılır.",
+   "example": "Atölyede 0,75 kW, 1400 dev/dk motorla çalışan bir konveyör bandının tamburunun 70 dev/dk dönmesi isteniyor. Gereken oran i = 1400/70 = 20. Redüktör katalogundan i = 20 seçilir; çıkış torku yaklaşık 5,1×20×0,9 ≈ 92 N·m olur. Inventor'da Design Accelerator ile dişli çiftleri için z1, z2 ve modül girilir ve oran otomatik hesaplanır.",
+   "confusions": [
+    {
+     "term": "Hız oranı (speed ratio)",
+     "diff": "Bazı kaynaklarda n2/n1 olarak tanımlanır ve redüksiyon oranının tersidir (4:1 redüksiyon = 0,25 hız oranı); hangi tanımın kullanıldığına dikkat edin."
+    },
+    {
+     "term": "Verim (η)",
+     "diff": "Verim güç kaybını ifade eder (0-1 arası); redüksiyon oranı ise devir ve tork dönüşümünü belirler."
+    },
+    {
+     "term": "Modül (m)",
+     "diff": "Modül diş boyutunu belirler (mm); redüksiyon oranını diş sayıları belirler."
+    }
+   ],
+   "related": [
+    "Redüktör",
+    "Tork",
+    "Dişli modülü",
+    "Kayış-kasnak"
+   ],
+   "figure": {
+    "caption": "18 dişli pinyon 1400 dev/dk dönerken 72 dişli büyük dişli 350 dev/dk döner; i = 4 olduğundan tork yaklaşık 4 kat artar.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<circle cx=\"110\" cy=\"110\" r=\"30\" stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\"/>\n<circle cx=\"110\" cy=\"110\" r=\"4\" fill=\"#1f2a37\"/>\n<circle cx=\"230\" cy=\"110\" r=\"90\" stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\"/>\n<circle cx=\"230\" cy=\"110\" r=\"4\" fill=\"#1f2a37\"/>\n<path d=\"M 80 60 A 50 50 0 0 1 140 60\" stroke=\"#e8711a\" stroke-width=\"3\" fill=\"none\"/>\n<polygon points=\"140,60 132,54 134,66\" fill=\"#e8711a\"/>\n<path d=\"M 200 5 A 40 40 0 0 0 260 5\" stroke=\"#4a90c2\" stroke-width=\"3\" fill=\"none\" transform=\"translate(0,20)\"/>\n<text x=\"110\" y=\"165\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Pinyon z1 = 18</text>\n<text x=\"110\" y=\"182\" text-anchor=\"middle\" fill=\"#e8711a\">n1 = 1400 dev/dk</text>\n<text x=\"110\" y=\"199\" text-anchor=\"middle\" fill=\"#1f2a37\">T1 = 5,1 N·m</text>\n<text x=\"230\" y=\"115\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Dişli z2 = 72</text>\n<text x=\"230\" y=\"132\" text-anchor=\"middle\" fill=\"#4a90c2\">n2 = 350 dev/dk</text>\n<text x=\"230\" y=\"149\" text-anchor=\"middle\" fill=\"#1f2a37\">T2 ≈ 18,4 N·m (η = 0,9)</text>\n<text x=\"340\" y=\"30\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">i = z2/z1 = 4</text>\n<text x=\"340\" y=\"48\" text-anchor=\"middle\" fill=\"#1f2a37\">Hız ÷4, tork ×4</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">Küçük dişli hızlı, büyük dişli yavaş ama güçlü</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Motor 1500 dev/dk dönüyor, çıkış milinin 60 dev/dk dönmesi gerekiyor. İki kademe 5 oranında redüktör kullanılırsa sonuç ne olur?",
+    "options": [
+     "i = 10, çıkış 150 dev/dk",
+     "i = 25, çıkış 60 dev/dk",
+     "i = 5, çıkış 300 dev/dk",
+     "i = 50, çıkış 30 dev/dk"
+    ],
+    "answer": 1,
+    "why": "Kademe oranları çarpılır: 5 × 5 = 25. Çıkış devri 1500/25 = 60 dev/dk olur. Diğer şıklar oranı toplamak veya yanlış hesaplamaktan çıkar."
+   }
+  },
+  {
+   "id": "kece-simering",
+   "term": "Keçe (simering)",
+   "en": "Radial shaft seal / oil seal (lip seal)",
+   "category": "Makine elemanları",
+   "short": "Keçe (simering), dönen milin gövdeden çıktığı yerde yağı içeride, tozu ve suyu dışarıda tutan, kauçuk dudaklı radyal sızdırmazlık elemanıdır.",
+   "explanation": [
+    "Simering; metal bir gövde, kauçuk (NBR, FKM vb.) bir dudak ve dudağı mile bastıran bir yaydan oluşur. Dudağın iç çapı milden biraz küçük yapılır (yaklaşık 1 mm mertebesinde girişim), takılınca dudak mile yaylanarak yapışır ve temas çizgisi oluşturur.",
+    "Dönme sırasında dudak ile mil arasında yaklaşık 1 µm mertebesinde bir yağ filmi oluşur. Keçe bu film sayesinde hem sızdırmaz kalır hem de kuru sürtünmeyle yanmaz. Bu yüzden keçe kuru çalıştırılmaz; ilk dönüşte dudağın yağlanması gerekir.",
+    "Mil yüzeyi sertleştirilmiş ve taşlanmış olmalıdır: genelde 45-60 HRC sertlik, Ra yaklaşık 0,2-0,8 µm pürüzlülük, mil toleransı h11, gövde yuvası H8 (DIN 3760 / ISO 6194). Standart keçeler yaklaşık 0,5 bar basınca kadar kullanılır; daha yüksek basınçta dudak ezilir, basınca dayanıklı tip gerekir.",
+    "Çevre hızı: v = π·d·n / 60000 (d mm, n dev/dk, v m/s). Örnek: d = 50 mm, n = 1500 dev/dk için v = π·50·1500/60000 ≈ 3,93 m/s. Bu değer NBR için uygun aralıktadır; çevre hızı arttıkça ısınma artar ve malzeme (örn. FKM) seçimi önem kazanır."
+   ],
+   "analogy": "Musluktaki contanın dönen versiyonu: ıslak bir parmağınızı dönen bir çubuğa hafifçe bastırdığınızı düşünün; ince bir su filmi sayesinde hem sızdırmaz hem de yanmaz.",
+   "mnemonic": "Simering = 'Sim' + 'ring': mili SIMsıkı saran halka. Keçe de 'keçi gibi inatçı': yağı bırakmaz.",
+   "etymology": "Simmerring, Freudenberg firmasının marka adından (Simmer soyadı + Ring) gelir ve jenerik isim olmuştur. Türkçedeki 'keçe' sözü eski dönemde yağ tutmak için kullanılan keçe (felt) halkalardan kalmadır; teknik adı radyal mil keçesidir.",
+   "example": "Bir dişli kutusunda 50 mm'lik giriş miline 50x72x8 (d x D x genişlik, mm) ölçülü keçe takılır. Yuva 72H8, mil 50h11 taşlanmış yüzeydir. Inventor'da mil üzerine keçe oturma yüzeyi için kenara 15-30° pah ve keskin köşesiz geçiş çizilir; aksi halde montajda dudak kesilir.",
+   "confusions": [
+    {
+     "term": "O-ring",
+     "diff": "O-ring çoğunlukla statik veya yavaş hareketli yerlerde, kesiti daire bir halkadır; keçe ise hızlı dönen milde dudakla sızdırmazlık yapar."
+    },
+    {
+     "term": "Salmastra (gland packing)",
+     "diff": "Salmastra ip/örgü dolgudur ve baskı flanşıyla sıkılır, ayarlanabilir ve bir miktar sızdırır; keçe ayarsız ve hazır parçadır."
+    },
+    {
+     "term": "Mekanik salmastra (mechanical seal)",
+     "diff": "Mekanik salmastra iki yüzeyin eksenel temasıyla yüksek basınç ve hızda çalışır; keçe radyal ve düşük basınçlıdır."
+    }
+   ],
+   "related": [
+    "Rulman",
+    "Mil",
+    "Pah",
+    "Toleranslar",
+    "O-ring"
+   ],
+   "figure": {
+    "caption": "Simering kesiti: metal gövde yuvaya pres geçer, yayla bastırılan kauçuk dudak mile temas eder.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<rect x=\"20\" y=\"95\" width=\"360\" height=\"50\" fill=\"#dbe6f0\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"30\" y=\"125\" fill=\"#1f2a37\">MİL (dönen)</text>\n<rect x=\"150\" y=\"20\" width=\"60\" height=\"75\" fill=\"#eef1f4\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"150\" y=\"145\" width=\"60\" height=\"75\" fill=\"#eef1f4\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"158\" y=\"15\" fill=\"#1f2a37\">Gövde (yuva)</text>\n<rect x=\"160\" y=\"52\" width=\"40\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<polygon points=\"170,82 200,82 190,95 176,95\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<circle cx=\"183\" cy=\"86\" r=\"3.5\" fill=\"#1f2a37\"/>\n<rect x=\"160\" y=\"158\" width=\"40\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<polygon points=\"170,158 200,158 190,145 176,145\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<circle cx=\"183\" cy=\"154\" r=\"3.5\" fill=\"#1f2a37\"/>\n<line x1=\"215\" y1=\"86\" x2=\"280\" y2=\"50\" stroke=\"#1f2a37\"/>\n<text x=\"282\" y=\"48\" fill=\"#1f2a37\">Dudak (mile temas)</text>\n<line x1=\"186\" y1=\"154\" x2=\"280\" y2=\"190\" stroke=\"#1f2a37\"/>\n<text x=\"282\" y=\"194\" fill=\"#1f2a37\">Yay (dudağı bastırır)</text>\n<line x1=\"205\" y1=\"67\" x2=\"280\" y2=\"75\" stroke=\"#1f2a37\"/>\n<text x=\"282\" y=\"79\" fill=\"#1f2a37\">Kauçuk + metal gövde</text>\n<line x1=\"120\" y1=\"40\" x2=\"150\" y2=\"60\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"20\" y=\"38\" fill=\"#e8711a\">Yağ tarafı</text>\n<text x=\"20\" y=\"215\" fill=\"#1f2a37\">Dış taraf (toz, su)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Çapı 80 mm olan bir mil 750 dev/dk ile dönüyor. Keçe dudağındaki çevre hızı yaklaşık kaç m/s'dir?",
+    "options": [
+     "0,63 m/s",
+     "3,14 m/s",
+     "6,28 m/s",
+     "18,8 m/s"
+    ],
+    "answer": 1,
+    "why": "v = π·d·n/60000 = π·80·750/60000 ≈ 3,14 m/s. Diğer şıklar birim veya bölen hatasından çıkar."
+   }
+  },
+  {
+   "id": "yorulma-dayanimi",
+   "term": "Yorulma dayanımı",
+   "en": "Fatigue strength",
+   "category": "Mukavemet ve analiz",
+   "short": "Yorulma dayanımı, malzemenin tekrarlı (değişken) yükler altında kırılmadan belirli sayıda çevrim taşıyabildiği gerilme genliğidir; çelikte 10⁶-10⁷ çevrimde sonsuz ömür sağlayan sınıra yorulma sınırı denir.",
+   "explanation": [
+    "Bir parça statik akma sınırının çok altındaki gerilmelerde bile, yük tekrar tekrar uygulanınca kırılabilir. Önce yüzeyde (çentik, çizik, kaynak dibinde) mikro çatlak doğar, her çevrimde biraz ilerler ve kalan kesit yükü taşıyamayınca ani kırılma olur.",
+    "S-N (Wöhler) eğrisi gerilme genliğini (σa, MPa) çevrim sayısına (N) karşı gösterir. Çelikte yaklaşık 10⁶-10⁷ çevrimden sonra eğri yataylaşır; bu seviye yorulma sınırı Se'dir. Alüminyumda belirgin bir sınır yoktur, ömür belirli bir N için (örn. 5·10⁸) verilir.",
+    "Pratik tahmin: Su ≤ 1400 MPa çeliklerde döner eğilme için numune sınırı Se' ≈ 0,5·Su alınır. Gerçek parça için Marin faktörleri uygulanır: Se = ka·kb·kc·kd·ke·Se' (yüzey, boyut, yükleme, sıcaklık, güvenilirlik).",
+    "Sayısal örnek: Su = 600 MPa, işlenmiş (tornalanmış) yüzey, d = 30 mm mil. Se' = 300 MPa; ka = 4,51·600^-0,265 ≈ 0,83; kb = 1,24·30^-0,107 ≈ 0,86; Se ≈ 300·0,83·0,86 ≈ 214 MPa. Yani statik dayanım 600 MPa olsa da bu mil sürekli tam değişken eğilmede yaklaşık 214 MPa genlikte güvenli kalır."
+   ],
+   "analogy": "Bir tel parçasını ileri geri bükmek: tek bükmede kopmaz, ama aynı yeri 20-30 kez bükünce yorulup kopar. Yorulma dayanımı, 'kaç kez ve ne kadar bükersen kopmaz' sınırıdır.",
+   "mnemonic": "Yorulma = 'yorgun işçi': tek ağır yükü kaldırır ama günde milyon kez hafif yük taşıyınca yıpranır. Sınır Se = 'Sonsuza Evet'.",
+   "etymology": "İngilizce 'fatigue', Latince 'fatigare' (yormak) kökündendir. S-N eğrisine Alman mühendis August Wöhler'in demiryolu aks kırılmaları üzerine 19. yüzyıldaki deneyleri nedeniyle Wöhler eğrisi de denir.",
+   "example": "Inventor'da 30 mm çaplı, Su = 600 MPa çelik mil omuzu için Se ≈ 214 MPa hesaplandı. Omuzdaki gerilme yığılması ve eğilme sonucu genlik 160 MPa çıkıyor; güvenlik katsayısı n = 214/160 ≈ 1,34. Omuz yarıçapını büyütmek (örn. r = 1 mm yerine 3 mm) yığılmayı azaltıp bu katsayıyı yükseltir.",
+   "confusions": [
+    {
+     "term": "Çekme/akma dayanımı",
+     "diff": "Bunlar tek yönlü statik yükte kırılma veya kalıcı şekil değişimi sınırıdır; yorulma dayanımı tekrarlı yükte ve çok daha düşüktür (çelikte yaklaşık yarısı)."
+    },
+    {
+     "term": "Yorulma ömrü (N)",
+     "diff": "Ömür, belirli bir gerilmede kaç çevrimde kırıldığıdır; dayanım ise belirli bir ömür için taşınabilen gerilmedir."
+    },
+    {
+     "term": "Gerilme yığılması (Kt)",
+     "diff": "Kt çentik dibinde gerilmenin kaç kat arttığını gösterir; yorulma dayanımını düşüren etkenlerden biridir ama malzeme özelliği değildir."
+    }
+   ],
+   "related": [
+    "S-N (Wöhler) eğrisi",
+    "Gerilme yığılması",
+    "Goodman diyagramı",
+    "Güvenlik katsayısı"
+   ],
+   "figure": {
+    "caption": "S-N eğrisi: gerilme genliği düştükçe ömür artar; çelikte yaklaşık 10⁶-10⁷ çevrimden sonra eğri Se seviyesinde yataylaşır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<line x1=\"40\" y1=\"200\" x2=\"40\" y2=\"25\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"40\" y1=\"200\" x2=\"380\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"6\" y=\"20\" fill=\"#1f2a37\">σa (MPa)</text>\n<text x=\"290\" y=\"222\" fill=\"#1f2a37\">Çevrim sayısı N (log)</text>\n<path d=\"M40 45 L120 60 L230 130 L290 150 L380 150\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<line x1=\"230\" y1=\"150\" x2=\"380\" y2=\"150\" stroke=\"#e8711a\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<text x=\"250\" y=\"142\" fill=\"#e8711a\">Se (yorulma sınırı)</text>\n<line x1=\"40\" y1=\"50\" x2=\"380\" y2=\"50\" stroke=\"#1f2a37\" stroke-dasharray=\"2 4\"/>\n<text x=\"250\" y=\"43\" fill=\"#1f2a37\">Su (çekme dayanımı)</text>\n<line x1=\"120\" y1=\"200\" x2=\"120\" y2=\"60\" stroke=\"#1f2a37\" stroke-dasharray=\"2 3\"/>\n<text x=\"95\" y=\"215\" fill=\"#1f2a37\">10³</text>\n<line x1=\"290\" y1=\"200\" x2=\"290\" y2=\"150\" stroke=\"#1f2a37\" stroke-dasharray=\"2 3\"/>\n<text x=\"270\" y=\"215\" fill=\"#1f2a37\">10⁶–10⁷</text>\n<text x=\"130\" y=\"100\" fill=\"#4a90c2\">Sonlu ömür</text>\n<text x=\"300\" y=\"175\" fill=\"#1f2a37\">Sonsuz ömür</text>\n<text x=\"300\" y=\"188\" fill=\"#1f2a37\">(çelik)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Düzeltilmiş yorulma sınırı Se = 200 MPa olan bir milde tam değişken eğilme gerilme genliği 160 MPa'dır. Yorulma güvenlik katsayısı ve sonuç nedir?",
+    "options": [
+     "n = 0,8; sonlu ömür, tasarım yetersiz",
+     "n = 1,25; sonsuz ömür beklenir",
+     "n = 1,25; mil birkaç bin çevrimde kırılır",
+     "n = 3,6; ancak akma nedeniyle kırılır"
+    ],
+    "answer": 1,
+    "why": "n = Se/σa = 200/160 = 1,25 > 1 olduğundan genlik yorulma sınırının altındadır ve sonsuz ömür beklenir. 0,8 değeri oranın ters alınmasıdır."
+   }
+  }
+ ]
+}
