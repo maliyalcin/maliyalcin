@@ -1,0 +1,323 @@
+{
+ "date": "2026-12-14",
+ "generated_at": "2026-12-13T22:39:16+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "gd-t",
+   "term": "GD&T",
+   "en": "Geometric Dimensioning and Tolerancing",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "GD&T, parçanın şekil, yönelim ve konum toleranslarını datum (referans) sistemine bağlı sembollerle tanımlayan, çizimde işlevi ölçülebilir kılan dil sistemidir.",
+   "explanation": [
+    "Artı/eksi toleransı yalnızca boyuta sınır koyar; deliğin tam yerini ya da yüzeyin düzlüğünü söylemez. GD&T bunu özellik kontrol çerçevesi (FCF) ile çözer: soldan sağa karakteristik sembolü, tolerans bölgesi değeri (gerekirse ⌀ ve M/L değiştirici) ve datum harfleri (A, B, C) yazılır. Standartlar ASME Y14.5 ve ISO 1101'dir (ISO GPS ailesi).",
+    "Beş ana grup vardır: biçim (düzlük, doğrusallık, daireselik, silindiriklik), profil (çizgi profili, yüzey profili), yönelim (diklik, paralellik, eğim), konum (konum; ISO'da ayrıca eş eksenlilik ve simetri) ve salgı (dairesel salgı, toplam salgı). Biçim toleransları datum istemez; yönelim, konum ve salgı datum ister, profil ise her iki şekilde kullanılabilir. Datum sırası önemlidir: A birincil (parçayı oturtur), B ikincil, C üçüncül.",
+    "MMC (maksimum malzeme koşulu, M) değiştiricisinde delik MMC boyutundan büyüdükçe konum toleransına bonus eklenir. Örnek: delik ⌀10,0–10,2 mm, MMC = ⌀10,0 mm, konum toleransı ⌀0,2 mm (M). Gerçek delik ⌀10,15 mm ise bonus 10,15 − 10,0 = 0,15 mm, izin verilen toplam konum bölgesi 0,2 + 0,15 = ⌀0,35 mm olur.",
+    "Çıplak düzlük örneği: 0,05 mm düzlük, yüzeyin birbirinden 0,05 mm uzaklıktaki iki paralel düzlem arasında kalması demektir. Bu değer yüzeyin kalınlık toleransının içinde olmak zorundadır."
+   ],
+   "analogy": "Pafta mantığı: artı/eksi tolerans 'şu sokak yaklaşık 10 metre' demektir; GD&T ise 'kapı, A caddesi ile B sokağının kesiştiği noktadan en fazla 2 metre sapabilir' diye adres tarif eder.",
+   "mnemonic": "G-D-T: 'Gerçek Datuma Tabi' - her geometrik tolerans bir referansa (datum) bağlanır; datumsuz konum tolerans bölgesi havada kalır.",
+   "etymology": "İngilizce Geometric Dimensioning and Tolerancing, 'geometrik ölçülendirme ve toleranslandırma'. Kökleri İkinci Dünya Savaşı sonrası ABD askeri çizim standartlarına, 1966'da ANSI Y14.5'e uzanır; ISO tarafında karşılığı ISO 1101'dir.",
+   "example": "Inventor'da flanş çiziminde 4 adet ⌀10,0 +0,2/0 mm delik için konum toleransı ⌀0,2 M | A | B yazılır. Kontrol raporunda ölçülen delik ⌀10,12 mm ise izin verilen konum bölgesi ⌀0,32 mm olur; delik merkezi teorik konumdan 0,15 mm kaymışsa (yarıçap 0,16 mm içinde) parça kabul edilir.",
+   "confusions": [
+    {
+     "term": "Artı/eksi tolerans",
+     "diff": "Yalnızca boyutu sınırlar; GD&T şekil, yönelim ve konumu datuma bağlı bölgeyle sınırlar."
+    },
+    {
+     "term": "Geçme toleransı (ISO 286, H7/g6)",
+     "diff": "İki parçanın boyut geçmesini tanımlar; GD&T geometri ve konum sapmasını tanımlar."
+    },
+    {
+     "term": "Yüzey pürüzlülüğü (Ra)",
+     "diff": "Ra mikro ölçekli yüzey dokusudur; düzlük, silindiriklik makro biçimdir."
+    }
+   ],
+   "related": [
+    "Datum",
+    "MMC / LMC",
+    "Konum toleransı",
+    "ISO 1101"
+   ],
+   "figure": {
+    "caption": "Konum toleransı için özellik kontrol çerçevesi ve ⌀0,2 mm'lik tolerans bölgesi.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"200\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">Özellik kontrol çerçevesi (FCF)</text>\n<g stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\">\n<rect x=\"30\" y=\"35\" width=\"40\" height=\"36\"/><rect x=\"70\" y=\"35\" width=\"110\" height=\"36\"/><rect x=\"180\" y=\"35\" width=\"35\" height=\"36\"/><rect x=\"215\" y=\"35\" width=\"35\" height=\"36\"/><rect x=\"250\" y=\"35\" width=\"35\" height=\"36\"/>\n<circle cx=\"50\" cy=\"53\" r=\"9\"/><line x1=\"50\" y1=\"40\" x2=\"50\" y2=\"66\"/><line x1=\"37\" y1=\"53\" x2=\"63\" y2=\"53\"/>\n<circle cx=\"168\" cy=\"53\" r=\"9\" stroke=\"#e8711a\"/>\n</g>\n<g fill=\"#1f2a37\" text-anchor=\"middle\" font-size=\"14\">\n<text x=\"125\" y=\"58\">&#8960;0,2</text><text x=\"168\" y=\"58\" fill=\"#e8711a\" font-size=\"12\" font-weight=\"bold\">M</text>\n<text x=\"197\" y=\"58\">A</text><text x=\"232\" y=\"58\">B</text><text x=\"267\" y=\"58\">C</text></g>\n<g font-size=\"11\" fill=\"#1f2a37\" text-anchor=\"middle\">\n<text x=\"50\" y=\"86\">Konum</text><text x=\"125\" y=\"86\">Tolerans bölgesi</text><text x=\"168\" y=\"86\" fill=\"#e8711a\">MMC</text><text x=\"232\" y=\"86\">Datum sırası</text></g>\n<text x=\"30\" y=\"125\" font-size=\"12\" fill=\"#1f2a37\" font-weight=\"bold\">Tolerans bölgesi: delik ekseni bu dairenin içinde kalmalı</text>\n<circle cx=\"110\" cy=\"185\" r=\"38\" fill=\"#e8f1f8\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n<line x1=\"60\" y1=\"185\" x2=\"160\" y2=\"185\" stroke=\"#1f2a37\" stroke-width=\"1\"/><line x1=\"110\" y1=\"135\" x2=\"110\" y2=\"235\" stroke=\"#1f2a37\" stroke-width=\"1\"/>\n<circle cx=\"122\" cy=\"176\" r=\"4\" fill=\"#e8711a\"/>\n<text x=\"110\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2a37\">teorik tam konum (+)</text>\n<text x=\"160\" y=\"150\" font-size=\"11\" fill=\"#4a90c2\">&#8960;0,2</text>\n<text x=\"215\" y=\"160\" font-size=\"11\" fill=\"#1f2a37\">Turuncu nokta: gerçek eksen</text>\n<text x=\"215\" y=\"178\" font-size=\"11\" fill=\"#1f2a37\">Daire içinde = kabul</text>\n<text x=\"215\" y=\"200\" font-size=\"11\" fill=\"#e8711a\">MMC: delik büyüdükçe</text>\n<text x=\"215\" y=\"215\" font-size=\"11\" fill=\"#e8711a\">bölge büyür (bonus)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Delik ⌀10,0–10,2 mm; konum toleransı ⌀0,2 mm (M, MMC). Ölçülen gerçek delik çapı ⌀10,12 mm. Eksen için izin verilen konum tolerans bölgesi çapı kaç mm'dir?",
+    "options": [
+     "⌀0,12 mm",
+     "⌀0,20 mm",
+     "⌀0,32 mm",
+     "⌀10,32 mm"
+    ],
+    "answer": 2,
+    "why": "Bonus = gerçek çap − MMC çapı = 10,12 − 10,0 = 0,12 mm. Toplam bölge = 0,20 + 0,12 = ⌀0,32 mm."
+   }
+  },
+  {
+   "id": "topoloji-optimizasyonu",
+   "term": "Topoloji optimizasyonu",
+   "en": "Topology optimization",
+   "category": "CAD/CAM/CAE",
+   "short": "Topoloji optimizasyonu, verilen tasarım hacmi, yükler ve mesnetler için rijitliği en yüksek (ya da kütleyi en düşük) malzeme dağılımını bilgisayarla bulan yöntemdir.",
+   "explanation": [
+    "Tasarım hacmi sonlu elemanlara bölünür; her elemana 0 ile 1 arasında bir yoğunluk değişkeni (ρ) atanır. Yöntem, hedef hacim oranına (örneğin %40) ulaşırken esnekliği (uyum, compliance) en aza indirmeye çalışır; yani yük altında şekil değiştirmeyi en küçük yapar.",
+    "En yaygın yaklaşım SIMP'dir: E = E_min + ρ^p (E0 − E_min), genelde p = 3. Ara yoğunluklar cezalandırılır; ρ = 0,5 ise rijitlik yalnızca 0,5³ = 0,125 (%12,5) olur ama kütle %50 sayılır. Böylece algoritma elemanları 0 (boş) ya da 1 (dolu) olmaya iter.",
+    "Sayısal örnek: 100 × 60 × 20 mm çelik blok, 120 000 mm³ = 1,2·10⁻⁴ m³; ρ = 7850 kg/m³ ile kütle 0,942 kg. %40 hacim hedefiyle kütle 0,942 × 0,40 ≈ 0,377 kg olur; yaklaşık 0,565 kg hafifleme sağlanır.",
+    "Sonuç genellikle kaba, organik bir şekildir; üretilebilirlik için yorumlanıp yeniden modellenmesi gerekir. Talaşlı imalat, döküm ya da eklemeli imalat kısıtları (çekme yönü, minimum et kalınlığı) tanımlanabilir."
+   ],
+   "analogy": "Kar küreyerek patika açmak gibi: yük ile mesnet arasındaki karı sadece yürünen yoldan temizlersin; kullanılmayan yerde kar (malzeme) kalmaz ama yol işlevini korur.",
+   "mnemonic": "TOPOloji = 'topu nereye atacağını' bul: malzemeyi gereken yere 'topla', gereksiz yerden at. Topoloji yerleşim, boyut değil.",
+   "etymology": "Yunanca topos (yer) + logos (bilim): yer bilimi; matematikte bağlantı yapısını inceler. Optimization Latince optimus (en iyi). Çağdaş yöntem Bendsøe ve Kikuchi'nin 1988 çalışmasıyla yaygınlaştı.",
+   "example": "Inventor'da Şekil Oluşturucu (Shape Generator) ile 100 × 60 × 20 mm çelik braket tasarım hacmi, 2 adet M8 delik mesnedi ve 1,5 kN düşey yük ile çalıştırılır; hacim hedefi %40 verilir. Çıkan şekil 0,942 kg yerine yaklaşık 0,377 kg olur, ardından CAD'de düzgün yüzeylerle yeniden modellenir.",
+   "confusions": [
+    {
+     "term": "Boyut optimizasyonu",
+     "diff": "Var olan şekilde kalınlık ya da çap gibi ölçüleri değiştirir; topoloji malzemenin nerede olacağına karar verir."
+    },
+    {
+     "term": "Şekil optimizasyonu",
+     "diff": "Sınır konturunu iyileştirir (örneğin fileto yarıçapı); delik açma ya da kaldırma ile topolojiyi değiştirmez."
+    },
+    {
+     "term": "Generative design",
+     "diff": "Birçok alternatif ve imalat kısıtlı çözüm üretir; topoloji optimizasyonu bunun çekirdeğindeki tek bir malzeme dağılımı hesabıdır."
+    }
+   ],
+   "related": [
+    "Sonlu elemanlar analizi",
+    "SIMP",
+    "Eklemeli imalat",
+    "Generative design"
+   ],
+   "figure": {
+    "caption": "Solda dolu tasarım hacmi, sağda aynı yük yolunu taşıyan, %40 malzemeli sonuç.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"ok\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"100\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">ÖNCE: tasarım hacmi</text>\n<text x=\"300\" y=\"20\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">SONRA: %40 malzeme</text>\n<rect x=\"30\" y=\"50\" width=\"140\" height=\"100\" fill=\"#cfe2f1\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"30\" y1=\"50\" x2=\"30\" y2=\"150\" stroke=\"#1f2a37\" stroke-width=\"6\"/>\n<line x1=\"170\" y1=\"150\" x2=\"170\" y2=\"190\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#ok)\"/>\n<text x=\"30\" y=\"170\" fill=\"#1f2a37\" font-size=\"11\">Sabit mesnet</text>\n<text x=\"100\" y=\"205\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">Dolu blok: 0,942 kg</text>\n<line x1=\"230\" y1=\"50\" x2=\"230\" y2=\"150\" stroke=\"#1f2a37\" stroke-width=\"6\"/>\n<g stroke=\"#4a90c2\" stroke-width=\"9\" stroke-linecap=\"round\" fill=\"none\">\n<line x1=\"234\" y1=\"56\" x2=\"370\" y2=\"56\"/><line x1=\"234\" y1=\"144\" x2=\"370\" y2=\"144\"/>\n</g>\n<g stroke=\"#4a90c2\" stroke-width=\"6\" stroke-linecap=\"round\" fill=\"none\">\n<line x1=\"236\" y1=\"144\" x2=\"300\" y2=\"56\"/><line x1=\"300\" y1=\"56\" x2=\"366\" y2=\"144\"/>\n</g>\n<line x1=\"370\" y1=\"150\" x2=\"370\" y2=\"190\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#ok)\"/>\n<text x=\"375\" y=\"175\" fill=\"#e8711a\" font-size=\"11\">F</text>\n<text x=\"175\" y=\"175\" fill=\"#e8711a\" font-size=\"11\">F</text>\n<text x=\"300\" y=\"205\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">Yük yolu kalır: 0,377 kg</text>\n<text x=\"200\" y=\"230\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">Gerilmesiz bölgelerden malzeme çekilir</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "SIMP yönteminde p = 3 ve ara yoğunluk ρ = 0,5 olan bir elemanın rijitliği tam malzemeye göre ne kadardır?",
+    "options": [
+     "%50",
+     "%12,5",
+     "%25",
+     "%150"
+    ],
+    "answer": 1,
+    "why": "Rijitlik oranı ρ^p = 0,5³ = 0,125, yani %12,5. Kütle ise %50 sayıldığı için ara yoğunluk 'verimsiz' kalır ve 0/1'e itilir."
+   }
+  },
+  {
+   "id": "plazma-kesim",
+   "term": "Plazma kesim",
+   "en": "Plasma arc cutting",
+   "category": "İmalat teknikleri",
+   "short": "Plazma kesim, elektrik arkıyla iyonlaşmış ve yüksek hızla meme dışına üflenen gazın metali eriterek ve üfleyerek kestiği, yalnızca iletken malzemelerde çalışan termal kesme yöntemidir.",
+   "explanation": [
+    "Sıkıştırılmış gaz (hava, azot, oksijen veya argon-hidrojen) küçük bir memeden geçirilir. Elektrot ile iş parçası arasında kurulan ark gazı iyonlaştırır; gaz plazma hâline gelir. Meme deliği dar olduğu için jet çok sıcak (yaklaşık 20.000 °C mertebesinde) ve hızlı çıkar, metali eritir ve eriyiği kerfin altına doğru üfler.",
+    "Ark iş parçasına atladığı için (transfer ark) malzemenin elektriği iletmesi şarttır: çelik, paslanmaz, alüminyum, bakır kesilir; ahşap, plastik, cam kesilmez. Kesim kalitesini akım (A), kesme hızı (mm/dk), meme–sac mesafesi ve gaz türü belirler. Oksi-yakıt yalnızca karbon çeliğini, lazer ise ince saçı daha hassas keser; plazma orta kalınlıkta (yaklaşık 3-50 mm) hız ve esneklik sağlar.",
+    "Kesilen yerde kerf (ark ve jetin açtığı boşluk, tipik 1,5-3 mm) kalır ve kesit hafif konik olur (yaklaşık 2-5°). Altta sertleşmiş cüruf (dross) oluşursa taşlama gerekir; ısıdan etkilenen bölge (ITAB) de vardır.",
+    "Sayısal örnek: 500 x 300 mm dikdörtgen parçanın çevresi 2 x (500 + 300) = 1600 mm'dir. 10 mm sacda 1 m/dk (1000 mm/dk) hızla kesim süresi 1600 / 1000 = 1,6 dk olur. Kerf 2 mm ise takım yolu parça ölçüsüne göre kenardan 1 mm içeri/dışarı ötelenir."
+   ],
+   "analogy": "Çok ince, sıcak bir su jetiyle karlı buzu eritip içinden geçmek gibi: jet hem eritir hem de erimiş malzemeyi önüne katıp aşağı atar.",
+   "mnemonic": "PLAZMA = 'ark + gaz': Plazma 'Zımba gibi' deler ama ark kurmak için iletken ister; plastik ya da ahşapta ark kurulamaz.",
+   "etymology": "Plasma, Yunanca 'plasma' (biçimlendirilmiş şey) kelimesinden gelir; fizikte 1928'de Irving Langmuir iyonize gaza bu adı verdi. Gaz, madde hâllerinin dördüncüsü sayıldığı için sektörde 'plazma' denir.",
+   "example": "AutoCAD'de 10 mm S235 sacdan 100 x 100 mm braket çizersiniz, DXF'i CNC plazmaya verirsiniz. Kerf 2 mm olduğundan CAM yazılımı dış kontur için torç yolunu 1 mm dışarı öteler; 20 mm'lik deliği ise sac kalınlığından küçük olmayacak şekilde (en az 10 mm) çizin ve delik konik çıkacağı için gerekirse sonradan raybalayın.",
+   "confusions": [
+    {
+     "term": "Oksi-yakıt (oksijenle) kesim",
+     "diff": "Oksi-yakıt metali yanma (oksidasyon) reaksiyonuyla keser ve yalnızca karbon çeliğinde çalışır; plazma ise ark ile eritir ve her iletken metale uygulanır."
+    },
+    {
+     "term": "Lazer kesim",
+     "diff": "Lazer odaklanmış ışıkla çok dar kerf ve yüksek hassasiyet verir (ince sac); plazma daha kalın sacı daha ucuz ama daha kaba keser."
+    },
+    {
+     "term": "Su jeti kesim",
+     "diff": "Su jeti aşındırıcıyla soğuk keser, ısıl etki yoktur ve iletken olmayan malzemeleri de keser; plazma ısıl bir yöntemdir ve yalnızca iletkenleri keser."
+    }
+   ],
+   "related": [
+    "Kerf",
+    "Cüruf (dross)",
+    "Isıdan etkilenen bölge (ITAB)",
+    "CNC kesim tezgâhı"
+   ],
+   "figure": {
+    "caption": "Plazma torcu: gaz memeden geçip iyonlaşır, jet metali eritir; kesit konik kerf ve altta cüruf bırakır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f2a37\"/></marker></defs>\n<polygon points=\"40,170 178,170 186,194 40,194\" fill=\"#cfd8e3\" stroke=\"#1f2a37\"/>\n<polygon points=\"222,170 360,170 360,194 214,194\" fill=\"#cfd8e3\" stroke=\"#1f2a37\"/>\n<rect x=\"185\" y=\"50\" width=\"30\" height=\"70\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<polygon points=\"190,120 210,120 204,140 196,140\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<polygon points=\"197,140 203,140 209,194 191,194\" fill=\"#e8711a\" opacity=\"0.85\"/>\n<circle cx=\"192\" cy=\"204\" r=\"3\" fill=\"#1f2a37\"/><circle cx=\"205\" cy=\"210\" r=\"3\" fill=\"#1f2a37\"/><circle cx=\"212\" cy=\"201\" r=\"2\" fill=\"#1f2a37\"/>\n<line x1=\"70\" y1=\"85\" x2=\"183\" y2=\"85\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"20\" y=\"75\" font-size=\"12\" fill=\"#1f2a37\">Gaz (hava / N2)</text>\n<text x=\"222\" y=\"40\" font-size=\"12\" fill=\"#1f2a37\">Elektrot + nozul (meme)</text>\n<line x1=\"218\" y1=\"45\" x2=\"212\" y2=\"60\" stroke=\"#1f2a37\"/>\n<text x=\"228\" y=\"130\" font-size=\"12\" fill=\"#e8711a\">Plazma jeti</text>\n<line x1=\"226\" y1=\"126\" x2=\"206\" y2=\"150\" stroke=\"#e8711a\"/>\n<text x=\"230\" y=\"163\" font-size=\"12\" fill=\"#1f2a37\">kerf (~2 mm)</text>\n<line x1=\"228\" y1=\"166\" x2=\"214\" y2=\"170\" stroke=\"#1f2a37\"/>\n<text x=\"225\" y=\"218\" font-size=\"12\" fill=\"#1f2a37\">cüruf (dross)</text>\n<text x=\"60\" y=\"186\" font-size=\"12\" fill=\"#1f2a37\">Sac levha</text>\n<line x1=\"360\" y1=\"182\" x2=\"385\" y2=\"182\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"318\" y=\"215\" font-size=\"11\" fill=\"#1f2a37\">kutup kelepçesi</text>\n<text x=\"40\" y=\"228\" font-size=\"11\" fill=\"#4a90c2\">Kesit: kerf üstte geniş, altta dar (konik)</text></svg>"
+   },
+   "quiz": {
+    "q": "8 mm sacdan tam 100 x 100 mm kare parça kesilecek; kerf 2 mm. Parçanın DIŞ konturunda torç merkez yolu kare olarak kaç mm kenarlı olmalıdır?",
+    "options": [
+     "98 mm",
+     "100 mm",
+     "102 mm",
+     "104 mm"
+    ],
+    "answer": 2,
+    "why": "Kerfin yarısı (1 mm) torç merkezinin dışına düşer; parça 100 mm kalsın diye merkez yolu her kenardan 1 mm dışarıda olmalı: 100 + 2 x 1 = 102 mm. 98 mm iç kontur (delik) mantığıdır."
+   }
+  },
+  {
+   "id": "rijitlik",
+   "term": "Rijitlik",
+   "en": "Stiffness",
+   "category": "Mukavemet ve analiz",
+   "short": "Rijitlik, bir parçayı birim miktar şekil değiştirmek (uzatmak, eğmek, burmak) için gereken kuvvettir; k = F / δ ve birimi N/mm'dir.",
+   "explanation": [
+    "Rijitlik, parçanın yük altında ne kadar az şekil değiştirdiğini anlatır. Doğrusal elastik bölgede k = F / δ (N/mm) yazılır. Burulmada karşılığı k_t = T / θ (N·mm/rad) olur. Rijitlik yalnızca malzemeye değil, geometriye ve mesnete de bağlıdır.",
+    "Eksenel yükte k = E·A / L. Ucundan yüklü ankastre (konsol) kirişte eğilme rijitliği k = 3·E·I / L³ olur; burada E elastisite modülü (çelik için yaklaşık 210.000 N/mm² = 210 GPa), I atalet momenti (dikdörtgen kesit için b·h³/12), L boydur. Boy ikiye katlanırsa k 8 kat azalır; yükseklik h iki katına çıkarsa I 8 kat artar, dolayısıyla k 8 kat artar.",
+    "Sayısal örnek: 20 x 20 mm çelik konsol, L = 200 mm. I = 20·20³/12 ≈ 13.333 mm⁴. k = 3 x 210.000 x 13.333 / 200³ ≈ 1050 N/mm. Uca 500 N gelirse δ = 500 / 1050 ≈ 0,48 mm. Aynı kesit alüminyumdan (E ≈ 70.000 N/mm²) yapılırsa k ≈ 350 N/mm olur: üçte biri.",
+    "Mukavemet 'kırılır mı?' sorusunu, rijitlik 'ne kadar sehim yapar?' sorusunu cevaplar. Takım tezgâhı, mil, ray ve hassas bağlantılarda genelde mukavemetten çok rijitlik belirleyicidir."
+   ],
+   "analogy": "Yay ile tahta kalas farkı gibi: ikisi de kırılmayabilir ama üzerine bastığınızda yay çok çöker (düşük rijitlik), kalas neredeyse çökmez (yüksek rijitlik).",
+   "mnemonic": "RİJİT = 'Rıjıt gibi duran' = oynamayan. Kalın, kısa, kaburgalı = rijit; 'İnce ve uzun = esner'.",
+   "etymology": "Latince 'rigidus' (sert, katı, bükülmez) kökünden, Fransızca 'rigidité' yoluyla Türkçeye geçmiştir. İngilizcede 'stiffness' kullanılır; 'rigidity' çoğunlukla kayma/burulma bağlamında geçer.",
+   "example": "Inventor'da 4 mm sacdan bir motor taşıyıcı konsol tasarladınız; motor 500 N, sehim 0,5 mm'yi geçmemeli. k = 500 / 0,5 = 1000 N/mm gerekir. Sac kalınlığını 4 mm'den 8 mm'ye çıkarmak (kesit I'yı 8 kat artırır) veya boyu kısaltmak ya da altına köşebent koymak daha ucuzdur; malzemeyi çelikten daha pahalı bir alaşıma çevirmek E'yi değiştirmediği için çözmez.",
+   "confusions": [
+    {
+     "term": "Mukavemet",
+     "diff": "Mukavemet parçanın taşıyabileceği en büyük yük/gerilmedir (kopma, akma); rijitlik ise belirli bir yükte ne kadar şekil değiştireceğidir."
+    },
+    {
+     "term": "Elastisite modülü (E)",
+     "diff": "E malzeme özelliğidir (N/mm², çelik yaklaşık 210 GPa); rijitlik (N/mm) E'nin yanında kesit ve boya bağlı parça özelliğidir."
+    },
+    {
+     "term": "Sertlik",
+     "diff": "Sertlik yüzeyin çizilmeye/batmaya direncidir (HRC, HB); rijitlikle ilgisi yoktur, sertleştirilmiş çelik de aynı E'ye sahiptir."
+    },
+    {
+     "term": "Esneklik (flexibility)",
+     "diff": "Rijitliğin tersidir: 1/k; birim kuvvetteki şekil değişimidir (mm/N)."
+    }
+   ],
+   "related": [
+    "Elastisite modülü",
+    "Atalet momenti",
+    "Sehim",
+    "Burulma rijitliği"
+   ],
+   "figure": {
+    "caption": "Aynı F kuvveti ve aynı boy: ince kesit çok sehim yapar (düşük k), iki kat yüksek kesit 8 kat az sehim yapar (8 kat k).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect x=\"30\" y=\"60\" width=\"10\" height=\"120\" fill=\"#cfd8e3\" stroke=\"#1f2a37\"/>\n<rect x=\"230\" y=\"60\" width=\"10\" height=\"120\" fill=\"#cfd8e3\" stroke=\"#1f2a37\"/>\n<line x1=\"40\" y1=\"100\" x2=\"170\" y2=\"100\" stroke=\"#4a90c2\" stroke-dasharray=\"4 3\"/>\n<line x1=\"240\" y1=\"100\" x2=\"370\" y2=\"100\" stroke=\"#4a90c2\" stroke-dasharray=\"4 3\"/>\n<path d=\"M40 100 Q120 100 170 150\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"8\"/>\n<path d=\"M240 100 Q320 100 370 106\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"20\"/>\n<line x1=\"170\" y1=\"60\" x2=\"170\" y2=\"136\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<line x1=\"370\" y1=\"60\" x2=\"370\" y2=\"92\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"176\" y=\"72\" font-size=\"12\" fill=\"#e8711a\">F</text>\n<text x=\"376\" y=\"72\" font-size=\"12\" fill=\"#e8711a\">F</text>\n<line x1=\"190\" y1=\"100\" x2=\"190\" y2=\"150\" stroke=\"#1f2a37\"/>\n<text x=\"195\" y=\"128\" font-size=\"12\" fill=\"#1f2a37\">δ1</text>\n<text x=\"378\" y=\"125\" font-size=\"12\" fill=\"#1f2a37\">δ2</text>\n<text x=\"20\" y=\"200\" font-size=\"11\" fill=\"#1f2a37\">İnce (h): δ büyük, k küçük</text>\n<text x=\"218\" y=\"200\" font-size=\"11\" fill=\"#1f2a37\">Kalın (2h): δ 8 kat az, k 8 kat</text>\n<text x=\"130\" y=\"228\" font-size=\"13\" fill=\"#1f2a37\">k = F / δ  [N/mm]</text></svg>"
+   },
+   "quiz": {
+    "q": "Ucundan yüklü çelik bir konsol kirişin boyu, kesiti aynı kalarak iki katına çıkarılıyor. Eğilme rijitliği (k = 3EI/L³) nasıl değişir?",
+    "options": [
+     "Yarıya düşer",
+     "1/8'ine düşer",
+     "1/4'üne düşer",
+     "Değişmez"
+    ],
+    "answer": 1,
+    "why": "k, L³ ile ters orantılıdır: L iki katına çıkarsa 2³ = 8 kat azalır; k yeni = k / 8. Örneğin 1050 N/mm olan konsol yaklaşık 131 N/mm olur."
+   }
+  },
+  {
+   "id": "on-yuk-preload",
+   "term": "Ön yük (preload)",
+   "en": "Preload",
+   "category": "Tahrik ve hareket",
+   "short": "Ön yük, bir cıvata veya rulman gibi elemanın dış yük gelmeden önce bilerek verilen ilk gerilme veya basma kuvvetidir; birleşimi sıkı tutar ve boşluğu alır.",
+   "explanation": [
+    "Cıvatalı birleşimde somunu sıkarken cıvatayı yay gibi uzatırsınız. Uzayan cıvata geri toplanmak ister ve parçaları Fi kuvvetiyle birbirine bastırır. Bu kuvvet, makine çalışmadan önce vardır; adı ön yüktür. Parçalar arasındaki sürtünme ve sıkışma yükü taşır, cıvata ise dış yükün yalnızca küçük bir bölümünü hisseder.",
+    "Pratikte ön yük, tork anahtarıyla dolaylı verilir: T = K·d·Fi. Burada T sıkma momenti (N·m), K somun faktörü (yağsız çelikte yaklaşık 0,2), d nominal çap (m), Fi ön yük (N). Ön yük genelde cıvatanın akma yükünün (Rp0,2·As) %70-75'i seçilir: Fi = 0,75·Rp0,2·As.",
+    "Sayısal örnek: M12 8.8 cıvata için As = 84,3 mm² ve Rp0,2 = 640 MPa alınırsa Fi = 0,75·640·84,3 ≈ 40 464 N ≈ 40,5 kN. K = 0,2 ile T = 0,2·0,012·40 464 ≈ 97 N·m olur.",
+    "Dış yük gelince cıvata yükü tam eklenmez. Cıvata rijitliğinin toplam rijitliğe oranı C = kb/(kb+kp) = 0,2 ise 10 kN'luk ayırıcı dış yükte cıvata 0,2·10 = 2 kN artar (42 kN), parçalar arası sıkışma ise 8 kN azalır (32 kN). Birleşim, sıkışma sıfıra inmedikçe açılmaz. Bu yüzden yüksek ön yük yorulma ömrünü de artırır. Rulmanlarda da aynı fikir geçerlidir: ön yük, bilye veya makaralar arasındaki boşluğu alır ve rijitliği artırır."
+   ],
+   "analogy": "Önceden gerilmiş bir lastik bant gibi düşünün: bantla iki kitabı sıkıca sardınız. Kitaplar birbirine bastırılıyor. Dışarıdan hafifçe çekseniz bile bant fazla uzamaz, kitaplar ayrılmaz; çünkü bant zaten gergin.",
+   "mnemonic": "PRE-LOAD: yük gelmeden ÖNCE yüklenmiş. 'Ön' yük, 'önce' yüklenen yüktür.",
+   "etymology": "İngilizce pre- (önceden) + load (yük); Almancada Vorspannung (ön gerilme). Sektörde 'ön' denmesinin nedeni, bu kuvvetin işletme yükünden önce, montajda verilmesidir.",
+   "example": "Bir redüktör flanşını M12 8.8 cıvatalarla birleştiriyorsunuz. Inventor Bolted Connection ile ön yükü yaklaşık 40 kN hesaplatır; atölyeye 'yağlı cıvata, 97 N·m tork anahtarı' notunu iletirsiniz. Yağlı cıvatada K düşer (örn. 0,15), tork 73 N·m olmalıdır; aynı torku uygularsanız ön yük aşar.",
+   "confusions": [
+    {
+     "term": "Sıkma momenti (tork)",
+     "diff": "Tork anahtara verdiğiniz ölçülebilir değerdir (N·m); ön yük ise cıvatada gerçekten oluşan kuvvettir (kN) ve sürtünmeye göre torktan değişir."
+    },
+    {
+     "term": "Dış yük (işletme yükü)",
+     "diff": "Dış yük makine çalışırken gelir; ön yük ise çalışmadan önce montajda verilir."
+    },
+    {
+     "term": "Gevşetme emniyeti (örn. yaylı pul)",
+     "diff": "Emniyet elemanı gevşemeyi engellemeye çalışır; ön yük ise birleşimi sıkı tutan asıl kuvvettir."
+    }
+   ],
+   "related": [
+    "Sıkma momenti",
+    "Akma dayanımı",
+    "Cıvata sertliği",
+    "Rulman rijitliği"
+   ],
+   "figure": {
+    "caption": "Somun sıkılınca cıvata çekmeye (turuncu), birleşen parçalar basmaya (mavi) çalışır; ikisi de Fi'dir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ao\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker><marker id=\"ab\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#4a90c2\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/><rect x=\"90\" y=\"100\" width=\"220\" height=\"25\" fill=\"#dfe7ef\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"90\" y=\"125\" width=\"220\" height=\"25\" fill=\"#dfe7ef\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"165\" y=\"75\" width=\"70\" height=\"25\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"185\" y=\"100\" width=\"30\" height=\"85\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"165\" y=\"150\" width=\"70\" height=\"25\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"200\" y1=\"72\" x2=\"200\" y2=\"40\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#ao)\"/><line x1=\"200\" y1=\"178\" x2=\"200\" y2=\"210\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#ao)\"/><text x=\"212\" y=\"38\" font-size=\"12\" fill=\"#1f2a37\" font-family=\"sans-serif\">Cıvata: çekme (Fi)</text><text x=\"212\" y=\"222\" font-size=\"12\" fill=\"#1f2a37\" font-family=\"sans-serif\">Somun sıkıldıkça Fi artar</text><line x1=\"125\" y1=\"62\" x2=\"125\" y2=\"97\" stroke=\"#4a90c2\" stroke-width=\"3\" marker-end=\"url(#ab)\"/><line x1=\"275\" y1=\"62\" x2=\"275\" y2=\"97\" stroke=\"#4a90c2\" stroke-width=\"3\" marker-end=\"url(#ab)\"/><line x1=\"125\" y1=\"188\" x2=\"125\" y2=\"153\" stroke=\"#4a90c2\" stroke-width=\"3\" marker-end=\"url(#ab)\"/><line x1=\"275\" y1=\"188\" x2=\"275\" y2=\"153\" stroke=\"#4a90c2\" stroke-width=\"3\" marker-end=\"url(#ab)\"/><text x=\"20\" y=\"58\" font-size=\"12\" fill=\"#4a90c2\" font-family=\"sans-serif\">Parçalar: sıkışma (Fi)</text><text x=\"20\" y=\"205\" font-size=\"12\" fill=\"#4a90c2\" font-family=\"sans-serif\">Parçalar: sıkışma (Fi)</text><text x=\"320\" y=\"118\" font-size=\"11\" fill=\"#1f2a37\" font-family=\"sans-serif\">Birleşen</text><text x=\"320\" y=\"132\" font-size=\"11\" fill=\"#1f2a37\" font-family=\"sans-serif\">parçalar</text></svg>"
+   },
+   "quiz": {
+    "q": "M12 cıvata için K = 0,2 alınarak 40 kN ön yük isteniyor. T = K·d·Fi bağıntısıyla gereken sıkma momenti yaklaşık kaçtır?",
+    "options": [
+     "9,6 N·m",
+     "96 N·m",
+     "960 N·m",
+     "4800 N·m"
+    ],
+    "answer": 1,
+    "why": "T = 0,2·0,012 m·40 000 N = 96 N·m. 9,6 ve 960 N·m on kat (ondalık) hatasıdır; 4800 N·m ise d'nin metre yerine yanlış birimde alınmasıyla oluşan bir birim karışıklığını temsil eder."
+   }
+  },
+  {
+   "id": "pul",
+   "term": "Pul",
+   "en": "Washer",
+   "category": "Makine elemanları",
+   "short": "Pul, cıvata başı veya somunun altına konan ince, delikli, yassı halkadır; sıkma yükünü geniş bir yüzeye yayar ve parça yüzeyini korur.",
+   "explanation": [
+    "Cıvata başının veya somunun parçaya temas ettiği alan küçüktür. Ön yük bu dar alana bindiğinde yüzey basıncı yükselir ve özellikle alüminyum, bakır, boya veya yumuşak çelikte yüzey ezilir, ön yük zamanla düşer. Pul, temas halkasını büyüterek basıncı azaltır. Ayrıca delik büyükse (oval delik, geniş boşluklu delik) başın içeri çökmesini önler ve sıkarken sürtünmeyi daha düzgün tutar.",
+    "Standart düz pul ISO 7089 (DIN 125-A) ölçüleri M12 için: iç çap d1 = 13 mm, dış çap d2 = 24 mm, kalınlık h = 2,5 mm. Pulun taşıyıcı alanı A = π/4·(d2² − d1²) = π/4·(576 − 169) ≈ 320 mm² olur.",
+    "Sayısal örnek: M12 cıvata 40 kN ön yükle sıkılıyor. Puldan sonra basınç p = 40 000 N / 320 mm² ≈ 125 MPa. Pulsuz durumda başın temas halkası kabaca d = 13 ile 17 mm arasıdır; A = π/4·(289 − 169) ≈ 94 mm², basınç ≈ 425 MPa. Alüminyum parçada bu basınç akma sınırını geçebilir; puldan sonra güvenli bölgeye iner.",
+    "Dikkat: Yaylı pul (DIN 127) ve dişli pul gibi çeşitler gevşemeyi engellemek için kullanılır, ancak yüksek mukavemetli (8.8 ve üzeri) cıvatalarda etkisi sınırlıdır. Geniş pul (ISO 7093, DIN 9021) dış çapı yaklaşık 3d olan türdür; ince sac ve yumuşak malzemede tercih edilir."
+   ],
+   "analogy": "Kar ayakkabısı veya su kayağı gibi: ince topuklu ayakkabıyla karda batarsınız, geniş tabanla yük yayılır ve batmazsınız. Pul, cıvata başının 'kar ayakkabısıdır'.",
+   "mnemonic": "PUL = para (pul) gibi ince ve yuvarlak; 'pul pul yayılır': yük geniş yüzeye pul pul dağılır.",
+   "etymology": "Türkçe 'pul', Farsça pūl (küçük para, madeni sikke) sözcüğünden gelir; ince, yuvarlak ve delikli oluşu sikkeye benzediği için bu adı almıştır. Günlük atölye dilindeki 'rondela' Fransızca rondelle (küçük daire) kökenlidir.",
+   "example": "Alüminyum 6082 plakaya M12 8.8 cıvata bağlıyorsunuz ve ön yük 40 kN. Inventor Content Center'da ISO 7089 M12 pulu (13 x 24 x 2,5 mm) cıvata başı altına eklersiniz; basınç yaklaşık 425 MPa'dan 125 MPa'ya iner. Atölyeye BOM'da '8 adet M12 ISO 7089 pul' olarak iletilir.",
+   "confusions": [
+    {
+     "term": "Rondela",
+     "diff": "Günlük dilde pul ile aynı parçayı anlatır; teknik resimde ve standartta 'pul' (ISO 7089) yazın."
+    },
+    {
+     "term": "Yaylı pul (DIN 127)",
+     "diff": "Düz pul yükü yayar; yaylı pul ise gevşemeyi engellemeye çalışır ve yüzey basıncını düz pul kadar azaltmaz."
+    },
+    {
+     "term": "Conta",
+     "diff": "Conta sıvı veya gaz sızdırmazlığını sağlar; pul ise yalnızca mekanik yükü yayar."
+    }
+   ],
+   "related": [
+    "Rondela",
+    "Yaylı pul",
+    "Cıvata ön yükü",
+    "Yüzey basıncı"
+   ],
+   "figure": {
+    "caption": "Pulsuz dar temas yüksek basınç doğurur (≈ 425 MPa); pul temas alanını büyütür (≈ 125 MPa). Aynı 40 kN ön yük.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"ao\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker><marker id=\"ab\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#4a90c2\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/><line x1=\"200\" y1=\"15\" x2=\"200\" y2=\"225\" stroke=\"#1f2a37\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"20\" y=\"25\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2a37\" font-family=\"sans-serif\">Pulsuz</text><text x=\"220\" y=\"25\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2a37\" font-family=\"sans-serif\">Pullu (ISO 7089)</text><rect x=\"20\" y=\"140\" width=\"160\" height=\"45\" fill=\"#dfe7ef\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"75\" y=\"105\" width=\"50\" height=\"20\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"90\" y=\"125\" width=\"20\" height=\"45\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"80\" y1=\"128\" x2=\"80\" y2=\"138\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#ao)\"/><line x1=\"120\" y1=\"128\" x2=\"120\" y2=\"138\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#ao)\"/><rect x=\"220\" y=\"140\" width=\"160\" height=\"45\" fill=\"#dfe7ef\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"275\" y=\"95\" width=\"50\" height=\"20\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"250\" y=\"125\" width=\"100\" height=\"10\" fill=\"#e9eef4\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"290\" y=\"115\" width=\"20\" height=\"10\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"1\"/><rect x=\"290\" y=\"135\" width=\"20\" height=\"35\" fill=\"#cbd5e1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"258\" y1=\"118\" x2=\"258\" y2=\"138\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#ao)\"/><line x1=\"342\" y1=\"118\" x2=\"342\" y2=\"138\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#ao)\"/><text x=\"20\" y=\"205\" font-size=\"12\" fill=\"#1f2a37\" font-family=\"sans-serif\">Dar temas, ≈ 425 MPa</text><text x=\"20\" y=\"221\" font-size=\"12\" fill=\"#e8711a\" font-family=\"sans-serif\">Yüzey ezilebilir</text><text x=\"220\" y=\"205\" font-size=\"12\" fill=\"#1f2a37\" font-family=\"sans-serif\">Geniş temas, ≈ 125 MPa</text><text x=\"220\" y=\"221\" font-size=\"12\" fill=\"#4a90c2\" font-family=\"sans-serif\">Yük yayılır</text><text x=\"20\" y=\"60\" font-size=\"11\" fill=\"#1f2a37\" font-family=\"sans-serif\">M12, Fi = 40 kN</text><text x=\"220\" y=\"60\" font-size=\"11\" fill=\"#1f2a37\" font-family=\"sans-serif\">d1 = 13, d2 = 24, h = 2,5 mm</text></svg>"
+   },
+   "quiz": {
+    "q": "M12 cıvata 40 kN ön yükle sıkılıyor. ISO 7089 pulu (d1 = 13 mm, d2 = 24 mm) altındaki ortalama yüzey basıncı yaklaşık kaçtır?",
+    "options": [
+     "1250 MPa",
+     "12,5 MPa",
+     "125 MPa",
+     "0,125 MPa"
+    ],
+    "answer": 2,
+    "why": "A = π/4·(24² − 13²) ≈ 320 mm². p = 40 000 N / 320 mm² ≈ 125 N/mm² = 125 MPa. Diğer şıklar ondalık kaydırma hatalarıdır."
+   }
+  }
+ ]
+}
