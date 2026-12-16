@@ -1,0 +1,309 @@
+{
+ "date": "2026-12-16",
+ "generated_at": "2026-12-15T22:39:59+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "centik-etkisi",
+   "term": "Çentik etkisi",
+   "en": "Notch effect (stress concentration)",
+   "category": "Mukavemet ve analiz",
+   "short": "Çentik etkisi, delik, kama kanalı, köşe veya omuz gibi ani kesit değişimlerinde gerilmenin yerel olarak nominal değerin birkaç katına çıkmasıdır.",
+   "explanation": [
+    "Parçada kesit düzgünken kuvvet çizgileri eşit aralıklı akar. Delik, kama kanalı, keskin iç köşe veya mil omzu gibi bir süreksizlik olduğunda kuvvet çizgileri bu bölgede sıkışır ve gerilme o noktada yükselir. Bu yükselmeye gerilme yığılması, tasarımda ise çentik etkisi denir.",
+    "Ölçü, teorik gerilme yığılma katsayısı Kt = σmax / σnom bağıntısıyla verilir. Kt birimsizdir; geometriye (r/d, D/d gibi oranlara) bağlıdır, malzemeye bağlı değildir. σnom, çentiği hesaba katmadan net kesitte bulunan gerilmedir; σ = F / A_net (N/mm² = MPa).",
+    "Sayısal örnek: genişliği 50 mm, kalınlığı 10 mm olan plakada çap 10 mm bir delik var, F = 40 kN çekme. Net alan = (50 − 10) × 10 = 400 mm². σnom = 40 000 N / 400 mm² = 100 MPa. Bu geometride Kt ≈ 2,5 olduğundan σmax = 2,5 × 100 = 250 MPa olur, yani delik kenarı ortalamanın 2,5 katı yüklenir.",
+    "Yorulmada gerçek etki Kf = 1 + q·(Kt − 1) ile bulunur; q çentik duyarlılığıdır (0 ile 1 arası). q = 0,8 için Kf = 1 + 0,8 × 1,5 = 2,2. Sünek malzemede statik yükte yığılma akma ile sönümlenir, ama dinamik yükte yorulma çatlağı çoğunlukla çentikten başlar. Çözüm: yarıçapı büyütmek, keskin köşeyi kırmak, kuvvet akışını yumuşatmak."
+   ],
+   "analogy": "Kalabalık bir koridorun ortasında birden daralan dar bir kapı düşün: insanlar düzgün akarken kapıda sıkışır, itişme kapı kenarında olur. Kuvvet çizgileri de çentikte öyle sıkışır.",
+   "mnemonic": "ÇENTİK = ÇEkme Noktası Tehlike İçin Kırılma: keskin köşeyi gördün mü, orada Kt yüksek, çatlak oradan başlar.",
+   "etymology": "İngilizce notch (kertik, çentik) kelimesinden; stress concentration ifadesi Türkçede gerilme yığılması olarak geçer. Çentik, bıçakla açılan küçük kertik anlamındadır; bu yüzden keskin, küçük yarıçaplı her süreksizliğe çentik denir.",
+   "example": "Inventor'da Ø40 mm milde kama kanalı köşesini 0,2 mm yarıçapla bıraktın ve mil yorulmadan çatladı. Köşe yarıçapını 1,0 mm yaptığında yığılma belirgin azalır. AutoCAD çiziminde iç köşeye R ölçüsü yazmak ve talaşlı imalatta bu radyüse uygun takım seçmek çentik etkisini düşürür.",
+   "confusions": [
+    {
+     "term": "Çentik darbe deneyi (Charpy)",
+     "diff": "Charpy, çentikli numunenin kırılırken emdiği enerjiyi J cinsinden ölçer; çentik etkisi ise gerilmenin yerel yükselmesini anlatan geometrik bir olgudur."
+    },
+    {
+     "term": "Kt ile Kf",
+     "diff": "Kt yalnız geometriden gelen teorik katsayıdır; Kf çentik duyarlılığı q ile düzeltilmiş, yorulmada kullanılan gerçek katsayıdır ve Kf ≤ Kt olur."
+    }
+   ],
+   "related": [
+    "Gerilme yığılması",
+    "Yorulma",
+    "Kama kanalı",
+    "Fillet yarıçapı"
+   ],
+   "figure": {
+    "caption": "Delikli plakada gerilme dağılımı: delik kenarında σmax, uzakta σnom.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f2a37\"/></marker></defs>\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<rect x=\"40\" y=\"70\" width=\"160\" height=\"100\" fill=\"#e8f1f8\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"120\" cy=\"120\" r=\"20\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"10\" y1=\"120\" x2=\"38\" y2=\"120\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\" transform=\"rotate(180 24 120)\"/>\n<line x1=\"202\" y1=\"120\" x2=\"232\" y2=\"120\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"120\" y=\"60\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">Delikli plaka, F çekme</text>\n<text x=\"120\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Delik kenarı: gerilme yığılır</text>\n<line x1=\"280\" y1=\"70\" x2=\"280\" y2=\"170\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<line x1=\"280\" y1=\"120\" x2=\"380\" y2=\"120\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n<path d=\"M280,70 C300,120 330,120 380,120\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"0\"/>\n<path d=\"M350,70 C320,72 300,100 296,120 C300,140 320,168 350,170\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2.5\"/>\n<line x1=\"280\" y1=\"120\" x2=\"296\" y2=\"120\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"352\" y=\"62\" font-size=\"11\" fill=\"#1f2a37\">σmax = Kt·σnom</text>\n<text x=\"384\" y=\"115\" font-size=\"11\" text-anchor=\"end\" fill=\"#4a90c2\">σnom</text>\n<text x=\"300\" y=\"200\" font-size=\"11\" fill=\"#1f2a37\">Kesit boyunca gerilme dağılımı</text>\n<text x=\"200\" y=\"228\" font-size=\"12\" text-anchor=\"middle\" fill=\"#e8711a\">Örnek: σnom = 100 MPa, Kt = 2,5, σmax = 250 MPa</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir mil omzunda iç köşe yarıçapı 0,5 mm'den 3 mm'ye büyütülürse yorulma dayanımı için ne beklenir?",
+    "options": [
+     "Kt artar, çatlak riski artar",
+     "Kt değişmez, yalnız yüzey pürüzlülüğü önemlidir",
+     "Kt azalır, çatlak başlama riski düşer",
+     "Mil çapı sabit olduğu için hiçbir değişiklik olmaz"
+    ],
+    "answer": 2,
+    "why": "Yarıçap büyüdükçe kuvvet çizgileri daha yumuşak döner, r/d oranı artar ve Kt düşer. Gerilme yığılması azaldığı için yorulma çatlağının başlama riski de azalır."
+   }
+  },
+  {
+   "id": "frekans-konvertoru",
+   "term": "Frekans konvertörü",
+   "en": "Variable frequency drive (VFD, inverter)",
+   "category": "Tahrik ve hareket",
+   "short": "Frekans konvertörü, şebeke gerilimini doğrultup frekansı ve gerilimi ayarlanabilir üç fazlı AC'ye çevirerek asenkron motorun devrini kademesiz değiştiren sürücüdür.",
+   "explanation": [
+    "İçinde üç kat vardır: doğrultucu şebeke AC'sini DC'ye çevirir, DC ara devre (kondansatör) gerilimi düzler, evirici (IGBT'ler) DC'den istenen frekansta ve gerilimde üç fazlı AC üretir. Motor bu AC'nin frekansına göre döner.",
+    "Asenkron motorun senkron devri ns = 120·f / p formülüyle bulunur (ns: dev/dak, f: Hz, p: kutup sayısı). 4 kutuplu motor için 50 Hz'de ns = 120 × 50 / 4 = 1500 dev/dak; 25 Hz'de 750 dev/dak; 87 Hz'de 2610 dev/dak. Gerçek devir kayma kadar düşüktür (örneğin %4 kayma ile yaklaşık 1440 dev/dak).",
+    "Manyetik akıyı sabit tutmak için gerilim frekansla orantılı değiştirilir (V/f kontrol): 400 V / 50 Hz = 8 V/Hz, yani 25 Hz'de 200 V. Taban frekansın (50 Hz) altında moment sabit kalır; üstünde gerilim artmadığı için güç sabit kalır ve moment düşer (alan zayıflatma).",
+    "Sayısal örnek: 2,2 kW motor 1440 dev/dak'da T = 9550 × P / n = 9550 × 2,2 / 1440 ≈ 14,6 N·m verir. Redüktör oranı i = 15, tambur çapı 0,2 m ise çıkış devri 1440 / 15 = 96 dev/dak ve bant hızı v = π × 0,2 × 96 / 60 ≈ 1,0 m/s olur; frekansı 25 Hz'e indirince hız yaklaşık yarıya, 0,5 m/s'ye düşer. Bonus: yumuşak kalkışla mekanik şok ve kalkış akımı da azalır."
+   ],
+   "analogy": "Araba motorunun gaz pedalı gibi: şebeke hep aynı hızda dönen bir vites sabitken, konvertör motora istediğin hızda 'nabız' gönderen bir pedaldır; nabız sıklığı (Hz) arttıkça motor hızlanır.",
+   "mnemonic": "HERTZ = hız: Hz arttıkça devir artar. 'Konvertör Hz'i çevirir, motor Hz'e uyar.'",
+   "etymology": "İngilizce frequency converter / inverter (Latince invertere: ters çevirmek, DC'yi AC'ye çevirmek) ve VFD (variable frequency drive) kısaltmasından. Sektörde 'inverter', 'sürücü' veya 'invertör' da denir; frekans birimi Hz, Heinrich Hertz'ten gelir.",
+   "example": "Bir bant konveyörünün 2,2 kW, 4 kutuplu motoru doğrudan şebekeden 1440 dev/dak'da çalışıyor ve ürünler devrilmeden durmuyor. Konvertör takıp rampa süresini 3 s yaptın; 50 Hz'de bant 1,0 m/s, 25 Hz'de yaklaşık 0,5 m/s hızla çalışır. Inventor montajında motor ve sürücü kabini için pano yerleşimi ve fan boşluğu bırakmayı unutma.",
+   "confusions": [
+    {
+     "term": "Yumuşak yolverici (soft starter)",
+     "diff": "Soft starter yalnız kalkışta gerilimi yükseltir, frekansı sabit 50 Hz bırakır; konvertör ise çalışma boyunca devri sürekli ayarlar."
+    },
+    {
+     "term": "Servo sürücü",
+     "diff": "Servo sürücü geri beslemeli (enkoder) konum ve moment kontrolü yapar; genel amaçlı frekans konvertörü ise çoğunlukla hız kontrolü içindir."
+    }
+   ],
+   "related": [
+    "Asenkron motor",
+    "Redüktör",
+    "Senkron devir",
+    "Soft starter"
+   ],
+   "figure": {
+    "caption": "Konvertör blok şeması ve 4 kutuplu motorda frekans-devir ilişkisi.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f2a37\"/></marker></defs>\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<rect x=\"10\" y=\"40\" width=\"70\" height=\"50\" fill=\"#e8f1f8\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"45\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Şebeke</text><text x=\"45\" y=\"77\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">400 V, 50 Hz</text>\n<rect x=\"105\" y=\"40\" width=\"70\" height=\"50\" fill=\"#e8f1f8\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"140\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Doğrultucu</text><text x=\"140\" y=\"77\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">AC → DC</text>\n<rect x=\"200\" y=\"40\" width=\"70\" height=\"50\" fill=\"#e8f1f8\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<text x=\"235\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">DC ara devre</text><text x=\"235\" y=\"77\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">kondansatör</text>\n<rect x=\"295\" y=\"40\" width=\"95\" height=\"50\" fill=\"#fdeedd\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"342\" y=\"62\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Evirici</text><text x=\"342\" y=\"77\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">değişken V ve f</text>\n<line x1=\"80\" y1=\"65\" x2=\"103\" y2=\"65\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<line x1=\"175\" y1=\"65\" x2=\"198\" y2=\"65\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<line x1=\"270\" y1=\"65\" x2=\"293\" y2=\"65\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<line x1=\"342\" y1=\"90\" x2=\"342\" y2=\"120\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<circle cx=\"342\" cy=\"145\" r=\"24\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"342\" y=\"149\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">M 3~</text>\n<text x=\"342\" y=\"185\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1f2a37\">4 kutuplu asenkron motor</text>\n<text x=\"20\" y=\"125\" font-size=\"12\" fill=\"#1f2a37\">ns = 120·f / p</text>\n<text x=\"20\" y=\"145\" font-size=\"11\" fill=\"#4a90c2\">50 Hz → 1500 dev/dak</text>\n<text x=\"20\" y=\"162\" font-size=\"11\" fill=\"#e8711a\">25 Hz → 750 dev/dak (V = 200 V)</text>\n<text x=\"20\" y=\"179\" font-size=\"11\" fill=\"#e8711a\">87 Hz → 2610 dev/dak</text>\n<text x=\"200\" y=\"228\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\">V/f sabit: 400 V / 50 Hz = 8 V/Hz</text></svg>"
+   },
+   "quiz": {
+    "q": "4 kutuplu bir asenkron motor 40 Hz'de çalıştırılırsa senkron devri kaç dev/dak olur ve V/f oranı 8 V/Hz ise gerilim ne olmalıdır?",
+    "options": [
+     "1500 dev/dak, 400 V",
+     "1200 dev/dak, 320 V",
+     "1200 dev/dak, 400 V",
+     "960 dev/dak, 320 V"
+    ],
+    "answer": 1,
+    "why": "ns = 120 × 40 / 4 = 1200 dev/dak. V/f sabit (8 V/Hz) olduğundan V = 8 × 40 = 320 V olur."
+   }
+  },
+  {
+   "id": "5-eksen-isleme",
+   "term": "5 eksen işleme",
+   "en": "5-axis machining",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "5 eksen işleme, takımın üç doğrusal eksene (X, Y, Z) ek olarak iki dönel eksen (A, B veya C) üzerinde de hareket ettiği ve parçaya her yönden yaklaşabildiği CNC talaşlı imalattır.",
+   "explanation": [
+    "Standart 3 eksenli dikey işleme merkezinde takım yalnızca X, Y ve Z doğrultusunda gider; takım hep yukarıdan dik durur. 5 eksende buna iki dönel eksen eklenir: takım başlığı veya tabla A (X etrafında), B (Y etrafında) ve C (Z etrafında) eksenlerinden ikisi kadar döner. Böylece parça tek bağlamada beş yüzünden işlenebilir.",
+    "İki çalışma biçimi vardır. 3+2 (konumlandırmalı) işlemede dönel eksenler parçayı sabit bir açıya getirir, kilitler, sonra 3 eksen kesim yapar. Eşzamanlı 5 eksende ise beş eksen kesim sırasında birlikte hareket eder; türbin kanadı, pervane, kalıp gibi serbest yüzeyler böyle işlenir. Eşzamanlı işlemede kontrolün TCP/RTCP (takım uç noktası kontrolü) özelliği olması gerekir; bu özellik dönel eksenler dönerken takım ucunu programlanan noktada tutar.",
+    "Sayısal örnek: 10 mm küresel uçlu freze, n = 12000 dev/dk, ap = 0,5 mm. Kesme hızı Vc = π·De·n/1000 (m/dk). Takım dik iken temas açısı acos(1-2·0,5/10) = 25,8°, etkin çap De = 10·sin25,8° = 4,36 mm, Vc = 164 m/dk. Takımı 15° eğince De = 10·sin(25,8°+15°) = 6,54 mm, Vc = 247 m/dk. Eğme, ucun ölü merkezde (Vc=0) kesmesini önler; yüzey kalitesi ve takım ömrü artar."
+   ],
+   "analogy": "Elinizdeki heykeli sabit bir kalemle yontmak yerine hem heykeli çevirip hem bileğinizi eğebildiğinizi düşünün: 3 eksen yalnızca yukarıdan aşağı oyar, 5 eksen ise bir kuyumcu gibi her yönden yaklaşır.",
+   "mnemonic": "3 eksen = 'üç boyutta gez', 5 eksen = 'gez + dön + eğil': X-Y-Z yürür, iki dönel eksen (A-B-C'den ikisi) başını çevirir. Beş parmak = beş eksen: üç parmak götürür, iki parmak bileği çevirir.",
+   "etymology": "İngilizce 'axis' (eksen) Latince 'axis' (mil, dingil) sözcüğünden gelir. 'Machining' Fransızca 'machine' kökünden; Türkçede 'işleme' talaş kaldırmayı anlatır. '5-axis' adı, kontrolün eşzamanlı yönettiği eksen sayısından gelir.",
+   "example": "Inventor HSM/Fusion'da 120 mm küp alüminyum gövdenin 5 yüzündeki delik ve cepleri tek bağlamada işlemek istiyorsunuz. 3 eksende 4 ayrı bağlama ve her seferinde ±0,02 mm yeniden sıfırlama hatası olurdu; 3+2 işlemede B=90° ve C=0/90/180/270° konumlarıyla tek bağlamada biter, konum toleransı ±0,01 mm içinde kalır.",
+   "confusions": [
+    {
+     "term": "4 eksen işleme",
+     "diff": "4 eksende yalnızca bir dönel eksen (genelde A) vardır; 5 eksende iki dönel eksen bulunur."
+    },
+    {
+     "term": "3+2 işleme",
+     "diff": "3+2'de dönel eksenler sadece konumlandırır ve kesim sırasında sabittir; eşzamanlı 5 eksende beş eksen kesim sırasında birlikte hareket eder."
+    },
+    {
+     "term": "Çok yüzeyli bağlama (3 eksen, çok setup)",
+     "diff": "Her yüz için parça yeniden bağlanır, hata birikir; 5 eksende tek bağlama yeterlidir."
+    }
+   ],
+   "related": [
+    "TCP/RTCP",
+    "Eşzamanlı işleme",
+    "Takım yolu (CAM)",
+    "Çarpışma kontrolü",
+    "İşleme merkezi"
+   ],
+   "figure": {
+    "caption": "5 eksenli tezgâh: X-Y-Z doğrusal eksenler, döner tabla (C) ve eğilen takım başlığı (B).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"200\" y=\"20\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1f2a37\">5 eksen: 3 doğrusal + 2 dönel</text>\n<rect x=\"120\" y=\"190\" width=\"160\" height=\"14\" fill=\"#4a90c2\"/>\n<text x=\"200\" y=\"218\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Döner tabla (C ekseni, 360°)</text>\n<path d=\"M170,190 L170,150 L230,150 L230,190 z\" fill=\"#d9e3ee\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"200\" y=\"175\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Parça</text>\n<g transform=\"rotate(25 300 60)\"><rect x=\"292\" y=\"50\" width=\"16\" height=\"70\" fill=\"#9aa5b1\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"300\" y1=\"120\" x2=\"300\" y2=\"140\" stroke=\"#1f2a37\" stroke-width=\"3\"/></g>\n<text x=\"330\" y=\"45\" font-size=\"11\" fill=\"#1f2a37\">Takım eğik: B ekseni</text>\n<line x1=\"30\" y1=\"110\" x2=\"90\" y2=\"110\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/><text x=\"30\" y=\"100\" font-size=\"11\" fill=\"#1f2a37\">X</text>\n<line x1=\"30\" y1=\"110\" x2=\"30\" y2=\"50\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/><text x=\"38\" y=\"55\" font-size=\"11\" fill=\"#1f2a37\">Z</text>\n<line x1=\"30\" y1=\"110\" x2=\"70\" y2=\"140\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/><text x=\"72\" y=\"148\" font-size=\"11\" fill=\"#1f2a37\">Y</text>\n<path d=\"M330,170 A30,30 0 1 1 300,140\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#a)\"/><text x=\"335\" y=\"190\" font-size=\"11\" fill=\"#1f2a37\">A/B/C</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "10 mm küresel uçlu freze 12000 dev/dk'da dik (eğimsiz) çalışırken uçtaki etkin çap 4,36 mm'dir. Takımı 15° eğdiğinizde etkin çap 6,54 mm olur. Bu durumda kesme hızı yaklaşık nasıl değişir?",
+    "options": [
+     "164 m/dk'dan 247 m/dk'ya çıkar",
+     "247 m/dk'dan 164 m/dk'ya düşer",
+     "Değişmez, 164 m/dk kalır",
+     "377 m/dk'dan 164 m/dk'ya düşer"
+    ],
+    "answer": 0,
+    "why": "Vc = π·De·n/1000. Dik: π·4,36·12000/1000 ≈ 164 m/dk; eğik: π·6,54·12000/1000 ≈ 247 m/dk. Eğme etkin çapı büyütür, kesme hızı artar."
+   }
+  },
+  {
+   "id": "rockwell-sertligi-hrc",
+   "term": "Rockwell sertliği (HRC)",
+   "en": "Rockwell hardness (HRC scale)",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "Rockwell C (HRC), 120° elmas koninin 150 kgf toplam yükle malzemeye batırılıp yük kalkınca kalan kalıcı iz derinliğinden hesaplanan, sertleştirilmiş çelikler için kullanılan sertlik değeridir.",
+   "explanation": [
+    "Ölçüm iki adımda yapılır: önce 10 kgf ön yük uygulanıp derinlik sıfırlanır, sonra 140 kgf ek yük ile toplam 150 kgf'e çıkılır ve ek yük kaldırılır (ön yük kalır). Ön yük altında ölçülen kalıcı derinlik h (mm) sertliği verir. Standartlar ISO 6508-1 ve ASTM E18'dir.",
+    "Formül: HRC = 100 − h/0,002. Her 0,002 mm (2 µm) ek derinlik 1 HRC düşürür; yani malzeme ne kadar sert ise iz o kadar sığ ve sayı o kadar büyüktür. Kullanım aralığı yaklaşık 20–70 HRC'dir; daha yumuşak malzemede HRB (1/16 inç bilye, 100 kgf) kullanılır.",
+    "Sayısal örnek: kalıcı derinlik h = 0,10 mm ise HRC = 100 − 0,10/0,002 = 100 − 50 = 50. Su verilmiş ve menevişlenmiş bir kalıp çeliği tipik olarak 50–55 HRC, su verilmiş takım çeliği 60–64 HRC, normalize yapı çeliği ise 20 HRC'nin altında kalır (HRB ile ölçülür). Yaklaşık dönüşüm: 50 HRC ≈ 510 HV."
+   ],
+   "analogy": "Kumun üzerine bastığınızda ayak izi derin kalır (yumuşak), betona bastığınızda neredeyse iz kalmaz (sert). Rockwell, aynı kuvvetle basıp izin derinliğini ölçer; iz ne kadar sığsa not o kadar yüksektir.",
+   "mnemonic": "HRC = 'Hep Rakamı Cebe': iz sığ, rakam büyük. C = Cone (koni): C ölçeğinde elmas konidir. 100'den derinliği çıkar: derin iz = düşük not.",
+   "etymology": "Stanley P. Rockwell ve Hugh M. Rockwell tarafından 1914'te ABD'de patentlenen yöntemin adıdır. 'HR' Hardness Rockwell, 'C' ise elmas koni ve 150 kgf yük ölçeğini belirtir.",
+   "example": "Çizimde 'Sertlik: 58+2 HRC' yazan bir 42CrMo4 mil için ısıl işlem sonrası parçanın uç yüzeyinde 3 ölçüm alırsınız: 57, 58, 59 HRC. Sert olduğu için torna yerine taşlamayla 0,2 mm pay alınır; 40 HRC üstü malzemede HSS matkap yerine karbür kullanılır.",
+   "confusions": [
+    {
+     "term": "Brinell (HB)",
+     "diff": "Brinell 10 mm çelik/karbür bilyeyle 3000 kgf'e kadar yükle iz çapını ölçer; yumuşak ve iri taneli malzemelere uygundur, HRC ise iz derinliğini ölçer ve sert çeliğe uygundur."
+    },
+    {
+     "term": "Vickers (HV)",
+     "diff": "Vickers elmas piramitle iz köşegenini ölçer; tek ölçekle ince tabaka ve çok sert malzemede kullanılır, HRC ise yaklaşık 20–70 aralığıyla sınırlıdır."
+    },
+    {
+     "term": "HRB",
+     "diff": "HRB 1/16 inç bilye ve 100 kgf ile yumuşak çelik/pirinç ölçer, HRC elmas koni ve 150 kgf ile sert çelik ölçer."
+    }
+   ],
+   "related": [
+    "Brinell sertliği (HB)",
+    "Vickers sertliği (HV)",
+    "Su verme",
+    "Menevişleme",
+    "Yüzey sertleştirme"
+   ],
+   "figure": {
+    "caption": "Rockwell C: 150 kgf ile batan elmas koni; kalıcı derinlik h = 0,10 mm ise HRC = 50.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"200\" y=\"20\" font-size=\"14\" text-anchor=\"middle\" fill=\"#1f2a37\">Rockwell C: iz derinliği → HRC</text>\n<rect x=\"40\" y=\"150\" width=\"320\" height=\"60\" fill=\"#d9e3ee\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"200\" y=\"232\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\">Numune (çelik)</text>\n<polygon points=\"190,60 210,60 200,150\" fill=\"#9aa5b1\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"225\" y=\"85\" font-size=\"11\" fill=\"#1f2a37\">Elmas koni 120°</text>\n<line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"58\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/>\n<text x=\"210\" y=\"45\" font-size=\"11\" fill=\"#1f2a37\">10 kgf ön + 140 kgf = 150 kgf</text>\n<line x1=\"90\" y1=\"150\" x2=\"90\" y2=\"176\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"150\" x2=\"100\" y2=\"150\" stroke=\"#4a90c2\" stroke-width=\"2\"/><line x1=\"80\" y1=\"176\" x2=\"100\" y2=\"176\" stroke=\"#4a90c2\" stroke-width=\"2\"/>\n<text x=\"106\" y=\"168\" font-size=\"11\" fill=\"#1f2a37\">h = kalıcı derinlik</text>\n<text x=\"46\" y=\"140\" font-size=\"11\" fill=\"#1f2a37\">HRC = 100 − h/0,002</text>\n<text x=\"290\" y=\"170\" font-size=\"11\" fill=\"#1f2a37\">h = 0,10 mm</text>\n<text x=\"290\" y=\"186\" font-size=\"11\" fill=\"#e8711a\">HRC = 50</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Rockwell C testinde ön yük altında kalıcı iz derinliği 0,12 mm ölçüldü. Sertlik kaç HRC'dir?",
+    "options": [
+     "50 HRC",
+     "60 HRC",
+     "40 HRC",
+     "88 HRC"
+    ],
+    "answer": 2,
+    "why": "HRC = 100 − h/0,002 = 100 − 0,12/0,002 = 100 − 60 = 40 HRC. Derin iz, düşük sertlik demektir."
+   }
+  },
+  {
+   "id": "kama",
+   "term": "Kama",
+   "en": "Key (parallel key / feather key)",
+   "category": "Makine elemanları",
+   "short": "Kama, mil ile göbek (dişli, kasnak, kavrama) arasındaki yuvaya oturup ikisini birbirine kilitleyerek dönme momentini ileten, yan yüzleriyle yük taşıyan makine elemanıdır.",
+   "explanation": [
+    "Mil ile üzerine geçen göbek yalnızca sıkı geçmeyle tutulursa tork altında kayabilir. Kama, milde açılan kama yuvası ile göbekteki kama yuvasına birlikte oturur ve dönmeyi biçim bağıyla (şekil kilidiyle) iletir. Yük, kamanın üst-alt yüzünde değil yan yüzlerinde taşınır.",
+    "Yaygın tür paralel kamadır (DIN 6885 / ISO 773). Kama genişliği b, yüksekliği h, boyu L'dir. Kama yüksekliğinin yaklaşık yarısı milde, yarısı göbekte yuvaya girer. Milin d çapındaki torku T ise kamaya etki eden çevre kuvveti F = 2T/d olur (T: N·m, d: m, F: N).",
+    "Kama iki şekilde kontrol edilir. Kesme gerilmesi: tau = F/(b·L). Yüzey basıncı (ezilme): p = F/((h/2)·L). Bu değerler malzemenin izin verilen değerinin altında kalmalıdır; aksi halde kama kesilir veya yuva ezilir.",
+    "Sayısal örnek: d = 40 mm mil, T = 300 N·m, kama 12x8 (DIN 6885), L = 50 mm. F = 2·300/0,04 = 15000 N. tau = 15000/(12·50) = 25 MPa. p = 15000/(4·50) = 75 MPa. Bu değerler çelik kama ve mil için rahat sınırlar içindedir."
+   ],
+   "analogy": "Mil ile göbek arasına çakılmış küçük bir takoz düşünün. İkisi birbirinden bağımsız dönmek ister, takoz araya girerek ikisini aynı yönde döndürmeye zorlar.",
+   "mnemonic": "KAMA = Kilitle, Aktar, Mili Aynı döndür. Yük yan yüzde: kamanın 'yanı' çalışır, üstü boş kalır.",
+   "etymology": "Türkçede 'kama' sözcüğü asıl olarak sivri uçlu takoz/kesici alet anlamına gelir; makine elemanı olarak aynı fikir (iki parça arasına giren takoz) sürdürülmüştür. İngilizcesi 'key', Almancası 'Passfeder' (DIN 6885 bu adı kullanır).",
+   "example": "Inventor'da Design Accelerator > Key Connection ile Ø40 milde 12x8 paralel kama seçilir; mil yuvası derinliği t1 = 5,0 mm, göbek yuvası t2 = 3,3 mm gelir. Atölyede mil yuvası parmak frezeyle (12 mm) açılır, kama L = 50 mm kesilir, uçları yuvarlatılır (form A).",
+   "confusions": [
+    {
+     "term": "Kavela (silindirik pim)",
+     "diff": "Pim delik içinde kesme ile tutar; kama ise yuvada yan yüzüyle tork iletir."
+    },
+    {
+     "term": "Yivli mil (spline)",
+     "diff": "Yivli milde tork çok sayıda yive paylaştırılır, bu yüzden taşınabilen tork çok daha yüksektir; kamada yükü tek bir eleman taşır."
+    },
+    {
+     "term": "Eğimli kama",
+     "diff": "Eğimli (çakma) kama 1:100 eğimle çakılarak üst-alt yüzlerinden sıkıştırma (ön gerilme) oluşturur; paralel kama eğimsizdir ve torku yalnızca yan yüzleriyle iletir."
+    }
+   ],
+   "related": [
+    "Kama yuvası",
+    "Yivli mil",
+    "Kavela"
+   ],
+   "figure": {
+    "caption": "Solda kamanın mil ile göbek arasındaki yeri, sağda kamanın yan yüzünde oluşan çevre kuvveti F = 2T/d.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><text x=\"100\" y=\"22\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">Enine kesit</text><circle cx=\"100\" cy=\"125\" r=\"85\" fill=\"#dbe7f3\" stroke=\"#1f2a37\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"125\" r=\"45\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"88\" y=\"72\" width=\"24\" height=\"16\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"100\" y=\"64\" font-size=\"12\" text-anchor=\"middle\" fill=\"#e8711a\" font-family=\"sans-serif\">kama</text><text x=\"100\" y=\"130\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">mil d</text><text x=\"100\" y=\"215\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">Göbek (dış halka)</text><line x1=\"100\" y1=\"125\" x2=\"145\" y2=\"125\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"150\" y=\"129\" font-size=\"11\" fill=\"#4a90c2\" font-family=\"sans-serif\">d/2</text><text x=\"300\" y=\"22\" font-size=\"13\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">Kama yan yüzü</text><rect x=\"250\" y=\"60\" width=\"100\" height=\"40\" fill=\"#dbe7f3\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"250\" y=\"100\" width=\"100\" height=\"40\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"285\" y=\"88\" width=\"30\" height=\"24\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"300\" y=\"54\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">göbek</text><text x=\"300\" y=\"156\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">mil</text><line x1=\"270\" y1=\"190\" x2=\"270\" y2=\"120\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"200\" y=\"215\" font-size=\"12\" fill=\"#e8711a\" font-family=\"sans-serif\">F = 2T/d (yan yüz basıncı, kesme)</text></svg>"
+   },
+   "quiz": {
+    "q": "Ø50 mm milde 500 N·m tork aktarılıyor. Kamanın yan yüzüne etki eden çevre kuvveti F kaç kN'dur?",
+    "options": [
+     "10 kN",
+     "40 kN",
+     "20 kN",
+     "25 kN"
+    ],
+    "answer": 2,
+    "why": "F = 2T/d = 2·500 N·m / 0,05 m = 20000 N = 20 kN. 10 kN, torku yarıçap yerine çapa bölmekten çıkar; 40 kN ve 25 kN hatalı çarpan/bölenlerden gelir."
+   }
+  },
+  {
+   "id": "tel-erozyon",
+   "term": "Tel erozyon",
+   "en": "Wire EDM (wire electrical discharge machining)",
+   "category": "İmalat teknikleri",
+   "short": "Tel erozyon, ince bir metal telle iş parçası arasında saf su içinde oluşan elektrik kıvılcımlarıyla malzemeyi temassız aşındırarak iletken parçaları hassas biçimde kesen imalat yöntemidir.",
+   "explanation": [
+    "Tel (genellikle Ø0,25 mm pirinç) sürekli ilerleyen bir elektrot gibi çalışır; iş parçası ise diğer kutuptur. Aralarında yaklaşık 0,02-0,05 mm kıvılcım aralığı vardır ve saf su (dielektrik) bu aralığı doldurur. Her kıvılcım küçük bir miktar malzemeyi eritip buharlaştırır, su da talaşı yıkar.",
+    "Tel parçaya dokunmaz, bu yüzden kesme kuvveti yoktur. Sertleştirilmiş takım çeliği, karbür veya ince cidarlı parçalar bozulmadan kesilir. Tek koşul malzemenin elektriği iletmesidir. Tel genelde dik keser; üst kılavuz kaydırılarak hafif konik (açılı) kesit de elde edilebilir.",
+    "Kesilen yarık genişliğine kerf denir: kerf = tel çapı + 2 x kıvılcım aralığı. Örnek: 0,25 + 2·0,03 = 0,31 mm. Tel merkez yolu, istenen kontura bu yarım kerf (0,155 mm) kadar ofsetlenir; makine kontrolü bunu otomatik yapar.",
+    "Süre tahmini: kesme alanı hızı yaklaşık 150 mm²/dk ise 50 mm kalınlıkta çizgisel hız 150/50 = 3 mm/dk olur. 60 mm'lik çevre yaklaşık 60/3 = 20 dakikada kesilir. Hassas bitirme için aynı yola birkaç ince paso (skim cut) verilir."
+   ],
+   "analogy": "Peynir kesen tel gibi düşünün; ama bu tel peyniri ezmek yerine, saniyede binlerce minik şimşekle parçacık parçacık eritir. Tel hiç dokunmadan, ince bir hat boyunca ilerler.",
+   "mnemonic": "EROZYON = suyun taşı yemesi gibi aşınma. Tel erozyon: 'tel' kesen, 'erozyon' eriten; dokunma yok, kıvılcım var.",
+   "etymology": "Erozyon, Latince 'erodere' (kemirmek, aşındırmak) kökünden gelir. İngilizce adı EDM (Electrical Discharge Machining) olup 'electrical discharge' elektriksel boşalma demektir; 'wire' telin kullanılmasını belirtir.",
+   "example": "Bir kesim kalıbında Ø20 mm delik, 40 mm kalınlıktaki sertleştirilmiş takım çeliğine açılacak. Önce Ø3 mm başlangıç deliği delinir, tel buradan geçirilir. Inventor'da çizilen 2B kontur DXF olarak CAM'e aktarılır, ±0,005 mm tolerans için ana kesim ve iki bitirme pasosu planlanır.",
+   "confusions": [
+    {
+     "term": "Dalma erozyon (kalıp erozyonu)",
+     "diff": "Dalma erozyonda şekilli grafit/bakır elektrot kavite oyar; tel erozyonda ise ince tel konturu baştan sona keser."
+    },
+    {
+     "term": "Lazer kesim",
+     "diff": "Lazer ışın ısısıyla keser ve iletken olmayan malzemeyi de kesebilir; tel erozyon yalnızca iletken malzemede çalışır ve genelde daha hassastır."
+    },
+    {
+     "term": "Su jeti",
+     "diff": "Su jetinde yüksek basınçlı su ve aşındırıcı mekanik olarak keser; tel erozyonda kesme elektrik kıvılcımıyla olur."
+    }
+   ],
+   "related": [
+    "Dalma erozyon",
+    "Kerf",
+    "Dielektrik sıvı"
+   ],
+   "figure": {
+    "caption": "Solda yandan görünüş: tel, iki kılavuz arasında gerilir ve parçaya dokunmadan keser. Sağda üstten görünüş ve kerf hesabı.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"60\" y=\"20\" width=\"60\" height=\"22\" fill=\"#dbe7f3\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"90\" y=\"35\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">üst kılavuz</text><rect x=\"60\" y=\"198\" width=\"60\" height=\"22\" fill=\"#dbe7f3\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"90\" y=\"213\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">alt kılavuz</text><rect x=\"20\" y=\"75\" width=\"68\" height=\"95\" fill=\"#c9d1d9\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"96\" y=\"75\" width=\"68\" height=\"95\" fill=\"#c9d1d9\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"92\" y1=\"42\" x2=\"92\" y2=\"198\" stroke=\"#e8711a\" stroke-width=\"3\"/><text x=\"175\" y=\"60\" font-size=\"12\" fill=\"#e8711a\" font-family=\"sans-serif\">tel (pirinç Ø0,25 mm)</text><line x1=\"172\" y1=\"64\" x2=\"96\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"1.5\"/><text x=\"175\" y=\"125\" font-size=\"12\" fill=\"#1f2a37\" font-family=\"sans-serif\">iş parçası (iletken)</text><text x=\"175\" y=\"141\" font-size=\"11\" fill=\"#4a90c2\" font-family=\"sans-serif\">saf su (dielektrik) içinde</text><text x=\"92\" y=\"68\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">kerf</text><text x=\"300\" y=\"25\" font-size=\"12\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">Üstten görünüş</text><rect x=\"260\" y=\"40\" width=\"130\" height=\"70\" fill=\"#c9d1d9\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"300\" y=\"60\" width=\"50\" height=\"30\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"75\" r=\"4\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\"/><path d=\"M285,75 L285,50 L330,50 L330,60\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"325\" y=\"125\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">başlangıç deliği + tel yolu</text><text x=\"300\" y=\"165\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1f2a37\" font-family=\"sans-serif\">Kerf = tel Ø + 2 x kıvılcım aralığı</text><text x=\"300\" y=\"182\" font-size=\"11\" text-anchor=\"middle\" fill=\"#4a90c2\" font-family=\"sans-serif\">0,25 + 2 x 0,03 = 0,31 mm</text></svg>"
+   },
+   "quiz": {
+    "q": "Kerf 0,31 mm olan bir tel erozyonda, Ø20,00 mm bir deliği (iç kontur) bitmiş ölçüye kesmek için tel merkezi hangi çapta bir daire çizmelidir?",
+    "options": [
+     "Ø20,00 mm",
+     "Ø20,31 mm",
+     "Ø19,38 mm",
+     "Ø19,69 mm"
+    ],
+    "answer": 3,
+    "why": "Tel iç konturda delik içindedir; merkezi kesilen yüzeyden yarım kerf (0,155 mm) içeride gitmelidir. Yarıçap 10 - 0,155 = 9,845 mm, çap = 19,69 mm. Ø20,31 dış kontur (punch) için geçerli olurdu."
+   }
+  }
+ ]
+}
