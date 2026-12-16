@@ -1,0 +1,320 @@
+{
+ "date": "2026-12-17",
+ "generated_at": "2026-12-16T22:39:13+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "diklik",
+   "term": "Diklik",
+   "en": "Perpendicularity",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Diklik, bir yüzeyin veya eksenin bir referansa (datum) tam 90° olması gereken konumdan en fazla ne kadar sapabileceğini sınırlayan geometrik toleranstır.",
+   "explanation": [
+    "GD&T'de (ISO 1101 / ASME Y14.5) diklik bir yönelim toleransıdır. Çizimde ⟂ sembolü, tolerans değeri ve datum harfi içeren bir tolerans çerçevesiyle gösterilir. Yüzey için tolerans bölgesi, datuma tam dik duran ve aralarında t kadar mesafe olan iki paralel düzlemdir; ölçülen yüzeyin tamamı bu iki düzlem arasında kalmalıdır.",
+    "Eksen için (ör. bir delik ekseni) tolerans değeri Ø ile verilirse bölge Ø t çapında bir silindirdir. Diklik, yüzeyin düzlemselliğini de dolaylı olarak sınırlar: yüzey iki paralel düzlem arasında kaldığı için düzlemsellik sapması da en fazla t olur. Ancak boyut toleransı ve konum bilgisi vermez.",
+    "Sayısal örnek: Yüksekliği H = 50 mm olan bir flanş yüzeyine 0,05 mm diklik toleransı verilmiş olsun. Yüzey, datuma göre en fazla 0,05 mm / 50 mm = 0,001 rad ≈ 0,057° eğik olabilir. Aynı 0,05 mm değeri 100 mm yükseklikte 0,029°'ye karşılık gelir; yani uzun yüzeyde aynı tolerans açısal olarak daha sıkıdır."
+   ],
+   "analogy": "Duvar ile zeminin birleştiği köşeyi düşün: duvarın zemine dik olması için ustanın şakülü ve gönyesi vardır. Diklik toleransı, 'duvar şakülden en fazla şu kadar sapabilir' demektir; duvar ne kadar yüksekse aynı sapma o kadar küçük bir açıya denk gelir.",
+   "mnemonic": "DİKlik = DİK duran. Çizimdeki ⟂ işareti zaten ters T gibi: zemin (datum) çizgisi üzerinde dik bir kol duruyor.",
+   "etymology": "Türkçe 'dik' (eğimsiz, 90° duran) kelimesinden türemiştir. İngilizce perpendicularity, Latince perpendiculum (şakül, çekül ipi) sözcüğünden gelir; şakül ucundaki ağırlıkla kesin dikeyi gösterdiği için dik olma kavramı bu adı almıştır.",
+   "example": "Inventor'da bir yatak kapağı flanşının montaj yüzeyi, 120 mm uzunluğundaki taban yüzeyi A datumuna göre ⟂ 0,06 A olarak toleranslandı. Atölyede bu yüzey tezgâh üzerinde 90° gönye ve komparatörle ölçülür; sapma uç noktada 0,06 mm'yi geçerse parça, tolerans dışı sayılır (0,06/120 = 0,0005 rad ≈ 0,029°).",
+   "confusions": [
+    {
+     "term": "Paralellik",
+     "diff": "Paralellik yüzeyi datuma 0° (paralel) tutar, diklik 90° tutar; ikisi de yönelim toleransıdır ve tolerans bölgesi iki paralel düzlemdir."
+    },
+    {
+     "term": "Açısallık",
+     "diff": "Açısallık 90° dışındaki belirli bir teorik açıyı (ör. 30°) kontrol eder; diklik yalnızca 90° için kullanılır."
+    },
+    {
+     "term": "Dik salgı",
+     "diff": "Dik salgı dönen parçada ölçülen göstergeli bir kontroldür ve form sapmasını da içerir; diklik ise duran parçadaki geometrik bölgeyle tanımlanır."
+    },
+    {
+     "term": "Düzlemsellik",
+     "diff": "Düzlemsellik bir datuma bağlı değildir ve yalnızca yüzeyin kendi düzgünlüğünü sınırlar; diklik datuma göre yönelimi de kontrol eder."
+    }
+   ],
+   "related": [
+    "Paralellik",
+    "Açısallık",
+    "Datum",
+    "Düzlemsellik",
+    "GD&T tolerans çerçevesi"
+   ],
+   "figure": {
+    "caption": "Diklik tolerans bölgesi: Datum A'ya dik duran, aralarında 0,05 mm olan iki paralel düzlem; yüzey bu aralıkta kalmalıdır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\"><rect width=\"400\" height=\"240\" fill=\"#ffffff\"/><rect x=\"60\" y=\"195\" width=\"280\" height=\"14\" fill=\"#4a90c2\" opacity=\"0.35\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"70\" y=\"226\" fill=\"#1f2a37\">Datum A (referans yüzey)</text><polygon points=\"170,195 230,195 230,40 170,40\" fill=\"#f3f4f6\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"198\" y=\"30\" width=\"14\" height=\"165\" fill=\"#e8711a\" opacity=\"0.28\" stroke=\"#e8711a\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/><line x1=\"198\" y1=\"22\" x2=\"198\" y2=\"30\" stroke=\"#1f2a37\"/><line x1=\"212\" y1=\"22\" x2=\"212\" y2=\"30\" stroke=\"#1f2a37\"/><text x=\"222\" y=\"22\" fill=\"#e8711a\">t = 0,05 mm</text><line x1=\"230\" y1=\"40\" x2=\"360\" y2=\"40\" stroke=\"#1f2a37\" stroke-width=\"0.8\"/><rect x=\"262\" y=\"60\" width=\"118\" height=\"26\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"285\" y1=\"60\" x2=\"285\" y2=\"86\" stroke=\"#1f2a37\"/><line x1=\"337\" y1=\"60\" x2=\"337\" y2=\"86\" stroke=\"#1f2a37\"/><text x=\"268\" y=\"78\" fill=\"#1f2a37\" font-size=\"14\">⟂</text><text x=\"296\" y=\"78\" fill=\"#1f2a37\">0,05</text><text x=\"352\" y=\"78\" fill=\"#1f2a37\">A</text><line x1=\"320\" y1=\"60\" x2=\"300\" y2=\"48\" stroke=\"#1f2a37\" stroke-width=\"0.8\"/><text x=\"262\" y=\"110\" fill=\"#1f2a37\">Yüzey iki paralel düzlem</text><text x=\"262\" y=\"124\" fill=\"#1f2a37\">arasında kalmalı; bu düzlemler</text><text x=\"262\" y=\"138\" fill=\"#1f2a37\">Datum A'ya 90° dik.</text><text x=\"262\" y=\"162\" fill=\"#1f2a37\">H = 50 mm → eğim en çok</text><text x=\"262\" y=\"176\" fill=\"#1f2a37\">0,05/50 = 0,001 rad ≈ 0,057°</text><text x=\"70\" y=\"120\" fill=\"#1f2a37\">Parça</text><text x=\"60\" y=\"140\" fill=\"#1f2a37\">H = 50</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir yüzeyin diklik toleransı 0,06 mm, yüzeyin ölçülen yüksekliği 120 mm'dir. Yüzey datuma göre en fazla yaklaşık kaç derece eğik olabilir?",
+    "options": [
+     "≈ 0,29°",
+     "≈ 2,9°",
+     "≈ 0,0005°",
+     "≈ 0,029°"
+    ],
+    "answer": 3,
+    "why": "Eğim = 0,06 mm / 120 mm = 0,0005 rad. Dereceye çevirirsek 0,0005 × 180/π ≈ 0,029°. 0,0005 sayısı radyandır, derece değildir."
+   }
+  },
+  {
+   "id": "sonum",
+   "term": "Sönüm",
+   "en": "Damping",
+   "category": "Mukavemet ve analiz",
+   "short": "Sönüm, titreşen bir sistemin enerjisini (genellikle ısıya çevirerek) harcayıp salınım genliğini zamanla azaltan etkidir.",
+   "explanation": [
+    "Kütle-yay-sönümleyici sisteminde hareket denklemi m·x'' + c·x' + k·x = F(t) biçimindedir. Burada m kütle (kg), k yay sabiti (N/m), c viskoz sönüm katsayısı (N·s/m) olur. Sönüm kuvveti hızla orantılıdır: F = c·v. Sönüm olmasaydı bir kez başlayan titreşim sonsuza kadar sürerdi.",
+    "Sönümün büyüklüğü boyutsuz sönüm oranı ile ifade edilir: ζ = c / c_c, kritik sönüm c_c = 2·√(k·m). ζ < 1 ise sistem salınarak söner (düşük sönümlü), ζ = 1 ise salınımsız en hızlı dönüşle durur (kritik), ζ > 1 ise salınımsız ve yavaş döner. Doğal frekans ωn = √(k/m) (rad/s) ile verilir.",
+    "Sayısal örnek: m = 10 kg, k = 40 000 N/m, c = 200 N·s/m olsun. ωn = √(40000/10) = 63,2 rad/s, yani fn ≈ 10,1 Hz. c_c = 2·√(40000·10) ≈ 1265 N·s/m, dolayısıyla ζ = 200/1265 ≈ 0,16. Logaritmik azalım δ = 2πζ/√(1−ζ²) ≈ 1,0 olduğundan her salınımda genlik e^(−1,0) ≈ 0,37 katına, yani yaklaşık %63 azalır."
+   ],
+   "analogy": "Çocuk salıncağını itip bıraktığında hava direnci ve zincir sürtünmesi yüzünden her gidiş gelişte biraz daha az yükselir. Salıncağı bala batırılmış gibi ağır yaparsan hiç sallanmadan yavaşça durur: sönüm oranı arttıkça salıncak 'bal' gibi davranır.",
+   "mnemonic": "SÖNüm = SÖNdürür. Titreşimin alevini söndüren şey: genlik her turda biraz daha 'sönük' yanar.",
+   "etymology": "Türkçe 'sönmek' fiilinden türemiştir. İngilizce damping, Orta Fransızca 'dampen/dompe' (boğmak, nemlendirip bastırmak) kökünden gelir; Almanca Dämpfung (bastırma, boğma) ile aynı kökten, bir hareketi 'boğarak' azaltma anlamındadır. Mühendislikte amortisör kelimesi de aynı fikirdendir (Fr. amortir: öldürmek, hafifletmek).",
+   "example": "Bir tezgâh tablasına monte edilen 10 kg'lık motor, darbe sonrası 10 Hz'de titreşiyor. Montaj ayağına kauçuk takoz eklenerek c değeri 200 N·s/m'den 600 N·s/m'ye çıkarılırsa ζ yaklaşık 0,16'dan 0,47'ye yükselir (600/1265) ve titreşim yaklaşık 3 kat daha az sürede söner. Analizde (Inventor Nastran) bu değer Rayleigh veya modal sönüm oranı olarak girilir.",
+   "confusions": [
+    {
+     "term": "Rijitlik",
+     "diff": "Rijitlik (k, N/m) yer değiştirmeye karşı koyar ve doğal frekansı belirler; sönüm (c, N·s/m) hıza karşı koyar ve enerji harcatır."
+    },
+    {
+     "term": "Sürtünme",
+     "diff": "Coulomb sürtünmesi hıza bağlı olmayan sabit kuvvetken viskoz sönüm hızla orantılıdır; ikisi de enerji harcar ama davranışları farklıdır."
+    },
+    {
+     "term": "Rezonans",
+     "diff": "Rezonans, uyarma frekansı doğal frekansa yaklaşınca genliğin büyümesidir; sönüm bu tepe genliğini sınırlayan etkendir."
+    },
+    {
+     "term": "Titreşim yalıtımı",
+     "diff": "Yalıtım, titreşimin kaynaktan yapıya geçişini azaltmaktır; sönüm ise sistemin içinde enerjiyi harcamaktır, ikisi birbirini tamamlar."
+    }
+   ],
+   "related": [
+    "Doğal frekans",
+    "Rezonans",
+    "Kritik sönüm",
+    "Logaritmik azalım",
+    "Rijitlik"
+   ],
+   "figure": {
+    "caption": "Düşük sönümlü (ζ < 1) sistemin zaman cevabı: salınım sürer ama genlik e^(−ζωn·t) zarfı içinde azalır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\"><rect width=\"400\" height=\"240\" fill=\"#ffffff\"/><line x1=\"40\" y1=\"125\" x2=\"370\" y2=\"125\" stroke=\"#1f2a37\" stroke-width=\"1\"/><line x1=\"40\" y1=\"25\" x2=\"40\" y2=\"225\" stroke=\"#1f2a37\" stroke-width=\"1\"/><path d=\"M40 40.0 L56 54.6 L72 66.7 L88 76.7 L104 85.0 L120 91.9 L136 97.6 L152 102.3 L168 106.2 L184 109.4 L200 112.1 L216 114.3 L232 116.1 L248 117.7 L264 118.9 L280 120.0 L296 120.8 L312 121.6 L328 122.1 L344 122.6 L360 123.0\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/><path d=\"M40 210.0 L56 195.4 L72 183.3 L88 173.3 L104 165.0 L120 158.1 L136 152.4 L152 147.7 L168 143.8 L184 140.6 L200 137.9 L216 135.7 L232 133.9 L248 132.3 L264 131.1 L280 130.0 L296 129.2 L312 128.4 L328 127.9 L344 127.4 L360 127.0\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/><path d=\"M40.0 125.0 L43.0 110.6 L46.0 97.6 L49.0 86.3 L52.0 77.1 L55.0 69.9 L58.0 65.0 L61.0 62.3 L64.0 61.7 L67.0 63.2 L70.0 66.5 L73.0 71.3 L76.0 77.6 L79.0 84.9 L82.0 92.9 L85.0 101.4 L88.0 110.1 L91.0 118.6 L94.0 126.8 L97.0 134.3 L100.0 141.0 L103.0 146.8 L106.0 151.5 L109.0 155.1 L112.0 157.4 L115.0 158.6 L118.0 158.7 L121.0 157.7 L124.0 155.7 L127.0 152.9 L130.0 149.5 L133.0 145.5 L136.0 141.1 L139.0 136.6 L142.0 131.9 L145.0 127.4 L148.0 123.1 L151.0 119.2 L154.0 115.7 L157.0 112.8 L160.0 110.4 L163.0 108.6 L166.0 107.5 L169.0 107.0 L172.0 107.1 L175.0 107.8 L178.0 108.9 L181.0 110.5 L184.0 112.4 L187.0 114.6 L190.0 116.9 L193.0 119.4 L196.0 121.8 L199.0 124.2 L202.0 126.5 L205.0 128.5 L208.0 130.3 L211.0 131.8 L214.0 133.0 L217.0 133.9 L220.0 134.4 L223.0 134.6 L226.0 134.5 L229.0 134.1 L232.0 133.4 L235.0 132.5 L238.0 131.5 L241.0 130.3 L244.0 129.0 L247.0 127.7 L250.0 126.4 L253.0 125.1 L256.0 124.0 L259.0 122.9 L262.0 122.0 L265.0 121.2 L268.0 120.6 L271.0 120.2 L274.0 119.9 L277.0 119.9 L280.0 120.0 L283.0 120.2 L286.0 120.6 L289.0 121.1 L292.0 121.7 L295.0 122.3 L298.0 123.0 L301.0 123.7 L304.0 124.4 L307.0 125.1 L310.0 125.7 L313.0 126.2 L316.0 126.7 L319.0 127.1 L322.0 127.4 L325.0 127.6 L328.0 127.7 L331.0 127.7 L334.0 127.7 L337.0 127.5 L340.0 127.3 L343.0 127.0 L346.0 126.7 L349.0 126.3 L352.0 126.0 L355.0 125.6 L358.0 125.2\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\"/><text x=\"46\" y=\"22\" fill=\"#1f2a37\">x (yer değiştirme)</text><text x=\"340\" y=\"141\" fill=\"#1f2a37\">t (s)</text><text x=\"200\" y=\"34\" fill=\"#4a90c2\">zarf: e^(-ζωn·t)</text><text x=\"200\" y=\"48\" fill=\"#e8711a\">Sönümlü salınım (ζ &lt; 1)</text><text x=\"48\" y=\"205\" fill=\"#1f2a37\">Her salınımda genlik aynı oranda azalır</text><text x=\"48\" y=\"220\" fill=\"#1f2a37\">ζ = 0,16 için genlik oranı ≈ 0,37 (δ ≈ 1,0)</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir sistemin kritik sönüm katsayısı 1000 N·s/m, gerçek sönüm katsayısı 250 N·s/m'dir. Sönüm oranı ve davranış nedir?",
+    "options": [
+     "ζ = 4; salınımsız ve çok yavaş döner",
+     "ζ = 0,25; salınarak sönümlenir",
+     "ζ = 0,25; hiç salınmadan döner",
+     "ζ = 1; kritik sönümlü"
+    ],
+    "answer": 1,
+    "why": "ζ = c / c_c = 250/1000 = 0,25. ζ < 1 olduğu için sistem düşük sönümlüdür ve genliği azalarak salınmaya devam eder."
+   }
+  },
+  {
+   "id": "rockwell-sertligi-hrc",
+   "term": "Rockwell sertliği (HRC)",
+   "en": "Rockwell hardness (C scale)",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "HRC, 120° elmas koninin 150 kgf toplam yükle malzemeye bıraktığı kalıcı iz derinliğinden hesaplanan, birimsiz sertlik değeridir; iz ne kadar sığ ise HRC o kadar yüksektir.",
+   "explanation": [
+    "Rockwell yönteminde sertlik, izin çapından değil derinliğinden okunur. Önce 10 kgf (yaklaşık 98 N) ön yük uygulanır ve sıfır noktası alınır. Sonra ana yük eklenerek toplam 150 kgf (yaklaşık 1471 N) verilir, ana yük kaldırılır ve ön yük altında kalan kalıcı derinlik h ölçülür.",
+    "C skalasında uç, tepe açısı 120° olan elmas konidir (uç yarıçapı 0,2 mm). Her 0,002 mm (2 µm) kalıcı derinlik 1 sertlik birimine karşılık gelir: HRC = 100 − h / 0,002 mm. Birim yoktur; 'HRC' harfleri skalayı belirtir.",
+    "Sayısal örnek: kalıcı derinlik h = 0,080 mm ise 0,080 / 0,002 = 40 ve HRC = 100 − 40 = 60 olur. Derinlik 0,100 mm olsaydı HRC = 50 çıkardı. Yani derinlik büyüdükçe malzeme yumuşar, HRC düşer.",
+    "HRC genelde 20-70 aralığında güvenilirdir. Bunun altındaki yumuşak çeliklerde HRB (çelik bilye), HB veya HV tercih edilir. Yaklaşık karşılaştırma: 30 HRC ≈ 300 HV, 50 HRC ≈ 510 HV, 60 HRC ≈ 700 HV (dönüşüm tabloları standarda bağlıdır, kesin değildir). Ölçüm standardı ISO 6508-1 / ASTM E18'dir; parça yüzeyi temiz, düzgün ve yeterince kalın olmalıdır."
+   ],
+   "analogy": "Kar üzerine aynı ağırlıkla basan bir ayakkabı düşün: iz derin ise kar yumuşaktır, iz sığ ise zemin sert. HRC bu izin derinliğini tersine çevirip 'yüksek sayı = sert' diye okur.",
+   "mnemonic": "HRC = 'Hızlı Rakam, Cone': C harfi Cone, yani elmas koni demek. Derinlik azaldıkça rakam yükselir: sığ iz, yüksek sayı.",
+   "etymology": "Adını 1910'larda yöntemi geliştiren Amerikalı metalurjist Stanley P. Rockwell'den alır. 'C' harfi, elmas koni uç ve 150 kgf yük kombinasyonunun skala adıdır.",
+   "example": "Inventor'da bir kesici kalıp zımbası için çizim notuna '58-62 HRC' yazıyorsun. Isıl işlemden sonra atölyede sertlik cihazı 60 HRC gösteriyorsa kabul. Tam sertleştirilmemiş 42CrMo4 mil ise çoğunlukla 28-34 HRC civarında kalır; yatak yüzeyi 58 HRC olsun diyorsan yüzey sertleştirme gerekir.",
+   "confusions": [
+    {
+     "term": "Brinell (HB)",
+     "diff": "Brinell, sert metal bilyenin bıraktığı izin çapından hesaplanır ve yumuşak, büyük parçalara uygundur; Rockwell derinlikten okunur ve çok daha hızlıdır."
+    },
+    {
+     "term": "Vickers (HV)",
+     "diff": "Vickers, elmas piramidin bıraktığı izin köşegen uzunluğundan hesaplanır, ince kesit ve kaplamalara uygundur; HRC ise makroskopik derinlik ölçümüdür."
+    },
+    {
+     "term": "HRB",
+     "diff": "HRB 100 kgf yük ve çelik bilye kullanır, yumuşak çelik ve pirinç içindir; HRC elmas koni ve 150 kgf ile sert çelikler içindir."
+    }
+   ],
+   "related": [
+    "Brinell sertliği (HB)",
+    "Vickers sertliği (HV)",
+    "Su verme (sertleştirme)",
+    "Menevişleme"
+   ],
+   "figure": {
+    "caption": "Rockwell C: önce ön yük ile sıfır noktası, sonra ana yük, sonra ana yük kalkınca kalan kalıcı derinlik h. Her 0,002 mm = 1 HRC.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"rockwe_a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><rect x=\"20\" y=\"150\" width=\"360\" height=\"70\" fill=\"#dbe7f3\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"30\" y=\"210\" font-size=\"12\" fill=\"#1f2a37\">Çelik numune</text><line x1=\"20\" y1=\"150\" x2=\"380\" y2=\"150\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"185\" y=\"15\" width=\"30\" height=\"45\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/><text x=\"225\" y=\"40\" font-size=\"12\" fill=\"#1f2a37\">Yük: 10 + 140 = 150 kgf</text><line x1=\"200\" y1=\"2\" x2=\"200\" y2=\"15\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#rockwe_a)\"/><polygon points=\"185,60 215,60 200,125\" fill=\"#8aa0b5\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"225\" y=\"85\" font-size=\"12\" fill=\"#1f2a37\">Elmas koni 120°</text><line x1=\"90\" y1=\"125\" x2=\"150\" y2=\"125\" stroke=\"#4a90c2\" stroke-dasharray=\"4\"/><text x=\"20\" y=\"120\" font-size=\"11\" fill=\"#4a90c2\">sıfır (ön yük)</text><line x1=\"90\" y1=\"150\" x2=\"150\" y2=\"150\" stroke=\"#e8711a\" stroke-dasharray=\"4\"/><line x1=\"110\" y1=\"125\" x2=\"110\" y2=\"150\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#rockwe_a)\"/><text x=\"60\" y=\"142\" font-size=\"13\" font-weight=\"bold\" fill=\"#e8711a\">h</text><text x=\"250\" y=\"125\" font-size=\"12\" fill=\"#1f2a37\">HRC = 100 − h / 0,002 mm</text><text x=\"250\" y=\"142\" font-size=\"12\" fill=\"#e8711a\">h = 0,080 mm → 60 HRC</text></svg>"
+   },
+   "quiz": {
+    "q": "Rockwell C ölçümünde kalıcı iz derinliği h = 0,100 mm bulundu. Her 0,002 mm 1 birim sayıldığına göre sertlik kaç HRC'dir?",
+    "options": [
+     "20 HRC",
+     "80 HRC",
+     "50 HRC",
+     "0,1 HRC"
+    ],
+    "answer": 2,
+    "why": "HRC = 100 − 0,100 / 0,002 = 100 − 50 = 50. Derinlik büyüdükçe HRC düşer; değer birimsizdir."
+   }
+  },
+  {
+   "id": "enjeksiyon-kaliplama",
+   "term": "Enjeksiyon kalıplama",
+   "en": "Injection molding",
+   "category": "İmalat teknikleri",
+   "short": "Enjeksiyon kalıplama, ısıtılarak eritilen plastiğin yüksek basınçla kapalı bir kalıp boşluğuna basılıp soğutularak parçaya dönüştürüldüğü seri imalat yöntemidir.",
+   "explanation": [
+    "Granül plastik hunide başlar, ısıtılan silindir içinde dönen bir vida ile eritilir ve öne taşınır. Vida ileri hareketle eriyiği meme (nozul) üzerinden kalıp boşluğuna basar. Sonra tutma basıncı büzülmeyi telafi eder, parça soğur, kalıp açılır ve itici pimler parçayı atar.",
+    "Kalıbı kapalı tutan kapama kuvveti, eriyiğin kalıbı açmaya çalışan kuvvetinden büyük olmalıdır: F = Ap × p. Ap izdüşüm alanı (mm²), p boşluk basıncı (MPa = N/mm²) alınırsa F newton çıkar.",
+    "Sayısal örnek: izdüşüm alanı 100 cm² = 10 000 mm², boşluk basıncı 40 MPa ise F = 10 000 × 40 = 400 000 N = 400 kN (yaklaşık 41 tf). %20 emniyetle yaklaşık 480 kN gerekir; yani en az 50 tonluk (≈ 490 kN) makine seçilir.",
+    "Çevrim süresinin büyük kısmı soğutmadır; et kalınlığı arttıkça süre yaklaşık kalınlığın karesiyle artar. Plastik soğurken büzülür: PP için yaklaşık %1,5 büzülmede 100 mm'lik ölçü için kalıp boşluğu yaklaşık 100 × 1,015 ≈ 101,5 mm açılır. Bu yüzden kalıp tasarımında malzemeye özgü büzülme payı ve çıkış açısı (genelde 1-2°) verilir."
+   ],
+   "analogy": "Buz kalıbına sıcak suyu şırıngayla basıp dondurmak gibi: kalıp parçanın şeklini verir, yalnızca burada 'su' erimiş plastiktir ve kalıp basınçla kapalı tutulur.",
+   "mnemonic": "Enjeksiyon = 'iğne' gibi içeri bas: Eritip Bas, Soğut, At. (E-B-S-A: Erit, Bas, Soğut, Aç.)",
+   "etymology": "'Enjeksiyon' Latince 'injicere' (içeri atmak) kökünden Fransızca 'injection' yoluyla gelir. 'Kalıp' Arapça kökenlidir ve şekil veren kap anlamındadır.",
+   "example": "Inventor'da bir cihaz kapağı tasarlıyorsun: et kalınlığı 2,5 mm sabit tutulur, dik yüzeylere 1,5° çıkış açısı verilir, köşelere 1 mm yarıçap eklenir. Parça izdüşüm alanı 80 cm² ve basınç 35 MPa ise F = 8 000 × 35 = 280 kN olur; 50 tonluk makine yeterlidir.",
+   "confusions": [
+    {
+     "term": "Basınçlı döküm",
+     "diff": "Basınçlı dökümde eritilmiş metal (alüminyum, çinko) kalıba basılır; enjeksiyon kalıplamada genellikle termoplastik eriyik basılır ve sıcaklıklar çok daha düşüktür."
+    },
+    {
+     "term": "Ekstrüzyon",
+     "diff": "Ekstrüzyon eriyiği sürekli bir kalıptan geçirip sonsuz profil üretir; enjeksiyon kalıplama kapalı boşlukta tek tek parça üretir."
+    },
+    {
+     "term": "Kalıp tutucu (kapama) kuvveti",
+     "diff": "Enjeksiyon basıncı eriyiği iter; kapama kuvveti ise kalıbı kapalı tutar ve izdüşüm alanı × basınçtan hesaplanır."
+    }
+   ],
+   "related": [
+    "Çıkış açısı",
+    "Kapama kuvveti",
+    "Büzülme payı",
+    "İtici pim"
+   ],
+   "figure": {
+    "caption": "Enjeksiyon makinesi: hunidenki granül, vida ile eritilip kalıp boşluğuna basılır; kapama kuvveti F kalıbı kapalı tutar.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"enjeks_a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><polygon points=\"40,40 80,40 70,70 50,70\" fill=\"#dbe7f3\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"28\" y=\"32\" font-size=\"12\" fill=\"#1f2a37\">Huni (granül)</text><rect x=\"20\" y=\"70\" width=\"190\" height=\"40\" fill=\"#f4f7fa\" stroke=\"#1f2a37\" stroke-width=\"2\"/><path d=\"M25,90 L45,80 L65,100 L85,80 L105,100 L125,80 L145,100 L165,80 L185,100 L205,90\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\"/><text x=\"60\" y=\"128\" font-size=\"12\" fill=\"#1f2a37\">Isıtılan silindir + vida</text><polygon points=\"210,80 235,88 235,92 210,100\" fill=\"#8aa0b5\" stroke=\"#1f2a37\"/><text x=\"195\" y=\"68\" font-size=\"11\" fill=\"#1f2a37\">Nozul</text><rect x=\"235\" y=\"50\" width=\"60\" height=\"100\" fill=\"#8aa0b5\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"295\" y=\"50\" width=\"60\" height=\"100\" fill=\"#8aa0b5\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"280\" y=\"75\" width=\"30\" height=\"50\" fill=\"#e8711a\" opacity=\"0.8\"/><text x=\"262\" y=\"170\" font-size=\"12\" fill=\"#e8711a\">Parça boşluğu</text><line x1=\"395\" y1=\"100\" x2=\"360\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#enjeks_a)\"/><text x=\"300\" y=\"195\" font-size=\"12\" fill=\"#1f2a37\">F = A × p</text><text x=\"220\" y=\"215\" font-size=\"12\" fill=\"#1f2a37\">10 000 mm² × 40 MPa = 400 kN</text><line x1=\"10\" y1=\"100\" x2=\"20\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"3\"/></svg>"
+   },
+   "quiz": {
+    "q": "Kalıp boşluğunun izdüşüm alanı 50 cm², boşluk basıncı 30 MPa ise yaklaşık kapama kuvveti (emniyet payı hariç) kaçtır?",
+    "options": [
+     "1,5 kN",
+     "15 kN",
+     "1500 kN",
+     "150 kN"
+    ],
+    "answer": 3,
+    "why": "50 cm² = 5000 mm². F = 5000 mm² × 30 N/mm² = 150 000 N = 150 kN."
+   }
+  },
+  {
+   "id": "m-kodu",
+   "term": "M-kodu",
+   "en": "M-code (miscellaneous function)",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "M-kodu, CNC programında eksen hareketi üretmeyen; mil, soğutma sıvısı, program sonu gibi makine yardımcı fonksiyonlarını açıp kapatan komuttur.",
+   "explanation": [
+    "G-kodu takımın nereye ve nasıl gideceğini söyler (geometri); M-kodu ise makinenin ne yapacağını söyler (mil dönsün, soğutma açılsın, program bitsin). M harfi 'Miscellaneous' (çeşitli) kelimesinden gelir.",
+    "En sık kullanılanlar: M03 mil saat yönünde (CW) döner, M04 saat yönünün tersine (CCW), M05 mil durur, M08 soğutma sıvısı açık, M09 soğutma kapalı, M06 takım değiştir, M30 program sonu ve başa dönüş. Kodların bir kısmı kontrol ünitesine (Fanuc, Siemens, Heidenhain) göre değişebilir; kılavuza bakmak gerekir.",
+    "Mil devri S ile verilir ve M03 ile birlikte etkinleşir. Devir formülü: n = 1000·Vc / (π·D) (n: dev/dk, Vc: m/dk, D: mm).",
+    "Sayısal örnek: Ø20 mm freze, Vc = 120 m/dk için n = 1000·120 / (π·20) = 120000 / 62,83 ≈ 1910 dev/dk. Programda: S1910 M03 (mil 1910 dev/dk, saat yönünde başlar)."
+   ],
+   "analogy": "G-kodu bir yemek tarifindeki 'soğanı şu şekilde doğra' adımları gibidir; M-kodu ise ocağı aç, davlumbazı çalıştır, fırını kapat gibi mutfak düğmeleridir. Kesme hareketi yoktur, ama düğmeye basılmadan yemek pişmez.",
+   "mnemonic": "M = Makine düğmesi. M03 'üç' = sağa (saat yönü) döner, M05 'beş' = eller havada, mil durdu (beş = dur işareti).",
+   "etymology": "İngilizce 'miscellaneous' (çeşitli, karışık) sözcüğünden; Latince 'miscellaneus' kökünden. EIA RS-274 (ISO 6983) standardında G-kodları geometriyi, M-kodları geriye kalan çeşitli makine fonksiyonlarını kapsadığı için bu ad verilmiştir.",
+   "example": "Atölyede Ø20 mm parmak frezeyle alüminyum cep işleniyor: N10 T01 M06 (takım değiştir), N20 S1910 M03 (mil başlat), N30 M08 (soğutma aç), ... işlem bitince N90 M09 (soğutma kapat), N100 M05 (mil durdur), N110 M30 (program sonu). Soğutma açılmadan önce mil dönmüyorsa M03 satırı unutulmuş demektir.",
+   "confusions": [
+    {
+     "term": "G-kodu",
+     "diff": "G-kodu takımın hareketini ve geometriyi tanımlar (G01 doğrusal ilerleme), M-kodu ise mil, soğutma ve program akışı gibi makine fonksiyonlarını yönetir."
+    },
+    {
+     "term": "S kodu",
+     "diff": "S yalnızca mil devrini (dev/dk) belirler; milin dönmesini başlatan komut M03 veya M04'tür."
+    }
+   ],
+   "related": [
+    "G-kodu",
+    "Kesme hızı (Vc)",
+    "Mil devri (S)",
+    "Takım değiştirme (M06)"
+   ],
+   "figure": {
+    "caption": "G-kodu hareketi, M-kodu makine fonksiyonlarını yönetir: M03 mili başlatır, M08 soğutmayı açar, M05 durdurur.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"10\" width=\"380\" height=\"220\" fill=\"#ffffff\" stroke=\"#1f2a37\"/><text x=\"20\" y=\"30\" font-size=\"13\" fill=\"#1f2a37\">CNC program akışı</text><rect x=\"30\" y=\"50\" width=\"100\" height=\"34\" fill=\"#ffffff\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"40\" y=\"72\" font-size=\"13\" fill=\"#1f2a37\">M03 mil başla</text><rect x=\"30\" y=\"100\" width=\"100\" height=\"34\" fill=\"#ffffff\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"40\" y=\"122\" font-size=\"13\" fill=\"#1f2a37\">M08 soğutma</text><rect x=\"30\" y=\"150\" width=\"100\" height=\"34\" fill=\"#ffffff\" stroke=\"#e8711a\" stroke-width=\"2\"/><text x=\"40\" y=\"172\" font-size=\"13\" fill=\"#1f2a37\">G01 kesme</text><rect x=\"30\" y=\"196\" width=\"100\" height=\"28\" fill=\"#ffffff\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"40\" y=\"215\" font-size=\"13\" fill=\"#1f2a37\">M05 mil dur</text><rect x=\"230\" y=\"70\" width=\"110\" height=\"50\" fill=\"#e8f1f8\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"250\" y=\"60\" font-size=\"12\" fill=\"#1f2a37\">Mil (S1910)</text><line x1=\"285\" y1=\"120\" x2=\"285\" y2=\"170\" stroke=\"#1f2a37\" stroke-width=\"6\"/><path d=\"M255 95 A25 25 0 1 1 262 112\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2.5\"/><text x=\"300\" y=\"150\" font-size=\"12\" fill=\"#4a90c2\">soğutma</text><rect x=\"200\" y=\"175\" width=\"170\" height=\"14\" fill=\"#9aa5b1\"/><text x=\"205\" y=\"210\" font-size=\"12\" fill=\"#1f2a37\">İş parçası</text></svg>"
+   },
+   "quiz": {
+    "q": "Programda 'N60 S800 M04' satırı var. Mil nasıl davranır?",
+    "options": [
+     "800 dev/dk ile saat yönünde döner",
+     "800 dev/dk ile saat yönünün tersine döner",
+     "800 dev/dk ile mil durur",
+     "Soğutma sıvısı 800 kPa basınçla açılır"
+    ],
+    "answer": 1,
+    "why": "S800 devri (800 dev/dk), M04 ise dönüş yönünü belirler: saat yönünün tersine (CCW). Saat yönü M03, durdurma M05, soğutma M08'dir."
+   }
+  },
+  {
+   "id": "kama",
+   "term": "Kama",
+   "en": "Key (parallel key)",
+   "category": "Makine elemanları",
+   "short": "Kama, mil ile göbek (dişli, kasnak) arasındaki yuvaya oturarak torku şekil bağıyla ileten ve dönmeyi önleyen prizmatik makine elemanıdır.",
+   "explanation": [
+    "Mil ile göbek arasına açılan kama yuvalarına yerleştirilir. Tork, kamanın yan yüzeylerinden basınç olarak geçer; böylece göbek mil üzerinde kaymadan döner. En yaygın tip DIN 6885 A (iki ucu yuvarlak) paralel kamadır.",
+    "Mil çapına göre standart kesit seçilir: Ø22-30 mm mil için 8×7 mm (genişlik b × yükseklik h). Kamaya gelen çevre kuvveti F = 2·T / d (F: N, T: N·mm veya N·m, d: mil çapı). Kayma gerilmesi τ = F / (b·l_etkin), yüzey basıncı p = F / ((h/2)·l_etkin). A formunda l_etkin = l − b.",
+    "Sayısal örnek: d = 30 mm, T = 200 N·m, kama 8×7×40 (A formu). F = 2·200 / 0,030 = 13333 N. l_etkin = 40 − 8 = 32 mm. τ = 13333 / (8·32) ≈ 52 MPa. p = 13333 / (3,5·32) ≈ 119 MPa. Bu değerler çelik için kabul edilebilir sınırlar içindedir.",
+    "Kama aşırı yüklenirse önce kesilir (güvenlik elemanı gibi davranabilir) veya yuva yüzeyi ezilir. Kama genellikle C45 gibi çekme dayanımı en az ~600 MPa olan çelikten yapılır; göbek dökme demir veya alüminyumsa sınırı çoğu zaman göbek yuvasındaki ezilme belirler."
+   ],
+   "analogy": "Bisiklet pedalını krank koluna bağlayan pimi düşün: pedal ile kol arasındaki küçük çelik parça, birinin dönmesine ötekinin eşlik etmesini sağlar. Kama da mil ile göbek arasında böyle küçük bir 'kilit dişi'dir.",
+   "mnemonic": "KAMA = Kuvveti Aktaran Mil Anahtarı. Anahtarın dişi kilidi nasıl döndürürse kama da göbeği öyle döndürür.",
+   "etymology": "Türkçe 'kama' sözcüğü Farsça kökenlidir (kâme, kama/hançer benzeri sivri parça). İngilizce karşılığı 'key' (anahtar): mil ile göbeği birbirine 'kilitleyen' parça olduğu için. Almancada 'Passfeder'.",
+   "example": "Inventor'da Ø30 mm mile dişli takılacak. Mil ve göbekte 8 mm genişlikli kama yuvası açılır, Design Accelerator > Parallel Key ile DIN 6885 A 8×7×40 kama eklenir. Yuva derinliği mil tarafında 4 mm, göbek tarafında 3,3 mm civarındadır; teknik resimde yuva ölçüleri ve toleransı (ör. P9) belirtilir.",
+   "confusions": [
+    {
+     "term": "Pim",
+     "diff": "Pim genelde eksene dik yerleştirilen silindirik bağlantı elemanıdır ve kesme yükü taşır; kama mil ekseni boyunca yuvaya oturur ve torku yan yüzeyleriyle iletir."
+    },
+    {
+     "term": "Kamalı mil (spline)",
+     "diff": "Kamalı milde birden çok diş mil üzerinde işlenmiştir ve daha yüksek tork iletir; kama ise tek ayrı parçadır."
+    }
+   ],
+   "related": [
+    "Kamalı mil",
+    "Mil",
+    "Tork",
+    "Yüzey basıncı",
+    "Toleranslar"
+   ],
+   "figure": {
+    "caption": "Mil kesitinde kama: tork, kamanın yan yüzeylerine çevre kuvveti F = 2T/d olarak etki eder.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"10\" width=\"380\" height=\"220\" fill=\"#ffffff\" stroke=\"#1f2a37\"/><circle cx=\"150\" cy=\"120\" r=\"85\" fill=\"#e8f1f8\" stroke=\"#1f2a37\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"120\" r=\"50\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"140\" y=\"62\" width=\"20\" height=\"28\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"163\" y=\"78\" font-size=\"13\" fill=\"#1f2a37\">kama</text><text x=\"135\" y=\"125\" font-size=\"13\" fill=\"#1f2a37\">mil</text><text x=\"60\" y=\"45\" font-size=\"13\" fill=\"#1f2a37\">göbek</text><line x1=\"120\" y1=\"76\" x2=\"90\" y2=\"76\" stroke=\"#4a90c2\" stroke-width=\"3\"/><polygon points=\"88,76 98,71 98,81\" fill=\"#4a90c2\"/><text x=\"60\" y=\"98\" font-size=\"12\" fill=\"#4a90c2\">F</text><path d=\"M200 150 A55 55 0 0 1 120 172\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"215\" y=\"160\" font-size=\"12\" fill=\"#4a90c2\">T tork</text><text x=\"260\" y=\"60\" font-size=\"12\" fill=\"#1f2a37\">F = 2T / d</text><text x=\"260\" y=\"80\" font-size=\"12\" fill=\"#1f2a37\">d = 30 mm</text><text x=\"260\" y=\"100\" font-size=\"12\" fill=\"#1f2a37\">T = 200 N·m</text><text x=\"260\" y=\"120\" font-size=\"12\" fill=\"#e8711a\">F = 13333 N</text></svg>"
+   },
+   "quiz": {
+    "q": "Mil çapı 40 mm olan bir milde 200 N·m tork iletiliyor. Kamaya etki eden çevre kuvveti yaklaşık kaçtır?",
+    "options": [
+     "5 kN",
+     "10 kN",
+     "20 kN",
+     "40 kN"
+    ],
+    "answer": 1,
+    "why": "F = 2T/d = 2·200 N·m / 0,040 m = 10000 N = 10 kN. Başka bir deyişle F = T / (d/2) = 200 / 0,020 = 10 kN."
+   }
+  }
+ ]
+}
