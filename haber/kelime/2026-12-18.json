@@ -1,0 +1,319 @@
+{
+ "date": "2026-12-18",
+ "generated_at": "2026-12-17T22:39:39+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "burkulma",
+   "term": "Burkulma",
+   "en": "Buckling",
+   "category": "Mukavemet ve analiz",
+   "short": "Burkulma, basınç yüklü narin bir elemanın malzeme akma sınırına ulaşmadan, kararlılığını yitirip yanal olarak eğilerek aniden göçmesidir.",
+   "explanation": [
+    "Narin bir çubuğu uçlarından bastığınızda belli bir yüke kadar düz kalır. Kritik yük aşılınca denge kararsız hale gelir ve çubuk yan tarafa eğilir. Bu bir dayanım değil, kararlılık (stabilite) sorunudur; gerilme akma sınırının çok altındayken bile oluşabilir.",
+    "Euler formülü kritik yükü verir: Pcr = π²·E·I / (K·L)². E elastisite modülü (N/mm²), I atalet momenti (mm⁴), L boy (mm), K uç bağlantı katsayısıdır (iki ucu mafsallı K=1, bir ucu ankastre diğeri serbest K=2, iki ucu ankastre K=0,5). Boy kare ile etki eder; boyu iki katına çıkarmak yükü dörtte birine indirir.",
+    "Narinlik oranı λ = K·L / i, burada i = √(I/A) atalet yarıçapıdır. λ büyüdükçe burkulma riski artar. Çelikte yaklaşık λ > 100 civarı Euler bölgesidir; daha kısa elemanlarda Johnson/deneysel formüller kullanılır.",
+    "Sayısal örnek: Ø20 mm çelik mil (E = 210 GPa = 210000 N/mm²), L = 1000 mm, iki ucu mafsallı. I = π·d⁴/64 = 7854 mm⁴. Pcr = π²·210000·7854 / 1000² ≈ 16280 N ≈ 16,3 kN. Narinlik: i = d/4 = 5 mm, λ = 1000/5 = 200. Boy 2000 mm olsaydı Pcr ≈ 4,07 kN olurdu."
+   ],
+   "analogy": "Plastik bir cetveli iki ucundan parmaklarınızla sıkıştırın: önce düz durur, sonra birden yana kıvrılır. Cetvel kopmadı, ezilmedi; sadece dik durma kararlılığını kaybetti. İşte burkulma budur.",
+   "mnemonic": "BUR-kulma = BUR-ulup kıvrılma. Basınç + Uzunluk + Rijitlik düşüklüğü: ince ve uzunsa 'bur'ulur. Boy karesiyle düşer: L² cezası.",
+   "etymology": "İngilizce 'buckle' sözcüğü Eski Fransızca 'bocle' (toka, bombe) ve Latince 'buccula' (küçük yanak/şişkinlik) kökünden gelir; eğilip bükülme anlamı kazanmıştır. Euler (1744) ilk kritik yük formülünü çıkardığı için 'Euler burkulması' denir. Türkçede 'burkmak' fiilinden türemiştir.",
+   "example": "Inventor'da 1,2 m boyunda, Ø25 mm bir hidrolik silindir pistonu kolu basınç altında çalışıyor. Gerilme hesabı güvenli çıksa bile Frame Analysis veya Stress Analysis'te Bifurcation (burkulma) modu çalıştırılıp yük çarpanı (load multiplier) kontrol edilir; çarpan 3'ün altındaysa çap büyütülür veya orta destek eklenir.",
+   "confusions": [
+    {
+     "term": "Ezilme (basınç dayanımı)",
+     "diff": "Ezilmede malzeme akma sınırında plastik şekil değiştirir; burkulmada ise yanal kararsızlıkla, akma sınırının altında göçer."
+    },
+    {
+     "term": "Eğilme",
+     "diff": "Eğilme yanal yüklerle başlar ve yük orantılıdır; burkulma eksenel basınçla ve kritik yükte aniden başlar."
+    },
+    {
+     "term": "Akma",
+     "diff": "Akma malzeme özelliğidir (Re); burkulma geometri ve rijitlik (E, I, L) özelliğidir."
+    }
+   ],
+   "related": [
+    "Narinlik oranı",
+    "Euler formülü",
+    "Atalet momenti",
+    "Kararlılık"
+   ],
+   "figure": {
+    "caption": "Solda kısa kolon ezilir, sağda uzun narin çubuk yanal sehimle burkulur; kritik yük boyun karesiyle düşer.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"70\" y=\"22\" fill=\"#1f2a37\" font-weight=\"bold\">Kısa kolon</text>\n<text x=\"270\" y=\"22\" fill=\"#1f2a37\" font-weight=\"bold\">Uzun narin çubuk</text>\n<line x1=\"40\" y1=\"190\" x2=\"140\" y2=\"190\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<rect x=\"80\" y=\"70\" width=\"20\" height=\"120\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<line x1=\"90\" y1=\"35\" x2=\"90\" y2=\"66\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<polygon points=\"84,62 96,62 90,70\" fill=\"#e8711a\"/>\n<text x=\"100\" y=\"52\" fill=\"#e8711a\">P</text>\n<text x=\"40\" y=\"215\" fill=\"#1f2a37\">Ezilir (basınç)</text>\n<line x1=\"250\" y1=\"200\" x2=\"350\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"3\"/>\n<path d=\"M300 200 C 330 160, 270 110, 300 55 C 312 40, 300 40, 300 40\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"8\" stroke-dasharray=\"1 0\"/>\n<path d=\"M300 200 L300 40\" fill=\"none\" stroke=\"#1f2a37\" stroke-dasharray=\"4 4\"/>\n<line x1=\"300\" y1=\"28\" x2=\"300\" y2=\"40\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<polygon points=\"294,36 306,36 300,44\" fill=\"#e8711a\"/>\n<text x=\"310\" y=\"34\" fill=\"#e8711a\">P</text>\n<line x1=\"300\" y1=\"130\" x2=\"322\" y2=\"130\" stroke=\"#e8711a\" stroke-width=\"1.5\"/>\n<text x=\"326\" y=\"134\" fill=\"#e8711a\">yanal sehim</text>\n<text x=\"245\" y=\"222\" fill=\"#1f2a37\">Eğilerek göçer (burkulma)</text>\n<text x=\"150\" y=\"130\" fill=\"#1f2a37\">Pcr = π²EI/(KL)²</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "İki ucu mafsallı bir çubuğun diğer her şeyi aynı kalırken boyu iki katına çıkarılırsa Euler kritik burkulma yükü ne olur?",
+    "options": [
+     "Yarıya düşer",
+     "Değişmez",
+     "Dörtte birine düşer",
+     "Sekizde birine düşer"
+    ],
+    "answer": 2,
+    "why": "Pcr = π²EI/(KL)² olduğundan Pcr, L² ile ters orantılıdır. Boy 2 katına çıkınca payda 4 kat artar, yük dörtte birine düşer."
+   }
+  },
+  {
+   "id": "talas-kaldirma-orani",
+   "term": "Talaş kaldırma oranı",
+   "en": "Material removal rate (MRR)",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "Talaş kaldırma oranı, birim zamanda iş parçasından kaldırılan malzeme hacmidir (mm³/dk veya cm³/dk).",
+   "explanation": [
+    "Talaşlı imalatın verimlilik ölçüsüdür. Aynı sürede ne kadar malzemeyi talaşa çevirdiğinizi gösterir; değer büyükse parça kısa sürede işlenir, ancak kesme kuvveti ve tezgâh gücü ihtiyacı da artar.",
+    "Frezelemede Q = ap · ae · vf. ap eksenel kesme derinliği (mm), ae radyal kesme genişliği (mm), vf tabla ilerleme hızı (mm/dk). vf = fz · z · n bağıntısıyla bulunur: fz diş başına ilerleme (mm/diş), z diş sayısı, n devir (dev/dk). Sonuç mm³/dk çıkar; 1000'e bölünürse cm³/dk olur.",
+    "Tornalamada Q = vc · f · ap. vc kesme hızı (m/dk), f devir başına ilerleme (mm/dev), ap kesme derinliği (mm). Bu birimlerle sonuç doğrudan cm³/dk çıkar. Gerekli kesme gücü kabaca Pc (kW) = Q (cm³/dk) · kc (N/mm²) / 60000 ile tahmin edilir (kc özgül kesme kuvveti).",
+    "Sayısal örnek (freze): fz = 0,1 mm/diş, z = 4, n = 2000 dev/dk → vf = 0,1·4·2000 = 800 mm/dk. ap = 3 mm, ae = 20 mm → Q = 3·20·800 = 48000 mm³/dk = 48 cm³/dk. Tornalama örneği: vc = 200 m/dk, f = 0,25 mm/dev, ap = 2 mm → Q = 200·0,25·2 = 100 cm³/dk."
+   ],
+   "analogy": "Ekmek bıçağıyla ekmek dilimlemeyi düşünün: dilimin kalınlığı, ekmeğin yüksekliği ve bıçağı ilerletme hızınız bir dakikada kaç cm³ ekmek kestiğinizi belirler. Üçünden biri iki katına çıkarsa kesilen miktar da iki katına çıkar.",
+   "mnemonic": "Q = ap · ae · vf: 'Aa-Ae-Vef' diye oku; derinlik, genişlik, hız. Üç çarpan, bir hacim: hepsi çarpılır, toplanmaz.",
+   "etymology": "İngilizce 'Material Removal Rate' (MRR) ifadesinin karşılığıdır. 'Talaş' Türkçede kesilip ayrılan ince parça, 'oran' ise birim zamandaki miktar anlamındadır. Formüldeki Q, İngilizce 'quantity/flow' (akış miktarı) simgesinden gelir.",
+   "example": "Atölyede St52 çelik bloğa Ø63 mm, 4 dişli yüz frezeyle kaba işleme yapılıyor: n = 1500 dev/dk, fz = 0,12 mm/diş, ap = 4 mm, ae = 40 mm. vf = 0,12·4·1500 = 720 mm/dk, Q = 4·40·720 = 115200 mm³/dk = 115,2 cm³/dk. Inventor CAM veya HSM simülasyonunda bu değer süre tahmininin temelidir; tezgâh gücü yetmiyorsa ap veya ae düşürülür.",
+   "confusions": [
+    {
+     "term": "İlerleme hızı (vf)",
+     "diff": "vf yalnızca takımın ilerleme çizgisel hızıdır (mm/dk); talaş kaldırma oranı bunu derinlik ve genişlikle çarparak hacim verir."
+    },
+    {
+     "term": "Kesme hızı (vc)",
+     "diff": "vc kesici kenarın iş parçasına göre çevresel hızıdır (m/dk); hacim değil hız bilgisi verir."
+    },
+    {
+     "term": "Talaş kalınlığı",
+     "diff": "Talaş kalınlığı tek bir kesmenin kesit boyutudur (mm); oran ise zamana bağlı toplam hacimdir."
+    }
+   ],
+   "related": [
+    "İlerleme hızı",
+    "Kesme hızı",
+    "Kesme derinliği",
+    "Özgül kesme kuvveti"
+   ],
+   "figure": {
+    "caption": "Frezede ap, ae ve vf çarpımı dakikada kaldırılan hacmi (kesikli kutu) verir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"20\" y=\"20\" fill=\"#1f2a37\" font-weight=\"bold\">Frezeleme: Q = ap · ae · vf</text>\n<rect x=\"40\" y=\"120\" width=\"320\" height=\"80\" fill=\"#4a90c2\" fill-opacity=\"0.35\" stroke=\"#1f2a37\"/>\n<rect x=\"40\" y=\"90\" width=\"190\" height=\"30\" fill=\"#ffffff\" stroke=\"#e8711a\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/>\n<text x=\"90\" y=\"110\" fill=\"#e8711a\">kaldırılan hacim</text>\n<line x1=\"40\" y1=\"120\" x2=\"230\" y2=\"120\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<circle cx=\"230\" cy=\"105\" r=\"22\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"230\" y1=\"105\" x2=\"230\" y2=\"60\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"260\" y1=\"60\" x2=\"330\" y2=\"60\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<polygon points=\"330,54 342,60 330,66\" fill=\"#e8711a\"/>\n<text x=\"262\" y=\"52\" fill=\"#e8711a\">vf (ilerleme, mm/dk)</text>\n<line x1=\"24\" y1=\"90\" x2=\"24\" y2=\"120\" stroke=\"#1f2a37\"/>\n<text x=\"4\" y=\"82\" fill=\"#1f2a37\">ap (derinlik)</text>\n<line x1=\"40\" y1=\"215\" x2=\"230\" y2=\"215\" stroke=\"#1f2a37\"/>\n<text x=\"70\" y=\"232\" fill=\"#1f2a37\">ae (radyal genişlik)</text>\n<text x=\"250\" y=\"170\" fill=\"#1f2a37\">ap=3, ae=20, vf=800</text>\n<text x=\"250\" y=\"188\" fill=\"#e8711a\" font-weight=\"bold\">Q = 48 cm³/dk</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bir frezelemede ap = 4 mm, ae = 10 mm ve vf = 500 mm/dk ise talaş kaldırma oranı kaçtır?",
+    "options": [
+     "2 cm³/dk",
+     "200 cm³/dk",
+     "2000 cm³/dk",
+     "20 cm³/dk"
+    ],
+    "answer": 3,
+    "why": "Q = ap·ae·vf = 4·10·500 = 20000 mm³/dk = 20 cm³/dk (1 cm³ = 1000 mm³)."
+   }
+  },
+  {
+   "id": "delik-esas-sistemi",
+   "term": "Delik esas sistemi",
+   "en": "Hole-basis system",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Delik esas sisteminde deliğin alt sapması sıfırdır (H deliği) ve delik toleransı sabit tutulur; farklı geçmeler yalnızca milin tolerans konumu değiştirilerek elde edilir.",
+   "explanation": [
+    "ISO 286-1 (TS EN ISO 286-1) iki geçme sistemi tanımlar: delik esas ve mil esas. Delik esas sisteminde delik her zaman H sınıfındadır: alt sapma EI = 0, üst sapma ES = +IT. Boşluklu, geçişli veya sıkı geçme, yalnızca mil harfi (g, k, p...) değiştirilerek seçilir.",
+    "Neden tercih edilir? Delik açmak ve ölçmek zordur; her ölçü için ayrı rayba, broş veya tampon mastar gerekir. Mil ise tornada ince ayarla istenen ölçüye getirilir. Delik toleransını sabitlemek takım ve mastar çeşidini azaltır, bu yüzden endüstride delik esas sistem yaygındır.",
+    "Sayısal örnek (Ø25 mm, 18-30 mm ölçü aralığı): IT7 = 21 µm, IT6 = 13 µm. H7 deliği: 0 / +0,021 mm. g6 mili: es = -0,007, ei = -0,020 mm. Boşluk en az 0,007 mm, en çok 0,021 + 0,020 = 0,041 mm (boşluklu geçme). k6 mili: +0,015 / +0,002 mm; en büyük boşluk 21 - 2 = 19 µm, en büyük sıkılık 15 µm (geçişli). p6 mili: +0,035 / +0,022 mm; en az sıkılık 22 - 21 = 1 µm, en çok 35 µm (sıkı geçme).",
+    "Gösterim: Ø25 H7/g6 yazılır; pay deliğin, payda milin toleransıdır. Mil esas sisteminde ise mil h sınıfında sabitlenir (es = 0) ve delik değişir; soğuk çekilmiş (h9/h11) hazır mil malzemesi kullanıldığında anlamlıdır."
+   ],
+   "analogy": "Kapı çerçevesi (delik) hep aynı ölçüde yapılır; kapıyı (mil) bazen biraz kısaltıp bol, bazen tam oturacak şekilde yontarsınız. Çerçeveyi her seferinde yeniden kesmezsiniz.",
+   "mnemonic": "H = Hep aynı delik. H7 deliğinin alt sınırı hep 0'dır; 'Hole = H', değişen şey milin harfidir.",
+   "etymology": "İngilizce 'hole-basis system of fits'; 'basis' tabandan gelir, yani delik 'taban/referans' alınır. H harfi İngilizce hole sözcüğünün baş harfidir; ISO deliklerde büyük, millerde küçük harf kullanır.",
+   "example": "Pompa gövdesinde Ø25 H7 rulman yatağı ve Ø25 g6 mil: Inventor'da delik ölçüsüne 'H7' sınıfı, mile 'g6' sınıfı girilir. Atölyede delik Ø25,000 ile Ø25,021 mm arasında rayba ile işlenir, mil Ø24,980-24,993 mm arasına tornalanır; en az 7 µm boşluk garanti edilir.",
+   "confusions": [
+    {
+     "term": "Mil esas sistemi",
+     "diff": "Milin üst sapması sıfırdır (h mili) ve geçme türü deliğin harfiyle (G, K, P...) değişir; delik esasın tersidir."
+    },
+    {
+     "term": "IT toleransı (tolerans derecesi)",
+     "diff": "IT bölge genişliğini (kaç µm), H/g gibi harf ise bölgenin sıfır çizgisine göre konumunu söyler."
+    },
+    {
+     "term": "Geçme (fit)",
+     "diff": "Geçme, delik ile milin birleşme sonucudur (boşluklu/geçişli/sıkı); delik esas sistem bu sonucu elde etme yöntemidir."
+    }
+   ],
+   "related": [
+    "ISO 286 tolerans sistemi",
+    "Boşluklu, geçişli ve sıkı geçme",
+    "Mil esas sistemi",
+    "Temel sapma ve IT derecesi"
+   ],
+   "figure": {
+    "caption": "Ø25 mm'de H7 deliği sabit kalır; g6 (boşluklu), k6 (geçişli) ve p6 (sıkı) millerinin sıfır çizgisine göre konumu geçmeyi belirler.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"200\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">Delik esas sistemi: Ø25 H7 sabit, mil değişir</text>\n<line x1=\"40\" y1=\"110\" x2=\"360\" y2=\"110\" stroke=\"#1f2a37\" stroke-width=\"2\" stroke-dasharray=\"6 3\"/>\n<text x=\"46\" y=\"104\" fill=\"#1f2a37\">Sıfır çizgisi (Ø25,000)</text>\n<rect x=\"60\" y=\"110\" width=\"50\" height=\"40\" fill=\"#e8711a\" opacity=\"0.85\"/>\n<text x=\"85\" y=\"132\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">H7</text>\n<text x=\"85\" y=\"165\" text-anchor=\"middle\" fill=\"#1f2a37\">0 / +21 µm</text>\n<text x=\"85\" y=\"178\" text-anchor=\"middle\" fill=\"#1f2a37\">sabit delik</text>\n<rect x=\"150\" y=\"118\" width=\"40\" height=\"20\" fill=\"#4a90c2\"/>\n<text x=\"170\" y=\"153\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">g6</text>\n<text x=\"170\" y=\"166\" text-anchor=\"middle\" fill=\"#1f2a37\">-7 / -20 µm</text>\n<text x=\"170\" y=\"204\" text-anchor=\"middle\" fill=\"#1f2a37\">boşluklu</text>\n<rect x=\"240\" y=\"96\" width=\"40\" height=\"14\" fill=\"#4a90c2\"/>\n<text x=\"260\" y=\"85\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">k6</text>\n<text x=\"260\" y=\"128\" text-anchor=\"middle\" fill=\"#1f2a37\">+15 / +2 µm</text>\n<text x=\"260\" y=\"204\" text-anchor=\"middle\" fill=\"#1f2a37\">geçiş</text>\n<rect x=\"320\" y=\"70\" width=\"40\" height=\"40\" fill=\"#4a90c2\"/>\n<text x=\"340\" y=\"62\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">p6</text>\n<text x=\"340\" y=\"128\" text-anchor=\"middle\" fill=\"#1f2a37\">+35 / +22 µm</text>\n<text x=\"340\" y=\"204\" text-anchor=\"middle\" fill=\"#1f2a37\">sıkı</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">Delik hep aynı; geçme türünü milin toleransı belirler.</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø25 H7/p6 geçmesinde H7 deliği 0/+0,021 mm, p6 mili +0,035/+0,022 mm ise bu geçme hangi türdür ve en az sıkılık nedir?",
+    "options": [
+     "Boşluklu geçme, en az boşluk 0,001 mm",
+     "Sıkı geçme, en az sıkılık 0,001 mm",
+     "Geçişli geçme, en çok boşluk 0,021 mm",
+     "Sıkı geçme, en az sıkılık 0,022 mm"
+    ],
+    "answer": 1,
+    "why": "Mil her durumda delikten büyüktür (en küçük mil 25,022 > en büyük delik 25,021), yani sıkı geçmedir. En az sıkılık = en küçük mil - en büyük delik = 22 - 21 = 1 µm = 0,001 mm."
+   }
+  },
+  {
+   "id": "kilavuz-cekme",
+   "term": "Kılavuz çekme",
+   "en": "Tapping",
+   "category": "İmalat teknikleri",
+   "short": "Kılavuz çekme, önceden delinmiş bir deliğin içine kılavuz adı verilen diş açıcı takımla iç (dişi) vida dişi açma işlemidir.",
+   "explanation": [
+    "Kılavuz, kesici kenarları olan sertleştirilmiş bir vida şeklindedir. Deliğe döndürülerek ilerletildiğinde dişleri talaş kaldırarak oluşturur. Önce uygun çapta matkap deliği açılır, sonra kılavuz çekilir. Matkap deliği çok küçükse kılavuz zorlanır ve kırılır; çok büyükse diş dolu çıkmaz, tutunma zayıflar.",
+    "Metrik normal vida için pratik formül: matkap çapı = anma çapı M - hatve P (mm). Örnek M8x1,25: 8 - 1,25 = 6,75 mm, pratikte Ø6,8 mm matkap. M10x1,5: 10 - 1,5 = 8,5 mm. M6x1: 6 - 1 = 5 mm.",
+    "Elle çekmede genellikle 3'lü set kullanılır: ön (1), orta (2) ve bitirme (3) kılavuzu; yükü paylaştırır. Makinede ise tek kılavuz kullanılır. Her 1-2 tur ilerledikten sonra talaşı kırmak için yarım tur geri çevrilir; kesme yağı kullanılır. Kör delikte diş boyu bittikten sonra boşta bir miktar (en az 2-3 diş) derinlik bırakılır, çünkü kılavuzun ucu dişsiz kısım ister.",
+    "Alternatif olarak talaşsız (form) kılavuzlar dişi kesmek yerine malzemeyi plastik olarak şekillendirir; bunlar için matkap deliği biraz daha büyüktür (M8x1,25 için yaklaşık Ø7,4 mm) ve yalnızca sünek malzemelerde (alüminyum, düşük karbonlu çelik) kullanılır."
+   ],
+   "analogy": "Somunun içindeki spiral oluğu elle oyduğunuzu düşünün: delik çok dar olursa takım sıkışıp kırılır, çok geniş olursa oluk sığ kalır.",
+   "mnemonic": "Kılavuz yol açar: önce matkap deliği (M - P), sonra kılavuz. 'Matkap = M eksi P' diye tekrar edin.",
+   "etymology": "'Kılavuz' Türkçede rehber, yol gösterici anlamına gelir; takım, vida dişinin yolunu açtığı için bu adı almıştır. İngilizce takım adı 'tap', işlemin adı 'tapping'dir.",
+   "example": "Alüminyum plakaya M8x1,25 civata yuvası: Ø6,8 mm matkapla 20 mm derinlikte delik açılır, elle ön, orta ve bitirme kılavuzu sırasıyla çekilir, 15 mm diş boyu elde edilir. Inventor'da Delik aracında 'Dişli' seçeneği işaretlenip M8x1,25 seçildiğinde Ø6,8 matkap çapı otomatik gelir ve teknik resimde M8x1,25 - 15 olarak ölçülendirilir.",
+   "confusions": [
+    {
+     "term": "Pafta çekme",
+     "diff": "Pafta, mil veya çubuğun dışına (erkek) diş açar; kılavuz ise deliğin içine (dişi) diş açar."
+    },
+    {
+     "term": "Delme",
+     "diff": "Delme yalnızca delik açar; kılavuz çekme o deliğe vida dişi işler ve delmeden sonra yapılır."
+    },
+    {
+     "term": "Torna ile diş açma",
+     "diff": "Tornada diş, tek ağızlı bıçak ve kontrollü ilerleme ile kesilir; kılavuzda hatveyi takımın kendi profili belirler."
+    }
+   ],
+   "related": [
+    "Matkap deliği çapı",
+    "Vida hatvesi",
+    "Pafta",
+    "Talaşsız (form) kılavuz"
+   ],
+   "figure": {
+    "caption": "M8x1,25 için önce Ø6,8 mm matkap deliği açılır, sonra kılavuz dişi keser; iç çap yaklaşık Ø6,65 mm olur.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"200\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1f2a37\" font-weight=\"bold\">M8x1,25 kılavuz çekme: önce matkap, sonra diş</text>\n<text x=\"100\" y=\"40\" text-anchor=\"middle\" fill=\"#1f2a37\">1) Ø6,8 matkap deliği</text>\n<rect x=\"40\" y=\"55\" width=\"120\" height=\"120\" fill=\"#4a90c2\" opacity=\"0.35\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<rect x=\"85\" y=\"55\" width=\"30\" height=\"105\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<line x1=\"85\" y1=\"190\" x2=\"115\" y2=\"190\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"100\" y=\"205\" text-anchor=\"middle\" fill=\"#e8711a\" font-weight=\"bold\">6,8 mm</text>\n<text x=\"300\" y=\"40\" text-anchor=\"middle\" fill=\"#1f2a37\">2) Kılavuz diş açar</text>\n<rect x=\"240\" y=\"55\" width=\"120\" height=\"120\" fill=\"#4a90c2\" opacity=\"0.35\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<polygon points=\"285,55 300,55 300,160 285,160\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<polygon points=\"300,55 315,55 315,160 300,160\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<path d=\"M285 70 L277 74 L285 78 M285 90 L277 94 L285 98 M285 110 L277 114 L285 118 M315 70 L323 74 L315 78 M315 90 L323 94 L315 98 M315 110 L323 114 L315 118\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<rect x=\"293\" y=\"20\" width=\"14\" height=\"60\" fill=\"#e8711a\" opacity=\"0.85\"/>\n<text x=\"300\" y=\"205\" text-anchor=\"middle\" fill=\"#e8711a\" font-weight=\"bold\">Ø8 dış, ~Ø6,65 diş dibi</text>\n<line x1=\"170\" y1=\"115\" x2=\"230\" y2=\"115\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<polygon points=\"230,110 240,115 230,120\" fill=\"#1f2a37\"/>\n<text x=\"200\" y=\"230\" text-anchor=\"middle\" fill=\"#1f2a37\">Matkap çapı = M - P = 8 - 1,25 = 6,75 → 6,8 mm</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "M10x1,5 dişi için hangi matkap çapı uygundur?",
+    "options": [
+     "Ø8,0 mm",
+     "Ø9,0 mm",
+     "Ø8,5 mm",
+     "Ø10,5 mm"
+    ],
+    "answer": 2,
+    "why": "Matkap çapı = M - P = 10 - 1,5 = 8,5 mm. Ø8 çok küçük (kılavuz kırılır), Ø9 ve Ø10,5 çok büyük (diş eksik kalır)."
+   }
+  },
+  {
+   "id": "aluminyum-6061-7075",
+   "term": "Alüminyum 6061 / 7075",
+   "en": "Aluminium alloys 6061 and 7075",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "6061 magnezyum-silisyumlu, kaynaklanabilir genel amaçlı alüminyumdur; 7075 çinko-magnezyum-bakırlı, çok daha yüksek mukavemetli ama ergitme kaynağına uygun olmayan havacılık alaşımıdır.",
+   "explanation": [
+    "Alüminyum alaşımlarında dört haneli kodun ilk hanesi ana alaşım elementini gösterir: 6xxx magnezyum + silisyum (Mg2Si çökeltisiyle sertleşir), 7xxx çinko + magnezyum (+ bakır). Yoğunlukları yaklaşık 2,70-2,81 g/cm³, yani çeliğin yaklaşık üçte biri.",
+    "T6 hali: çözeltiye alma (6061 için yaklaşık 530 °C, 7075 için yaklaşık 480 °C), suda su verme, sonra suni yaşlandırma (6061 için yaklaşık 160-175 °C, 7075 için yaklaşık 120 °C). Tipik değerler: 6061-T6 Rp0,2 ≈ 275 MPa, Rm ≈ 310 MPa; 7075-T6 Rp0,2 ≈ 503 MPa, Rm ≈ 572 MPa.",
+    "Seçim kuralı: kaynak, eloksal, profil ekstrüzyonu ve düşük maliyet gerekiyorsa 6061. En yüksek mukavemet/ağırlık ve talaşlı imalat gerekiyorsa 7075. 7075 ergitme kaynağında sıcak çatlar ve gerilmeli korozyon çatlağına daha duyarlıdır.",
+    "Sayısal örnek: 10 x 20 mm (200 mm²) kesitli çubukta akmaya ulaşan çekme kuvveti F = Rp0,2 x A: 6061-T6 için 275 x 200 = 55 000 N = 55 kN; 7075-T6 için 503 x 200 ≈ 100,6 kN. Aynı kesitte yaklaşık iki kat yük."
+   ],
+   "analogy": "6061 sağlam ve uysal bir iş çizmesi gibidir: her yere uyar, yamanır (kaynak) ve ucuzdur. 7075 yarış ayakkabısıdır: çok hafif ve çok güçlü, ama yamayı sevmez.",
+   "mnemonic": "6 = altı: 'kaynağın altından kalkar' (6061 kaynaklanır). 7 = yedi kat güçlü ama kaynağa yetmez (7075 uçak alaşımı).",
+   "etymology": "Dört haneli numaralama Aluminum Association (ABD) sistemidir. 7075 1940'larda Japonya'da (Sumitomo) geliştirilip havacılıkta yaygınlaşmıştır. Alüminyum adı Latince 'alumen' (şap) sözcüğünden gelir. T6, 'çözeltiye alma + suni yaşlandırma' ısıl işlem koduna denir.",
+   "example": "Inventor'da 100 x 100 x 20 mm fikstür plakası tasarlıyorsun: hacim 200 cm³, 6061 ile kütle 200 x 2,70 = 540 g. Kaynaklı çerçeveye bağlanacaksa 6061-T6. Yüksek yüklü, kaynaksız, CNC ile işlenen kol için 7075-T6: kütle 200 x 2,81 = 562 g, taşıma kapasitesi yaklaşık iki kat.",
+   "confusions": [
+    {
+     "term": "Alüminyum 5083 (Al-Mg)",
+     "diff": "Isıl işlemle değil soğuk işle sertleşir; denizcilikte kaynaklı yapıda kullanılır, T6 çökelti sertleşmesi yoktur."
+    },
+    {
+     "term": "Çelik S355",
+     "diff": "Akma sınırı 355 MPa civarıdır ama yoğunluğu 7,85 g/cm³; 7075-T6'dan hem ağırdır hem özgül mukavemeti düşüktür."
+    },
+    {
+     "term": "T651",
+     "diff": "Çözeltiye alma ve su vermeden sonra %1,5-3 gerdirilerek gerilimi giderilmiş, ardından yaşlandırılmış levha halidir; talaşlı imalatta çarpılma daha azdır."
+    }
+   ],
+   "related": [
+    "Çökelti sertleşmesi (T6)",
+    "Akma sınırı Rp0,2",
+    "Eloksal",
+    "Özgül mukavemet"
+   ],
+   "figure": {
+    "caption": "Gerilme-şekil değiştirme: 7075-T6 çok daha yüksek akma sınırına, 6061-T6 daha fazla süneklik ve kaynaklanabilirliğe sahiptir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<line x1=\"50\" y1=\"200\" x2=\"370\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"25\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<text x=\"210\" y=\"226\" text-anchor=\"middle\" fill=\"#1f2a37\">Birim şekil değiştirme (uzama)</text>\n<text x=\"14\" y=\"115\" fill=\"#1f2a37\" transform=\"rotate(-90 14 115)\" text-anchor=\"middle\">Gerilme (MPa)</text>\n<path d=\"M50 200 L110 120 L160 100 L230 95 L260 100\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<path d=\"M50 200 L130 55 L170 45 L200 50\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<line x1=\"50\" y1=\"120\" x2=\"110\" y2=\"120\" stroke=\"#4a90c2\" stroke-dasharray=\"4\"/>\n<line x1=\"50\" y1=\"55\" x2=\"130\" y2=\"55\" stroke=\"#e8711a\" stroke-dasharray=\"4\"/>\n<text x=\"55\" y=\"135\" fill=\"#4a90c2\">275</text><text x=\"55\" y=\"50\" fill=\"#e8711a\">503</text>\n<text x=\"200\" y=\"125\" fill=\"#4a90c2\">6061-T6: Rp0,2 ≈ 275 MPa</text>\n<text x=\"200\" y=\"140\" fill=\"#4a90c2\">daha sünek, kaynaklanır</text>\n<text x=\"215\" y=\"62\" fill=\"#e8711a\">7075-T6: Rp0,2 ≈ 503 MPa</text>\n<text x=\"215\" y=\"78\" fill=\"#e8711a\">daha sert, kaynaklanmaz</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Kaynakla birleştirilecek hafif bir makine çerçevesi için hangi alaşım daha uygundur?",
+    "options": [
+     "7075-T6, çünkü en yüksek mukavemeti verir",
+     "7075-T6, çünkü kaynak sonrası kendiliğinden sertleşir",
+     "6061-T6, çünkü ergitme kaynağıyla birleştirilebilir",
+     "İkisi de aynı, kaynak davranışları aynıdır"
+    ],
+    "answer": 2,
+    "why": "6061 (Al-Mg-Si) iyi kaynaklanır; 7075 ergitme kaynağında sıcak çatlama sorunu yaşar. Kaynak ısısı ısıdan etkilenen bölgede T6 mukavemetini her iki alaşımda da düşürür."
+   }
+  },
+  {
+   "id": "ilogic",
+   "term": "iLogic",
+   "en": "iLogic (rule-based design automation in Autodesk Inventor)",
+   "category": "CAD/CAM/CAE",
+   "short": "iLogic, Inventor'da parametreleri ve koşulları kural (kod) olarak yazıp modelin ve çizimin ölçü, bileşen ve özelliklerini otomatik değiştiren kural tabanlı tasarım otomasyonudur.",
+   "explanation": [
+    "Inventor'da parametreler (ölçüler, kullanıcı parametreleri) modeli sürer. iLogic bunun üstüne VB.NET tabanlı kurallar ekler: If/Then/Else, döngü, parametre okuma-yazma, bileşen bastırma (Suppress), iProperty yazma, form oluşturma, çizim güncelleme.",
+    "Kural bir parça, montaj veya çizim içine gömülür; parametre değişince veya olay (belge açılması, kayıt) olunca tetiklenebilir. Böylece 'genişliği yaz, gerisini model hesaplasın' çalışma biçimi kurulur.",
+    "Sayısal örnek: Genislik = 1200 mm, kaburga aralığı en çok 400 mm olsun. Aralık sayısı = ceil(1200 / 400) = 3, kaburga sayısı = 3 + 1 = 4 (uçlar dahil). Genislik 600 mm olursa ceil(600/400) = 2 aralık, 3 kaburga olur; kural bunu elle müdahalesiz hesaplar.",
+    "Örnek kural: If Genislik > 800 Then DelikSayisi = 6 Else DelikSayisi = 4 (Genislik mm). Sac kalınlığı, flanş boyu, standart cıvata seçimi, malzeme ve kütle iProperty'si gibi tekrarlayan işler aynı şekilde otomatikleşir."
+   ],
+   "analogy": "Parametreler bir mutfak makinesinin düğmeleri ise iLogic, düğmeye göre kendi kendine tarif seçen programdır: 'Yarım porsiyon' deyince malzemeyi ve süreyi kendisi değiştirir.",
+   "mnemonic": "i + Logic: Inventor'ın 'i'si ile mantık. Model benim kuralımla düşünür.",
+   "etymology": "İngilizce 'logic' (mantık), Yunanca 'logos' kökünden gelir; baştaki 'i' Inventor'ı çağrıştırır. iLogic başlangıçta Autodesk'in Inventor için geliştirdiği bir eklentiydi, sonra ürünün parçası oldu.",
+   "example": "Sac kapak ailesi: En = 450 mm, Boy = 900 mm. Kural: Boy > 800 ise 3 mm sac ve 6 montaj deliği; yoksa 2 mm ve 4 delik. Tek parça dosyasından yüzlerce varyant, çizim, malzeme listesi ve DXF çıktısı elle çizmeden üretilir.",
+   "confusions": [
+    {
+     "term": "Parametre",
+     "diff": "Parametre tek bir değerdir (ör. 450 mm); iLogic bu değerleri koşullara göre değiştiren kuraldır."
+    },
+    {
+     "term": "Inventor API / eklenti",
+     "diff": "API ile derlenmiş eklenti yazılır; iLogic model içinde saklanan, derleme gerektirmeyen hafif kuraldır."
+    },
+    {
+     "term": "Tasarım tablosu (Excel)",
+     "diff": "Tablo değerleri satır satır listeler; iLogic koşul ve hesap yapabilir."
+    }
+   ],
+   "related": [
+    "Kullanıcı parametresi",
+    "iProperties",
+    "Parametrik modelleme",
+    "Inventor API"
+   ],
+   "figure": {
+    "caption": "Parametre değişince iLogic kuralı tetiklenir ve model kaburga sayısını kendisi günceller.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6 z\" fill=\"#1f2a37\"/></marker></defs>\n<rect x=\"15\" y=\"20\" width=\"110\" height=\"60\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"70\" y=\"45\" text-anchor=\"middle\" fill=\"#1f2a37\">Genislik = 1200</text><text x=\"70\" y=\"65\" text-anchor=\"middle\" fill=\"#1f2a37\">(parametre)</text>\n<line x1=\"125\" y1=\"50\" x2=\"165\" y2=\"50\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<rect x=\"170\" y=\"20\" width=\"110\" height=\"60\" fill=\"#fff\" stroke=\"#e8711a\" stroke-width=\"2\"/><text x=\"225\" y=\"45\" text-anchor=\"middle\" fill=\"#e8711a\">iLogic kuralı</text><text x=\"225\" y=\"65\" text-anchor=\"middle\" fill=\"#1f2a37\">If / Then / Else</text>\n<line x1=\"280\" y1=\"50\" x2=\"320\" y2=\"50\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<rect x=\"325\" y=\"20\" width=\"62\" height=\"60\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"356\" y=\"45\" text-anchor=\"middle\" fill=\"#1f2a37\">Model</text><text x=\"356\" y=\"65\" text-anchor=\"middle\" fill=\"#1f2a37\">güncellenir</text>\n<text x=\"20\" y=\"115\" fill=\"#1f2a37\">Önce: 600 mm, 3 kaburga</text>\n<rect x=\"20\" y=\"125\" width=\"150\" height=\"50\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"57\" y1=\"125\" x2=\"57\" y2=\"175\" stroke=\"#4a90c2\" stroke-width=\"3\"/><line x1=\"95\" y1=\"125\" x2=\"95\" y2=\"175\" stroke=\"#4a90c2\" stroke-width=\"3\"/><line x1=\"133\" y1=\"125\" x2=\"133\" y2=\"175\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<text x=\"215\" y=\"115\" fill=\"#1f2a37\">Sonra: 1200 mm, 4 kaburga</text>\n<rect x=\"215\" y=\"125\" width=\"170\" height=\"50\" fill=\"#fff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<line x1=\"249\" y1=\"125\" x2=\"249\" y2=\"175\" stroke=\"#e8711a\" stroke-width=\"3\"/><line x1=\"283\" y1=\"125\" x2=\"283\" y2=\"175\" stroke=\"#e8711a\" stroke-width=\"3\"/><line x1=\"317\" y1=\"125\" x2=\"317\" y2=\"175\" stroke=\"#e8711a\" stroke-width=\"3\"/><line x1=\"351\" y1=\"125\" x2=\"351\" y2=\"175\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"200\" y=\"215\" text-anchor=\"middle\" fill=\"#1f2a37\">Parametre değişir, kural tetiklenir, sayı otomatik hesaplanır</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Kural: 'If Genislik > 800 Then DelikSayisi = 6 Else DelikSayisi = 4'. Genislik = 900 mm girilirse DelikSayisi kaç olur?",
+    "options": [
+     "4",
+     "5",
+     "900",
+     "6"
+    ],
+    "answer": 3,
+    "why": "900 > 800 koşulu doğrudur, Then dalı çalışır ve DelikSayisi = 6 olur. Else dalı (4) yalnızca Genislik 800 mm veya altındaysa çalışır."
+   }
+  }
+ ]
+}
