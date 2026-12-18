@@ -1,0 +1,330 @@
+{
+ "date": "2026-12-19",
+ "generated_at": "2026-12-18T22:39:35+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "rulman-yatagi-ucp-ucf",
+   "term": "Rulman yatağı (UCP/UCF)",
+   "en": "Pillow block / flange bearing unit (UCP / UCF)",
+   "category": "Makine elemanları",
+   "short": "Rulman yatağı (UCP/UCF), içine küresel dış yüzeyli UC tipi rulmanın oturduğu, cıvatayla gövdeye bağlanan hazır yatak gövdesidir; UCP ayaklı, UCF kare flanşlıdır.",
+   "explanation": [
+    "Bir mil dönerken bir yere tutunmalıdır. Rulman yatağı (bearing unit), rulmanı ve onu taşıyan dökme gövdeyi (genelde gri dökme demir) tek parça gibi sunar. İçindeki UC serisi rulmanın dış yüzeyi küreseldir, gövdenin içi de küresel olduğundan rulman birkaç derece eğilip montaj hizasızlığını kendi alır. Mile ise iç halkadaki iki ayar vidasıyla (set screw) veya eksantrik bilezikle sabitlenir.",
+    "Harf kodu: UC = küresel dış yüzeyli, ayar vidalı ek (insert) rulman, P = Pillow block (ayaklı gövde), F = Flange (kare flanşlı gövde). UCP bir ayak üzerinde 2 cıvata ile, UCF ise 4 delikli kare flanşla yüzeye bağlanır. UCP mil eksenine paralel zemine, UCF mil eksenine dik duvara/plakaya montaj için uygundur.",
+    "Sayı kodu mil çapını verir: 04 ve üstü için son iki hane x 5 = delik çapı (mm). UC205 için 05 x 5 = 25 mm, UC208 için 08 x 5 = 40 mm. Aynı rulman farklı gövdelere takılabilir: UCP205 ayaklı, UCF205 flanşlı yataktır, ikisinin de mil çapı 25 mm'dir.",
+    "Sayısal örnek: UC205 rulmanının dinamik yük sayısı kabaca C = 14 kN'dur. Eşdeğer yük P = 2 kN iken bilyalı rulman ömrü L10 = (C/P)^3 x 10^6 devir = (14/2)^3 x 10^6 = 343 x 10^6 devirdir. n = 1450 dev/dk'da ömür 343x10^6 / (1450 x 60) ≈ 3940 saattir. Yük 2 kN yerine 4 kN olsa ömür (14/4)^3 = 42,9 milyon devire, yani sekizde birine iner."
+   ],
+   "analogy": "Rulman yatağı, mili tutan hazır bir 'kapı menteşesi bloğudur': menteşeyi (rulman) ve çerçevesini (gövde) ayrı ayrı tasarlamazsınız, hazır bloğu duvara 2 veya 4 vida ile çakarsınız. UCP zemine oturan tabure gibi, UCF duvara asılan raf gibidir.",
+   "mnemonic": "UCP: P = Pillow, ayak (zemine yatar). UCF: F = Flanş, köşeli plaka (duvara yapışır). Çap için: son iki hane çarpı 5, 205 -> 25 mm.",
+   "etymology": "Pillow block: İngilizce, mili yastık gibi taşıyan blok (pillow = yastık). Flange: Eski Fransızca flanche, çıkıntılı kenar. UC: endüstri jargonunda ayar vidalı ek (insert) rulman serisi.",
+   "example": "Bantlı konveyörde 25 mm çaplı tahrik miline iki taraftan UCP205 yatak takılır. Inventor'da yatak deliği işlemezsiniz; yalnızca ayakların M12 cıvata deliklerini ve montaj yüzeyinin düzlüğünü çizersiniz. İki yatağın ortak ekseni birkaç derece kaçarsa küresel yapı tolere eder, hata büyükse ömür düşer. Duvar plakasına dik takılacaksa UCF205 seçilir ve 4 delik plakaya açılır.",
+   "confusions": [
+    {
+     "term": "Silindirik rulman yatağı (düz gövdeli)",
+     "diff": "Dış yüzeyi silindirik olduğundan hiza almaz ve gövde deliği H7 ile işlenmeli; UC rulman küresel olduğu için hizasızlığa toleranslıdır."
+    },
+    {
+     "term": "UCP ile UCF",
+     "diff": "Aynı rulman, farklı gövde: UCP ayaklı (2 cıvata), UCF kare flanşlı (4 cıvata)."
+    },
+    {
+     "term": "Yataklı rulman (ayrı rulman + ayrı gövde)",
+     "diff": "Rulman yatağı (unit) rulmanı gövdeyle birlikte hazır sunar; ayrı rulmanda gövde deliğini sizin işlemeniz gerekir."
+    }
+   ],
+   "related": [
+    "Rulman",
+    "Ayar vidası",
+    "Mil toleransı (h6/g6)",
+    "Dinamik yük sayısı (C)"
+   ],
+   "figure": {
+    "caption": "UCP (ayaklı, 2 cıvata) ve UCF (kare flanşlı, 4 cıvata) rulman yatağı, önden görünüş.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"100\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">UCP (ayaklı)</text>\n<text x=\"300\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">UCF (kare flanşlı)</text>\n<g stroke=\"#1f2a37\" stroke-width=\"2\" fill=\"none\">\n<path d=\"M60 150 A40 40 0 0 1 140 150 Z\" fill=\"#dbe8f3\"/>\n<rect x=\"40\" y=\"150\" width=\"120\" height=\"14\" fill=\"#dbe8f3\"/>\n<circle cx=\"100\" cy=\"118\" r=\"26\" fill=\"#ffffff\"/>\n<circle cx=\"100\" cy=\"118\" r=\"14\" fill=\"#e8711a\" fill-opacity=\"0.25\"/>\n<rect x=\"240\" y=\"60\" width=\"120\" height=\"120\" rx=\"6\" fill=\"#dbe8f3\"/>\n<circle cx=\"300\" cy=\"120\" r=\"30\" fill=\"#ffffff\"/>\n<circle cx=\"300\" cy=\"120\" r=\"16\" fill=\"#e8711a\" fill-opacity=\"0.25\"/>\n</g>\n<g fill=\"#1f2a37\"><circle cx=\"52\" cy=\"157\" r=\"3\"/><circle cx=\"148\" cy=\"157\" r=\"3\"/>\n<circle cx=\"250\" cy=\"70\" r=\"3\"/><circle cx=\"350\" cy=\"70\" r=\"3\"/><circle cx=\"250\" cy=\"170\" r=\"3\"/><circle cx=\"350\" cy=\"170\" r=\"3\"/></g>\n<line x1=\"100\" y1=\"118\" x2=\"150\" y2=\"96\" stroke=\"#4a90c2\" stroke-width=\"1.5\"/>\n<text x=\"152\" y=\"94\" fill=\"#4a90c2\">mil deliği (UC205: 25 mm)</text>\n<text x=\"100\" y=\"190\" text-anchor=\"middle\" fill=\"#1f2a37\">2 cıvata, zemine/ayağa</text>\n<text x=\"300\" y=\"200\" text-anchor=\"middle\" fill=\"#1f2a37\">4 cıvata, düşey duvara/plakaya</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#e8711a\">İçindeki UC rulmanı küresel dış yüzeyle hizayı kendi alır</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Konveyör mili 40 mm çapında ve yatak, düşey bir duvar plakasına 4 cıvatayla bağlanacak. Hangi yatak seçilir?",
+    "options": [
+     "UCP205",
+     "UCF205",
+     "UCP208",
+     "UCF208"
+    ],
+    "answer": 3,
+    "why": "40 mm mil için son iki hane x 5 = 40 -> 08, yani 208 serisi; düşey plakaya 4 cıvata flanşlı gövde (UCF) ile bağlanır. UCF208 doğrudur; 205 serisi 25 mm'dir, UCP ise ayaklıdır."
+   }
+  },
+  {
+   "id": "raybalama",
+   "term": "Raybalama",
+   "en": "Reaming",
+   "category": "İmalat teknikleri",
+   "short": "Raybalama, önceden delinmiş bir deliğin çok az talaş (0,1-0,3 mm çapta) alınarak dar toleransa (örn. H7) ve pürüzsüz yüzeye getirilmesi işlemidir.",
+   "explanation": [
+    "Matkap delik açar ama delik hafif büyük, oval ve pürüzlü çıkar. Rayba (reamer), birden fazla ağzı olan bir kesicidir ve bu deliğin içinden geçerek çok ince bir tabaka alır. Sonuç: ölçü hassastır (genelde IT7, yani H7) ve yüzey pürüzlülüğü Ra yaklaşık 0,8-1,6 µm olur.",
+    "Önemli kural: rayba mevcut deliği izler, delik eksenini düzeltmez. Konum veya dikliği düzeltmek için delme/kaba işleme sonrası delik tornalama gerekir. Rayba için pay küçük bırakılır: çapta yaklaşık 0,1-0,3 mm (küçük çaplarda alt değer). Fazla pay rayba ağızlarını eğer, az pay ise ağızları kesmek yerine sürter ve yüzeyi bozar.",
+    "Kesme koşulları: raybalamada devir delmenin kabaca yarısı, ilerleme ise delmenin yaklaşık iki katıdır. Çelikte vc ≈ 10 m/dk alınırsa Ø10 için n = 1000 x vc / (π x D) = 1000 x 10 / (π x 10) ≈ 318 dev/dk olur. İlerleme f = 0,3 mm/dev ise vf = n x f ≈ 318 x 0,3 ≈ 95 mm/dk'dır.",
+    "Sayısal örnek: Ø10 H7 delik istiyorsunuz. Ø9,8 matkapla delersiniz, pay 10 - 9,8 = 0,2 mm (çapta), yani yarıçapta kenar başına 0,1 mm. Ø10 H7 toleransı 0/+0,015 mm'dir (IT7, 6-10 mm aralığı), yani delik 10,000-10,015 mm arasında kalmalıdır. Rayba geri çekilirken de aynı yönde döner (ters çevrilmez)."
+   ],
+   "analogy": "Taş yontuculuğu gibi düşünün: matkap baltayla yontmaktır, raybalama ise en son ince zımpara kağıdıyla geçmektir. Ölçüyü tam oturtur, yüzeyi ipek gibi yapar, ama eğri yontulmuş bir taşın eğriliğini düzeltmez.",
+   "mnemonic": "RAYba = 'RAY'a oturtur: delik tam 'ray' gibi pürüzsüz ve kayar. Sesi 'reamer' (rimer) -> 'rayba'. Pay formülü: matkap = nominal - 0,2 mm.",
+   "etymology": "İngilizce reamer, 'ream' fiilinden (deliği genişletmek/düzeltmek). Türkçedeki 'rayba' sanayi kökenli bir alıntıdır; Almanca Reibahle'deki 'reiben' (sürtmek) kesicinin delik duvarına sürterek ince talaş almasını anlatır.",
+   "example": "Inventor'da bir flanş parçasında Ø10 H7 dübel pimi deliği tanımlarsınız (delik aracında ISO toleransı H7). CAM veya atölye operasyonu: önce Ø9,8 delme, sonra Ø10 H7 rayba. Ø12 H7 için 11,8 mm matkap kullanılır. Pim tam oturmuyorsa delik ölçüsünü kontrol için tampon mastarla (geçer/geçmez) ölçersiniz.",
+   "confusions": [
+    {
+     "term": "Delik tornalama (boring)",
+     "diff": "Delik tornalama delik eksenini ve konumu düzeltebilir; rayba yalnızca ölçü ve yüzeyi iyileştirir, kılavuz deliği izler."
+    },
+    {
+     "term": "Delme",
+     "diff": "Delme deliği ilk kez açar (kaba ölçü), raybalama aynı deliği ince bitirir."
+    },
+    {
+     "term": "Honlama",
+     "diff": "Honlama taşla yapılan çok ince son işlemdir (IT5-IT6, Ra < 0,4 µm), raybalama kesici ağızlarla yapılır."
+    }
+   ],
+   "related": [
+    "Delme",
+    "Delik tornalama",
+    "ISO toleransı H7",
+    "Yüzey pürüzlülüğü (Ra)"
+   ],
+   "figure": {
+    "caption": "Delme sonrası Ø9,8 delik, rayba ile Ø10 H7 ölçüsüne getirilir; pay çapta 0,2 mm.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\">\n<rect x=\"0\" y=\"0\" width=\"400\" height=\"240\" fill=\"#ffffff\"/>\n<text x=\"100\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Önce: delme</text>\n<text x=\"300\" y=\"18\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1f2a37\">Sonra: raybalama</text>\n<g stroke=\"#1f2a37\" stroke-width=\"2\">\n<rect x=\"40\" y=\"40\" width=\"120\" height=\"110\" fill=\"#dbe8f3\"/>\n<rect x=\"240\" y=\"40\" width=\"120\" height=\"110\" fill=\"#dbe8f3\"/>\n</g>\n<rect x=\"88\" y=\"40\" width=\"24\" height=\"110\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n<rect x=\"286\" y=\"40\" width=\"28\" height=\"110\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/>\n<g stroke=\"#e8711a\" stroke-width=\"3\"><line x1=\"88\" y1=\"40\" x2=\"88\" y2=\"150\"/><line x1=\"112\" y1=\"40\" x2=\"112\" y2=\"150\"/></g>\n<line x1=\"88\" y1=\"165\" x2=\"112\" y2=\"165\" stroke=\"#1f2a37\"/>\n<text x=\"100\" y=\"180\" text-anchor=\"middle\" fill=\"#1f2a37\">Ø9,8 (pürüzlü)</text>\n<line x1=\"286\" y1=\"165\" x2=\"314\" y2=\"165\" stroke=\"#1f2a37\"/>\n<text x=\"300\" y=\"180\" text-anchor=\"middle\" fill=\"#1f2a37\">Ø10 H7 (pürüzsüz)</text>\n<polygon points=\"168,95 228,95 228,88 238,98 228,108 228,101 168,101\" fill=\"#4a90c2\"/>\n<text x=\"198\" y=\"82\" text-anchor=\"middle\" fill=\"#4a90c2\">ray</text>\n<text x=\"200\" y=\"210\" text-anchor=\"middle\" fill=\"#e8711a\">Pay: yalnızca 0,2 mm çapta (kenar başına 0,1 mm)</text>\n<text x=\"200\" y=\"228\" text-anchor=\"middle\" fill=\"#1f2a37\">Ölçü ve yüzey düzelir, konum hatası düzelmez</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø12 H7 bir delik raybalanacak. Raybalamadan önce hangi matkap çapı en uygundur?",
+    "options": [
+     "Ø12,0 mm",
+     "Ø11,8 mm",
+     "Ø11,0 mm",
+     "Ø11,5 mm"
+    ],
+    "answer": 1,
+    "why": "Rayba için pay çapta yaklaşık 0,1-0,3 mm bırakılır; 12 - 0,2 = 11,8 mm. Ø12,0 matkap pay bırakmaz, Ø11,0 ve Ø11,5 ise payı fazla bırakıp rayba ağızlarını zorlar."
+   }
+  },
+  {
+   "id": "goodman-diyagrami",
+   "term": "Goodman diyagramı",
+   "en": "Goodman diagram",
+   "category": "Mukavemet ve analiz",
+   "short": "Goodman diyagramı, değişken yük altındaki parçanın ortalama gerilmesi (σm) ile gerilme genliği (σa) arasındaki ilişkiyi çizen ve yorulma açısından güvenli bölgeyi, doğrusu σa/Se + σm/Sut = 1 olan sınırla gösteren diyagramdır.",
+   "explanation": [
+    "Dönen bir mil ya da titreşen bir kol, gerilmesini sürekli değiştirir. Bu değişimi iki sayıyla anlatırız: ortalama gerilme σm = (σmax + σmin)/2 ve gerilme genliği σa = (σmax − σmin)/2. Yorulma dayanımı (Se) tamamen değişken (σm = 0) yükte bulunur; oysa gerçek parçada çoğu zaman bir ön gerilme de vardır ve ortalama gerilme arttıkça kabul edilebilir genlik azalır.",
+    "Diyagramda yatay eksen σm, düşey eksen σa'dır. Düşey eksendeki Se (düzeltilmiş yorulma sınırı) noktası ile yatay eksendeki Sut (çekme dayanımı) noktası bir doğruyla birleştirilir: bu Goodman doğrusudur. Doğrunun altı sonsuz ömür için güvenli bölgedir. Emniyet katsayısı n için: σa/Se + σm/Sut = 1/n.",
+    "Sayısal örnek: Sut = 800 MPa, Se = 300 MPa, σm = 200 MPa, σa = 150 MPa. 1/n = 150/300 + 200/800 = 0,50 + 0,25 = 0,75, yani n = 1,33. Yük noktası orijinden geçen ve σa/σm = 0,75 eğimli yük doğrusu üzerinde büyür; bu doğru Goodman doğrusuna 1,33 kat büyütülünce ulaşır.",
+    "Not: Goodman, sünek çeliklerde güvenli tarafta kalan (muhafazakâr) bir ölçüttür. Ayrıca σmax'ın akma dayanımını (Sy) aşmaması için Langer akma doğrusu da ayrıca kontrol edilir."
+   ],
+   "analogy": "Bir tel parçasını ileri geri büküp koparmak gibi düşün: telin ucundan zaten gergin tutarsan (yüksek ortalama gerilme), kopması için gereken bükme sayısı çok azalır. Goodman doğrusu 'ne kadar gergin tutarsan, ne kadar az bükebilirsin' sınırıdır.",
+   "mnemonic": "GOODman = 'iyi' adam: iyi (güvenli) bölgeyi gösterir. İki ucu bil: Se düşeyde, Sut yatayda; ikisini çizgiyle bağla, çizginin altı 'good'.",
+   "etymology": "Adını İngiliz mühendis John Goodman'dan (Leeds Üniversitesi, 'Mechanics Applied to Engineering', 1899) alır. Aynı konudaki öncü Alman August Wöhler'in S-N (Wöhler) eğrisi tam değişken yükü verir; Goodman ortalama gerilme etkisini ekler.",
+   "example": "Inventor'da 800 MPa çekme dayanımlı çelikten Ø30 mm bir mil tasarlıyorsun. Yorulma sınırı yüzey, boyut ve güvenilirlik düzeltmeleriyle Se = 300 MPa'a düşüyor. Kayış ön gerilmesinden σm = 200 MPa, dönme eğilmesinden σa = 150 MPa çıkıyor. Goodman'a göre n = 1,33; hedefin n ≥ 1,5 ise çapı büyütmen ya da yüzey işlemini iyileştirmen gerekir.",
+   "confusions": [
+    {
+     "term": "Wöhler (S-N) eğrisi",
+     "diff": "S-N eğrisi tam değişken yükte (σm = 0) gerilme genliği ile çevrim sayısı ilişkisini verir; Goodman ise ortalama gerilmenin sonsuz ömür sınırına etkisini gösterir."
+    },
+    {
+     "term": "Soderberg doğrusu",
+     "diff": "Soderberg doğrusu Sut yerine akma dayanımı Sy'yi kullanır (σa/Se + σm/Sy = 1/n); Goodman'dan daha muhafazakârdır."
+    },
+    {
+     "term": "Gerber parabolü",
+     "diff": "Gerber, ortalama gerilme etkisini parabolle (σa/Se + (σm/Sut)² = 1/n) verir ve deney noktalarına daha yakındır; Goodman doğrusal ve güvenli taraftadır."
+    },
+    {
+     "term": "Smith diyagramı",
+     "diff": "Aynı bilgiyi farklı eksenlerle gösterir: Smith diyagramında σmax ve σmin ortalama gerilmeye karşı çizilir; Goodman doğrusu ise σa–σm (Haigh) düzleminde çizilir."
+    }
+   ],
+   "related": [
+    "Yorulma dayanımı (Se)",
+    "Wöhler (S-N) eğrisi",
+    "Soderberg doğrusu",
+    "Gerber parabolü",
+    "Emniyet katsayısı"
+   ],
+   "figure": {
+    "caption": "Goodman diyagramı: Se=300 MPa, Sut=800 MPa. Turuncu nokta çalışma noktası (σm=200, σa=150); yük doğrusu Goodman doğrusuna n=1,33 katta ulaşır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#1f2a37\"/></marker></defs>\n<polygon points=\"60,200 60,80 380,200\" fill=\"#4a90c2\" fill-opacity=\"0.18\"/>\n<line x1=\"60\" y1=\"210\" x2=\"60\" y2=\"30\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<line x1=\"50\" y1=\"200\" x2=\"392\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<line x1=\"60\" y1=\"80\" x2=\"380\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2.5\"/>\n<line x1=\"60\" y1=\"200\" x2=\"166.7\" y2=\"120\" stroke=\"#e8711a\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n<line x1=\"140\" y1=\"140\" x2=\"140\" y2=\"200\" stroke=\"#1f2a37\" stroke-dasharray=\"2 3\"/>\n<line x1=\"60\" y1=\"140\" x2=\"140\" y2=\"140\" stroke=\"#1f2a37\" stroke-dasharray=\"2 3\"/>\n<circle cx=\"140\" cy=\"140\" r=\"5\" fill=\"#e8711a\"/>\n<circle cx=\"166.7\" cy=\"120\" r=\"4\" fill=\"#fff\" stroke=\"#e8711a\" stroke-width=\"2\"/>\n<text x=\"64\" y=\"26\" fill=\"#1f2a37\">σa (genlik)</text>\n<text x=\"330\" y=\"224\" fill=\"#1f2a37\">σm (ortalama)</text>\n<text x=\"8\" y=\"84\" fill=\"#1f2a37\">Se=300</text>\n<text x=\"8\" y=\"144\" fill=\"#1f2a37\">150</text>\n<text x=\"128\" y=\"214\" fill=\"#1f2a37\">200</text>\n<text x=\"352\" y=\"214\" fill=\"#1f2a37\">Sut=800</text>\n<text x=\"190\" y=\"108\" fill=\"#1f2a37\" font-weight=\"bold\">Goodman doğrusu</text>\n<text x=\"100\" y=\"170\" fill=\"#1f2a37\">Güvenli bölge</text>\n<text x=\"148\" y=\"156\" fill=\"#e8711a\">Çalışma noktası</text>\n<text x=\"172\" y=\"136\" fill=\"#e8711a\">n = 1,33 (sınır)</text>\n<text x=\"200\" y=\"40\" fill=\"#1f2a37\">MPa; σa/Se + σm/Sut = 1/n</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Bir parçada Se = 240 MPa, Sut = 600 MPa, σm = 100 MPa, σa = 120 MPa ise Goodman'a göre yorulma emniyet katsayısı n yaklaşık kaçtır?",
+    "options": [
+     "0,67",
+     "1,2",
+     "1,5",
+     "2,0"
+    ],
+    "answer": 2,
+    "why": "1/n = σa/Se + σm/Sut = 120/240 + 100/600 = 0,50 + 0,167 = 0,667; n = 1,5. Ortalama gerilmeyi unutursan 240/120 = 2,0 bulursun (yanlış, güvensiz); 0,67 ise 1/n değeridir, n değildir."
+   }
+  },
+  {
+   "id": "c45-islah-celigi",
+   "term": "C45 ıslah çeliği",
+   "en": "C45 quenched and tempered steel (C45+QT)",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "C45 ıslah çeliği, yaklaşık %0,45 karbonlu (EN 10083, 1.0503 / C45E 1.1191) çeliğin östenitlenip suya veya yağa verildikten sonra yeniden menevişlenerek yüksek dayanım ve tokluk kazandırıldığı, mil ve dişli gibi parçalarda kullanılan genel amaçlı makine çeliğidir.",
+   "explanation": [
+    "C45, yaklaşık %0,42-0,50 karbon içeren alaşımsız bir çeliktir. Normal halde (normalize) çekme dayanımı yaklaşık 600 MPa civarındadır. 'Islah' (ıslah etmek: iyileştirmek), iki adımlı bir ısıl işlemdir: önce 840-860 °C'ye ısıtıp östenit yapı elde edilir, su ya da yağda su verilerek sert ama kırılgan martenzit oluşturulur; sonra 550-660 °C'de menevişleme (temperleme) yapılarak gerilmeler giderilir ve tokluk geri kazanılır.",
+    "Menevişleme sıcaklığı bir ayar düğmesi gibidir: sıcaklık düştükçe sertlik ve dayanım artar, tokluk azalır; yükseldikçe tersi olur. EN 10083-2'ye göre ıslah edilmiş C45 için d ≤ 16 mm'de Rm = 700-850 MPa, Re ≥ 490 MPa; 16 < d ≤ 40 mm'de Rm = 650-800 MPa, Re ≥ 430 MPa değerleri verilir. Kesit büyüdükçe değerler düşer, çünkü C45 alaşımsızdır ve sertleşme derinliği sınırlıdır.",
+    "Sayısal örnek: Ø30 mm ıslah edilmiş C45 mil, M = 500 N·m eğilme momenti taşısın. Eğilme gerilmesi σ = 32·M/(π·d³) = 32·500/(π·0,030³) ≈ 189 MPa. Re = 430 MPa alınırsa akmaya göre emniyet katsayısı n = 430/189 ≈ 2,3 olur.",
+    "Sınırı: Ø60-80 mm üzeri kalın kesitlerde özellik çekirdekte düşer; yüksek dayanım gereken büyük kesitlerde 42CrMo4 gibi alaşımlı ıslah çelikleri tercih edilir. Aşınan yüzeyler için C45 ayrıca endüksiyonla yüzey sertleştirilerek yaklaşık 55-60 HRC yüzey sertliği elde edilebilir."
+   ],
+   "analogy": "Kılıç yapımı gibi: önce çeliği çok sert yapıp (su verme) kırılgan bir cam gibi bırakırsın, sonra hafifçe 'rahatlatırsın' (menevişleme) ki hem keskin hem kırılmayan bir bıçak olsun. Islah, sertlik ile tokluğun pazarlığıdır.",
+   "mnemonic": "C45 = 'Karbon kırk beş' yani %0,45 C. Islah = IS-LAH: 'iyileştir'. Su ver + menevişle = 'sert ol, sonra yumuşa'.",
+   "etymology": "'Islah' Arapça kökenli, 'iyileştirme, düzeltme' demektir. Almanca Vergütungsstahl ('iyileştirilmiş çelik'), İngilizce quenched and tempered (Q+T) steel. 'C45' adı karbon içeriğinin yüzde yüzlük karşılığı olan 45'ten gelir (Alman eski adı Ck45).",
+   "example": "Atölyede Ø30 mm, 600 mm boyunda C45+QT mil çubuğu talaşlı işleyeceksin. Çizimde malzeme 'C45+QT (1.0503)' yazılı, Rm 650-800 MPa. Torna sonrası rulman yataklarını endüksiyonla 55 HRC'ye sertleştirip taşlıyorsun. Aynı çubuğu normalize alsaydın akma dayanımı (C45+N, 16-100 mm) yaklaşık 305 MPa kalır, 500 N·m için emniyet katsayın 2,3 yerine yaklaşık 1,6 olurdu.",
+   "confusions": [
+    {
+     "term": "S235JR / St37",
+     "diff": "S235JR yaklaşık %0,2 C'lu yapı çeliğidir, ısıl işlemle anlamlı sertleşmez; C45 ise karbon yüksek olduğu için su verip menevişlenerek dayanımı artırılabilir."
+    },
+    {
+     "term": "Normalize edilmiş C45 (C45+N)",
+     "diff": "Normalize hava ile soğutulur, perlitik-ferritik yapı verir (Re yaklaşık 305-340 MPa, kesite göre); ıslah ise su verme + menevişleme ile çok daha yüksek akma dayanımı sağlar."
+    },
+    {
+     "term": "42CrMo4 (1.7225)",
+     "diff": "42CrMo4 Cr-Mo alaşımlıdır ve kalın kesitlerde de derinlemesine ıslah olur; C45 alaşımsızdır, sertleşme derinliği sınırlıdır."
+    },
+    {
+     "term": "Sementasyon çeliği (16MnCr5)",
+     "diff": "Sementasyon çeliğinde düşük karbonlu çekirdek tok kalır, yüzey karbon verilerek sertleştirilir; C45'te ise tüm kesit ıslah edilir veya yüzey endüksiyonla sertleştirilir."
+    }
+   ],
+   "related": [
+    "Su verme (söndürme)",
+    "Menevişleme (temperleme)",
+    "Martenzit",
+    "Sertleşme derinliği",
+    "42CrMo4",
+    "Endüksiyonla sertleştirme"
+   ],
+   "figure": {
+    "caption": "C45 ıslah çevrimi: 840-860 °C östenitleme, su/yağ verme, 550-660 °C menevişleme; sonuç menevişlenmiş martenzittir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#1f2a37\"/></marker></defs>\n<line x1=\"50\" y1=\"215\" x2=\"50\" y2=\"14\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<line x1=\"44\" y1=\"210\" x2=\"392\" y2=\"210\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#a)\"/>\n<text x=\"56\" y=\"22\" fill=\"#1f2a37\">Sıcaklık (°C)</text>\n<text x=\"340\" y=\"228\" fill=\"#1f2a37\">Zaman</text>\n<line x1=\"50\" y1=\"54\" x2=\"390\" y2=\"54\" stroke=\"#4a90c2\" stroke-dasharray=\"4 3\"/>\n<text x=\"296\" y=\"50\" fill=\"#4a90c2\">Ac3 ≈ 780 °C</text>\n<polyline points=\"50,206 110,40 170,40 185,206 235,90 295,90 345,206\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<text x=\"6\" y=\"44\" fill=\"#1f2a37\">850</text>\n<text x=\"6\" y=\"94\" fill=\"#1f2a37\">600</text>\n<text x=\"14\" y=\"210\" fill=\"#1f2a37\">20</text>\n<text x=\"70\" y=\"30\" fill=\"#1f2a37\">1) Östenitleme 840-860</text>\n<text x=\"188\" y=\"150\" fill=\"#1f2a37\">2) Su/yağda</text>\n<text x=\"188\" y=\"164\" fill=\"#1f2a37\">su verme</text>\n<text x=\"190\" y=\"78\" fill=\"#1f2a37\">3) Menevişleme 550-660</text>\n<text x=\"238\" y=\"184\" fill=\"#1f2a37\">Sonuç: menevişlenmiş</text>\n<text x=\"238\" y=\"198\" fill=\"#1f2a37\">martenzit (tok + dayanımlı)</text>\n</svg>"
+   },
+   "quiz": {
+    "q": "Ø30 mm ıslah edilmiş C45 milin darbe tokluğunu artırmak istiyorsun, sertlik/dayanım biraz düşebilir. Menevişleme sıcaklığını ne yapmalısın?",
+    "options": [
+     "400 °C'ye düşürmek",
+     "Menevişlemeyi tamamen kaldırıp sadece su vermek",
+     "650 °C'ye yükseltmek",
+     "Su vermeden önce 500 °C'ye ısıtmak"
+    ],
+    "answer": 2,
+    "why": "Menevişleme sıcaklığı arttıkça martenzit daha çok rahatlar: tokluk artar, sertlik ve dayanım düşer. 400 °C tersini yapar; menevişsiz su verilmiş çelik çok kırılgandır; 500 °C'ye ısıtmak östenitlemeyle ilgisizdir (östenitleme 840-860 °C)."
+   }
+  },
+  {
+   "id": "lineer-motor",
+   "term": "Lineer motor",
+   "en": "Linear motor",
+   "category": "Tahrik ve hareket",
+   "short": "Lineer motor, döner hareketi vida veya kayışla çevirmek yerine, açılmış (düzleştirilmiş) bir motor gibi elektromanyetik kuvvetle doğrudan doğrusal hareket üreten tahriktir.",
+   "explanation": [
+    "Normal bir servo motoru boydan kesip düzleştirdiğinizi düşünün: stator bir ray boyunca uzanan mıknatıs dizisine, rotor ise üzerinde bobin olan kızağa dönüşür. Bobinlere akım verilince mıknatıs alanıyla etkileşir ve kızağı ray boyunca iter. Kuvvet doğrudan üretildiği için arada vida, kayış veya dişli yoktur; boşluk ve esneme de yoktur.",
+    "Kuvvet yaklaşık F = Kf × I formülüyle bulunur (F: N, Kf: kuvvet sabiti N/A, I: akım A). Senkron tip için hız v = 2 × τp × f ile verilir (τp: kutup adımı m, f: besleme frekansı Hz).",
+    "Sayısal örnek: Kf = 40 N/A ve I = 5 A ise F = 40 × 5 = 200 N. Kutup adımı τp = 30 mm = 0,03 m ve f = 50 Hz ise v = 2 × 0,03 × 50 = 3 m/s.",
+    "Avantajı yüksek hız, ivme ve konum hassasiyeti, aşınmasız çalışmadır. Dezavantajı pahalı olması, güçlü mıknatısların talaş çekmesi, ısınma ve düşey eksende güç kesilince yükü tutamamasıdır (fren veya denge gerekir)."
+   ],
+   "analogy": "Bir tren yolunu düşünün: lokomotif tekerleği ray üzerinde sürtünerek ilerler. Lineer motor ise mıknatıs treni gibidir; ray ve kızak birbirine değmeden, manyetik güçle kayar.",
+   "mnemonic": "LİNEER = LİNE (çizgi) + motor: motor çizgi boyunca açılmış. Döndürmeden doğrudan 'düz git'.",
+   "etymology": "İngilizce linear motor; Latince linearis (çizgiye ait, line = keten ipi/çizgi) ile motor (hareket ettiren). İlk pratik örnekleri 20. yüzyıl ortasında Eric Laithwaite'in çalışmalarıyla anılır.",
+   "example": "Lazer kesim makinesinde X ekseni 1500 mm/s'ye hızlanmalı. Bilyalı vida bu hızda kritik devire ve esnemeye takılır; 200 N sürekli kuvvet veren bir lineer motorlu kızak, 0,5 mm hava aralığı ile 1 µm cetvel çözünürlüğünde konumlanır.",
+   "confusions": [
+    {
+     "term": "Servo motor + bilyalı vida",
+     "diff": "Vida döner hareketi doğrusala çevirir ve boşluk/esneme içerir; lineer motor doğrudan doğrusal kuvvet üretir."
+    },
+    {
+     "term": "Pnömatik silindir",
+     "diff": "Silindir basınçlı hava ile iter ve ara konumda hassas durmaz; lineer motor elektrikle sürekli konum kontrolü yapar."
+    },
+    {
+     "term": "Step motor",
+     "diff": "Step motor döner ve adım adım ilerler; lineer motor doğrusal çalışır ve genellikle geri beslemeli servo olarak sürülür."
+    }
+   ],
+   "related": [
+    "Servo motor",
+    "Bilyalı vida",
+    "Doğrusal cetvel (enkoder)",
+    "Hava aralığı"
+   ],
+   "figure": {
+    "caption": "Üstte vida ile tahrik (boşluk, esneme); altta mıknatıslı ray üzerinde bobinli kızak: kuvvet doğrudan, temassız oluşur.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"10\" y=\"20\" fill=\"#1f2a37\" font-weight=\"bold\">Döner motor + bilyalı vida</text>\n<rect x=\"10\" y=\"30\" width=\"40\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/><text x=\"14\" y=\"49\" fill=\"#fff\" font-size=\"10\">Motor</text>\n<line x1=\"50\" y1=\"45\" x2=\"190\" y2=\"45\" stroke=\"#1f2a37\" stroke-width=\"3\" stroke-dasharray=\"6 3\"/>\n<rect x=\"110\" y=\"52\" width=\"40\" height=\"14\" fill=\"#fff\" stroke=\"#1f2a37\"/><text x=\"195\" y=\"49\" fill=\"#1f2a37\">vida + somun: boşluk, esneme</text>\n<text x=\"10\" y=\"100\" fill=\"#1f2a37\" font-weight=\"bold\">Lineer motor</text>\n<rect x=\"10\" y=\"150\" width=\"380\" height=\"14\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<g fill=\"#fff\" stroke=\"#1f2a37\"><rect x=\"20\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"60\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"100\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"140\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"180\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"220\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"260\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"300\" y=\"150\" width=\"20\" height=\"14\"/><rect x=\"340\" y=\"150\" width=\"20\" height=\"14\"/></g>\n<text x=\"12\" y=\"185\" fill=\"#1f2a37\">Mıknatıslı ray (sabit, N-S dizili)</text>\n<rect x=\"140\" y=\"112\" width=\"110\" height=\"34\" fill=\"#e8711a\" stroke=\"#1f2a37\"/><text x=\"155\" y=\"133\" fill=\"#fff\" font-weight=\"bold\">Bobinli kızak</text>\n<line x1=\"145\" y1=\"146\" x2=\"245\" y2=\"146\" stroke=\"#1f2a37\"/>\n<line x1=\"255\" y1=\"129\" x2=\"330\" y2=\"129\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#a)\"/><text x=\"262\" y=\"122\" fill=\"#e8711a\">F = Kf·I</text>\n<text x=\"10\" y=\"215\" fill=\"#1f2a37\">Hava aralığı ≈ 0,5–1 mm: temas yok, dişli/vida yok</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir lineer motorun kuvvet sabiti Kf = 50 N/A ise, 4 A akımda yaklaşık kaç N itme kuvveti üretir?",
+    "options": [
+     "12,5 N",
+     "54 N",
+     "200 N",
+     "1250 N"
+    ],
+    "answer": 2,
+    "why": "F = Kf × I = 50 N/A × 4 A = 200 N."
+   }
+  },
+  {
+   "id": "montaj-boslugu",
+   "term": "Montaj boşluğu",
+   "en": "Assembly clearance",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Montaj boşluğu, iki parçanın en kötü (uç) ölçü ve konum sapmalarında bile sorunsuz birleşebilmesi için ölçülerine bilerek verilen boşluktur.",
+   "explanation": [
+    "Hiçbir parça tam ölçüde üretilemez; ölçü ve konum toleransları vardır. Cıvata deliği cıvata çapıyla aynı çizilirse, delikler birazcık kaydığında parçalar birleşmez. Bu yüzden delik büyük yapılır: aradaki fark montaj boşluğudur.",
+    "Cıvata geçme deliklerinde ISO 273 değerleri kullanılır. M8 için dar seri 8,4 mm, orta seri 9 mm, geniş seri 10 mm delik verilir. Orta seri için boşluk 9 − 8 = 1 mm çaptadır.",
+    "Sayısal örnek: Plakalar M8 cıvata ve her iki plakada 9 mm deliklerle bağlanıyorsa (serbest/floating bağlantı), her delik grubuna verilebilecek en büyük konum toleransı çapsal olarak T = H − F = 9 − 8 = 1 mm (Ø1 mm) olur; yani her delik merkezi teorik yerinden en fazla 0,5 mm kayabilir (ASME Y14.5 floating fastener formülü, cıvata nominal çapla yaklaşık).",
+    "Mil-delik geçmelerinde de aynıdır: Ø20 H7/g6 için delik +0,021/0, mil −0,007/−0,020 mm; en küçük boşluk 0,007 mm, en büyük boşluk 0,021 − (−0,020) = 0,041 mm. Boşluk fazla olursa gevşeklik ve ortalama hatası oluşur, az olursa sıkışır; denge toleransla kurulur."
+   ],
+   "analogy": "Valiz kapatırken kapak ile gövde arasındaki pay gibi: tam ölçüsünde yaparsanız tek bir tişört fazla olunca kapanmaz; biraz pay bırakırsınız.",
+   "mnemonic": "MONTAJ BOŞLUĞU = 'Montajcıya nefes aldır': ölçülerine hata payı kadar boşluk koy, yoksa parça girmez.",
+   "etymology": "Montaj, Fransızca montage (monter: yukarı çıkarmak, kurmak); boşluk Türkçe. İngilizce karşılığı assembly clearance; clearance, Eski Fransızca clerc/clair (açık, boş) kökünden gelir.",
+   "example": "Inventor'da iki sac plakayı 4 adet M8 ile birleştiriyorsunuz. Deliklerin ara mesafesi lazer kesimde ±0,2 mm sapabiliyor. 9 mm delik kullanırsanız 0,5 mm pay kalır ve montaj sorunsuz olur; 8,2 mm delik çizerseniz cıvata girmez.",
+   "confusions": [
+    {
+     "term": "Sıkı geçme (girişim)",
+     "diff": "Sıkı geçmede mil delikten büyüktür (negatif boşluk); montaj boşluğunda delik her zaman daha büyüktür."
+    },
+    {
+     "term": "Boşluk (backlash)",
+     "diff": "Backlash dişli veya vida çiftinde hareket yönü değişirken oluşan istenmeyen ölü harekettir; montaj boşluğu ise montaj kolaylığı için bilinçli bırakılan paydır."
+    },
+    {
+     "term": "Tolerans",
+     "diff": "Tolerans izin verilen ölçü sapma aralığıdır; montaj boşluğu bu toleransların birleşiminden doğan en küçük pay veya aralıktır."
+    }
+   ],
+   "related": [
+    "ISO 273 geçme delikleri",
+    "Geçme (H7/g6)",
+    "Konum toleransı",
+    "Tolerans zinciri"
+   ],
+   "figure": {
+    "caption": "Cıvata Ø8, delik Ø9: her yanda 0,5 mm montaj boşluğu delik konum sapmasını karşılar.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto-start-reverse\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs>\n<text x=\"10\" y=\"20\" fill=\"#1f2a37\" font-weight=\"bold\">Cıvata Ø8 mm, geçme deliği Ø9 mm</text>\n<rect x=\"40\" y=\"40\" width=\"130\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<rect x=\"40\" y=\"130\" width=\"130\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<rect x=\"255\" y=\"40\" width=\"130\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<rect x=\"255\" y=\"130\" width=\"130\" height=\"30\" fill=\"#4a90c2\" stroke=\"#1f2a37\"/>\n<rect x=\"85\" y=\"40\" width=\"40\" height=\"30\" fill=\"#fff\" stroke=\"#1f2a37\"/><rect x=\"85\" y=\"130\" width=\"40\" height=\"30\" fill=\"#fff\" stroke=\"#1f2a37\"/>\n<rect x=\"300\" y=\"40\" width=\"40\" height=\"30\" fill=\"#fff\" stroke=\"#1f2a37\"/><rect x=\"300\" y=\"130\" width=\"40\" height=\"30\" fill=\"#fff\" stroke=\"#1f2a37\"/>\n<rect x=\"91\" y=\"30\" width=\"28\" height=\"140\" fill=\"#1f2a37\"/>\n<rect x=\"306\" y=\"30\" width=\"28\" height=\"140\" fill=\"#1f2a37\"/>\n<text x=\"25\" y=\"195\" fill=\"#1f2a37\">Delikler tam hizalı:</text><text x=\"25\" y=\"210\" fill=\"#1f2a37\">her yanda 0,5 mm boşluk</text>\n<text x=\"240\" y=\"195\" fill=\"#e8711a\">Delikler 0,5 mm kaymış:</text><text x=\"240\" y=\"210\" fill=\"#e8711a\">cıvata hâlâ geçer (sınır)</text>\n<line x1=\"85\" y1=\"100\" x2=\"91\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"2\" marker-start=\"url(#a)\" marker-end=\"url(#a)\"/>\n<text x=\"130\" y=\"105\" fill=\"#e8711a\" font-size=\"11\">0,5</text>\n<text x=\"170\" y=\"105\" fill=\"#1f2a37\" font-size=\"11\">üst/alt levha</text></svg>"
+   },
+   "quiz": {
+    "q": "M8 cıvata için 10 mm (geniş seri) geçme deliği kullanılırsa, cıvata merkezde iken her yanda yaklaşık ne kadar boşluk oluşur?",
+    "options": [
+     "0,2 mm",
+     "1 mm",
+     "2 mm",
+     "0,5 mm"
+    ],
+    "answer": 1,
+    "why": "Çapta fark 10 − 8 = 2 mm, merkezde iken her yana (10 − 8) / 2 = 1 mm düşer."
+   }
+  }
+ ]
+}
