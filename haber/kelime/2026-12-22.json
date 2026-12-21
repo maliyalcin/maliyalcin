@@ -1,0 +1,319 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-21T22:39:17+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "pdm-vault",
+   "term": "PDM (Vault)",
+   "en": "Product Data Management (Autodesk Vault)",
+   "category": "CAD/CAM/CAE",
+   "short": "PDM, tasarım dosyalarını ve bunlara ait bilgileri tek merkezde tutup kimin neyi değiştirdiğini, hangi sürümün geçerli olduğunu ve dosyalar arası bağlantıları yöneten sistemdir; Autodesk'in PDM ürünü Vault'tur.",
+   "explanation": [
+    "PDM (ürün verisi yönetimi) bir klasör paylaşımından fazlasıdır. Vault'ta dosyaların kendisi sunucudaki dosya deposunda, onlara ait bilgiler (parça numarası, malzeme, durum, hangi montajda kullanıldığı) veritabanında tutulur. Kullanıcı kendi bilgisayarındaki çalışma klasöründe (workspace) kopya üzerinde çalışır.",
+    "Temel döngü üç adımdır: Get (dosyanın kopyasını al), Check Out (dosyayı kendine kilitle), Check In (değişikliği geri yükle). Dosya sizdeyken başkası açıp bakabilir ama Vault'a yeni sürüm yükleyemez; böylece iki kişinin birbirinin işini ezmesi önlenir. Her Check In yeni bir sürüm (version) oluşturur ve eskisi saklanır.",
+    "Revizyon (A, B, C) sürümden farklıdır: imalata verilen onaylı düzeyi gösterir ve yaşam döngüsü durumuyla birlikte yönetilir (Çalışma, İncelemede, Yayınlandı). Yayınlanmış dosya yetki kurallarıyla değişikliğe kapatılır. Mühendislik değişiklik emri (ECO) akışı Vault Professional sürümünde bulunur.",
+    "Sayısal mini örnek: 8 MB'lık bir parça 15 kez Check In edilirse, her sürüm tam dosya olarak saklandığından yaklaşık 15 × 8 = 120 MB yer tutar (dosya boyutunun sabit kaldığı varsayımıyla). Eski ve gereksiz sürümler yönetici kurallarıyla temizlenebilir (purge)."
+   ],
+   "analogy": "Kütüphane gibi: kitabı ödünç alırsınız (Check Out), sizdeyken başkası alamaz ama katalogda kimde olduğunu görür; geri getirince (Check In) rafa yeni baskısı konur, eski baskılar arşivde durur.",
+   "mnemonic": "Vault İngilizcede 'banka kasası' demektir: tasarımın kasası. 'Al, kilitle, geri koy' = Get, Check Out, Check In.",
+   "etymology": "PDM, İngilizce 'Product Data Management' (ürün verisi yönetimi) kısaltmasıdır. 'Vault' (kasa, tonoz) sözcüğü Latince 'volvere' (döndürmek) kökünden gelen Eski Fransızca 'voute' (kemerli tavan) sözcüğüne dayanır; kemerli mahzenler değerli eşya saklandığı için 'kasa' anlamı kazanmıştır.",
+   "example": "Inventor'da 120 parçalık bir konveyör montajında tahrik milini Ø25 mm'den Ø30 mm'ye çıkaracaksınız. Mili, etkilenen yatak yuvalarını ve teknik resimlerini Check Out yaparsınız; 'Where Used' sorgusu milin 3 ayrı montajda kullanıldığını gösterir. Değişikliği Check In edip onaylatınca mil resmi Rev A'dan Rev B'ye geçer ve atölye eski resimle imalat yapmaz.",
+   "confusions": [
+    {
+     "term": "Ağ klasörü / bulut sürücü",
+     "diff": "Dosyayı saklar ve paylaşır, ama Inventor montaj bağlantılarını, yaşam döngüsünü ve revizyon kurallarını Vault gibi yönetmez."
+    },
+    {
+     "term": "PLM",
+     "diff": "PLM ürünün tüm ömrünü ve firma süreçlerini (satın alma, kalite, servis) kapsar; PDM ağırlıkla mühendislik verisi ve dosyalarını yönetir."
+    },
+    {
+     "term": "Pack and Go",
+     "diff": "Pack and Go bir montajı bağlantılı dosyalarıyla bir kerelik paketler; sürekli sürüm takibi ve kilitleme sağlamaz."
+    }
+   ],
+   "related": [
+    "Revizyon yönetimi",
+    "Malzeme listesi (BOM)",
+    "Inventor proje dosyası (.ipj)",
+    "Mühendislik değişiklik emri (ECO)"
+   ],
+   "figure": {
+    "caption": "A dosyayı kilitleyip değiştirirken B yalnızca kopyasını görür; altta durum akışı, sürüm ve revizyon farkı.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\"><defs><marker id=\"ok\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0L8 4L0 8z\" fill=\"#1f2a37\"/></marker></defs><text x=\"200\" y=\"16\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Vault: kilitle, değiştir, geri ver</text><rect x=\"140\" y=\"45\" width=\"120\" height=\"80\" rx=\"6\" fill=\"#eaf3fa\" stroke=\"#4a90c2\" stroke-width=\"1.5\"/><text x=\"200\" y=\"65\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">VAULT SUNUCUSU</text><text x=\"200\" y=\"84\" text-anchor=\"middle\" fill=\"#1f2a37\" >veritabanı +</text><text x=\"200\" y=\"98\" text-anchor=\"middle\" fill=\"#1f2a37\" >dosya deposu</text><text x=\"200\" y=\"116\" text-anchor=\"middle\" fill=\"#4a90c2\" >v1, v2, v3 ...</text><rect x=\"10\" y=\"55\" width=\"90\" height=\"60\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"55\" y=\"80\" text-anchor=\"middle\" fill=\"#1f2a37\" >Tasarımcı A</text><text x=\"55\" y=\"97\" text-anchor=\"middle\" fill=\"#e8711a\" >düzenliyor</text><rect x=\"300\" y=\"55\" width=\"90\" height=\"60\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"345\" y=\"80\" text-anchor=\"middle\" fill=\"#1f2a37\" >Tasarımcı B</text><text x=\"345\" y=\"97\" text-anchor=\"middle\" fill=\"#1f2a37\" >salt okur</text><line x1=\"138\" y1=\"68\" x2=\"104\" y2=\"68\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/><text x=\"121\" y=\"60\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"9\">Check Out</text><line x1=\"102\" y1=\"104\" x2=\"136\" y2=\"104\" stroke=\"#e8711a\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/><text x=\"120\" y=\"118\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"9\">Check In</text><line x1=\"262\" y1=\"85\" x2=\"298\" y2=\"85\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/><text x=\"280\" y=\"77\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"9\">Get</text><text x=\"200\" y=\"152\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Yaşam döngüsü (durum) ve revizyon</text><rect x=\"14\" y=\"165\" width=\"105\" height=\"32\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"66\" y=\"185\" text-anchor=\"middle\" fill=\"#1f2a37\" >Çalışma (WIP)</text><line x1=\"120\" y1=\"181\" x2=\"143\" y2=\"181\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/><rect x=\"146\" y=\"165\" width=\"105\" height=\"32\" rx=\"6\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><text x=\"198\" y=\"185\" text-anchor=\"middle\" fill=\"#1f2a37\" >İncelemede</text><line x1=\"252\" y1=\"181\" x2=\"275\" y2=\"181\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/><rect x=\"278\" y=\"165\" width=\"108\" height=\"32\" rx=\"6\" fill=\"#fdf0e6\" stroke=\"#e8711a\" stroke-width=\"1.5\"/><text x=\"332\" y=\"185\" text-anchor=\"middle\" fill=\"#1f2a37\" >Yayınlandı: Rev A</text><text x=\"200\" y=\"218\" text-anchor=\"middle\" fill=\"#1f2a37\" >Sürüm (version): her Check In'de artar</text><text x=\"200\" y=\"233\" text-anchor=\"middle\" fill=\"#e8711a\" >Revizyon (A, B, C): onaylı yayın düzeyi</text></svg>"
+   },
+   "quiz": {
+    "q": "Atölyede Rev A resmiyle parça üretiliyor. Tasarımcı aynı gün dosyayı 4 kez Check In etti ama henüz onaylatmadı. Doğru yorum hangisi?",
+    "options": [
+     "Atölye hemen en son kaydedilen sürümle imalata geçmelidir",
+     "4 kez Check In yapıldığı için resim kendiliğinden Rev E olmuştur",
+     "Sürüm numarası 4 artmıştır; yeni revizyon yayınlanana kadar imalat için geçerli resim Rev A'dır",
+     "Vault yalnızca son dosyayı tuttuğu için Rev A kaybolmuştur"
+    ],
+    "answer": 2,
+    "why": "Sürüm her Check In'de artar, revizyon ise onay ve yayınla değişir. Onaylanmamış çalışma imalata verilmez; yayınlanmış Rev A geçmişte saklanır ve geçerliliğini korur."
+   }
+  },
+  {
+   "id": "temperleme",
+   "term": "Temperleme",
+   "en": "Tempering",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "Temperleme, su verilmiş çeliği A1 sıcaklığının altında yeniden ısıtıp bekleterek sertliğin bir kısmı karşılığında tokluk kazandırma işlemidir.",
+   "explanation": [
+    "Su verme çelikte martenzit oluşturur: çok serttir ama gevrektir ve iç gerilme taşır. Temperlemede parça tipik olarak 150-650 °C arasında (bazı takım çelikleri ve 42CrMo4 gibi ıslah çeliklerinde sınırlar farklı olabilir) ısıtılır; martenzitte sıkışmış karbon ince karbürler olarak ayrışır, gerilme gevşer. Su vermeden sonra bekletmeden yapılması çatlama riskini azaltır.",
+    "Düşük sıcaklık (yaklaşık 150-250 °C) sertliği büyük ölçüde korur: kesici ve aşınan parçalar. Orta sıcaklık (yaklaşık 350-500 °C) yaylarda yüksek elastik sınır verir. Yüksek sıcaklık (yaklaşık 500-680 °C) tokluğu belirgin artırır; su verme ile birlikte buna 'ıslah' denir. Bazı çeliklerde yaklaşık 250-400 °C aralığında gevrekleşme görülebildiği için sıcaklık malzeme kataloğundan seçilir.",
+    "Süre de sıcaklık kadar etkilidir. Hollomon-Jaffe parametresi P = T × (20 + log10 t) ile yaklaşık hesaplanır (T kelvin, t saat; 20 tipik bir sabittir). 600 °C (873 K) ve 1 saat için P = 17 460; süre 2 saate çıkarsa P ≈ 17 720 olur. Bu, 1 saatte yaklaşık 613 °C'de temperlemeye eşdeğerdir; yani süreyi ikiye katlamak burada sıcaklığı yaklaşık 13 °C artırmak gibidir.",
+    "Sayısal mini örnek: EN 10083-3'e göre ıslah edilmiş 42CrMo4'te 16-40 mm çap aralığında akma dayanımı en az 750 MPa'dır. Ø30 mm çubukta A = π × 30² / 4 ≈ 707 mm², akmaya karşılık gelen çekme kuvveti en az 750 × 707 ≈ 530 000 N = 530 kN olur (emniyet katsayısı hariç)."
+   ],
+   "analogy": "Aşırı gerilmiş bir gitar teli gibi: tel tiz ses verir ama kopmaya yakındır. Burguyu biraz gevşetince bir miktar gerginlik kaybedersiniz, karşılığında tel darbeye dayanır. Temperleme çeliğin burgusunu gevşetmektir.",
+   "mnemonic": "'Temper' İngilizcede huy, öfke demektir: su verilmiş çelik sinirlidir (gevrek), temperleme onun TEMPERini yatıştırır.",
+   "etymology": "İngilizce 'tempering' sözcüğü Latince 'temperare' (ölçülü hale getirmek, uygun oranda karıştırmak) kökünden gelir. Türkçede aynı işleme 'menevişleme' de denir; meneviş, parlak çelik yüzeyinde ısıtmayla oluşan renkli oksit filmidir (yaklaşık 230 °C saman sarısı, 300 °C civarı mavi).",
+   "example": "Inventor'da Ø30 × 400 mm bir tahrik milinin teknik resmine '42CrMo4, ıslah edilecek (+QT), Rm = 1000-1200 MPa' notu yazılır. Isıl işlemci yaklaşık 850 °C'den yağda su verip 540-680 °C aralığında temperler. Yatak yuvalarında taşlama payı (örneğin çapta 0,3 mm) bırakılır, çünkü ısıl işlem sonrası mil bir miktar çarpılabilir.",
+   "confusions": [
+    {
+     "term": "Islah",
+     "diff": "Islah, su verme ile yüksek sıcaklıkta temperlemenin ikisinin birden adıdır; temperleme yalnızca yeniden ısıtma adımıdır."
+    },
+    {
+     "term": "Gerilim giderme",
+     "diff": "Genellikle kaynaklı veya talaşlı işlenmiş parçada yapıyı dönüştürmeden artık gerilmeyi azaltır; temperleme su verilmiş martenziti dönüştürür."
+    },
+    {
+     "term": "Temperli cam",
+     "diff": "Camda 'temperleme' ısıtıp yüzeyi hızla soğutarak basma gerilmesi oluşturmaktır; çelikteki temperleme ise gerilmeyi azaltan yeniden ısıtmadır."
+    }
+   ],
+   "related": [
+    "Su verme",
+    "Martenzit",
+    "Islah çeliği",
+    "Hollomon-Jaffe parametresi"
+   ],
+   "figure": {
+    "caption": "Sıcaklık-zaman şeması: östenitleme ve su verme sertleştirir, A1 altındaki temperleme tokluk kazandırır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\"><defs><marker id=\"ok\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0L8 4L0 8z\" fill=\"#1f2a37\"/></marker></defs><text x=\"200\" y=\"16\" text-anchor=\"middle\" fill=\"#1f2a37\" font-weight=\"bold\">Önce su verme, sonra temperleme</text><line x1=\"40\" y1=\"190\" x2=\"385\" y2=\"190\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/><line x1=\"40\" y1=\"190\" x2=\"40\" y2=\"30\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/><text x=\"385\" y=\"206\" text-anchor=\"end\" fill=\"#1f2a37\" >zaman</text><text x=\"46\" y=\"34\" text-anchor=\"start\" fill=\"#1f2a37\" >sıcaklık (°C)</text><line x1=\"40\" y1=\"70\" x2=\"385\" y2=\"70\" stroke=\"#4a90c2\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"385\" y=\"64\" text-anchor=\"end\" fill=\"#4a90c2\" >A1 ≈ 727 °C</text><path d=\"M40 190 L80 50 L125 50 L140 188\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2.5\"/><path d=\"M140 188 L185 115 L280 115 L360 188\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2.5\"/><text x=\"103\" y=\"43\" text-anchor=\"middle\" fill=\"#1f2a37\" >östenitleme ~850</text><text x=\"148\" y=\"150\" text-anchor=\"start\" fill=\"#1f2a37\" font-size=\"10\">su verme</text><text x=\"232\" y=\"107\" text-anchor=\"middle\" fill=\"#e8711a\" >temperleme 540-680</text><text x=\"232\" y=\"132\" text-anchor=\"middle\" fill=\"#e8711a\" font-size=\"10\">(42CrMo4, 1-2 saat)</text><text x=\"125\" y=\"222\" text-anchor=\"middle\" fill=\"#1f2a37\" >Martenzit: sert, gevrek</text><text x=\"300\" y=\"222\" text-anchor=\"middle\" fill=\"#e8711a\" >Temperlenmiş: tok</text><line x1=\"190\" y1=\"218\" x2=\"240\" y2=\"218\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#ok)\"/></svg>"
+   },
+   "quiz": {
+    "q": "Su verilip 200 °C'de temperlenmiş bir pim sert ama darbeli yükte kırılıyor. Aynı çelikle tokluğu artırmak için ilk denenecek doğru değişiklik hangisi?",
+    "options": [
+     "Üreticinin verisine uyarak daha yüksek sıcaklıkta, örneğin 500 °C civarında temperlemek",
+     "Temperlemeyi tamamen kaldırıp pimi su verilmiş halde kullanmak",
+     "A1'in üstüne ısıtıp yeniden suda soğutmak ve öyle bırakmak",
+     "Temperleme sıcaklığını 100 °C'ye düşürmek"
+    ],
+    "answer": 0,
+    "why": "Temperleme sıcaklığı yükseldikçe genel olarak sertlik düşer, tokluk artar (gevrekleşme aralıklarından kaçınılarak). Diğer seçenekler parçayı daha sert ve gevrek bırakır."
+   }
+  },
+  {
+   "id": "saplama",
+   "term": "Saplama",
+   "en": "Stud (stud bolt)",
+   "category": "Makine elemanları",
+   "short": "Saplama, kafası olmayan, iki ucu dişli; bir ucu gövdedeki dişli deliğe kalıcı olarak vidalanan, diğer ucu somunla sıkılan bağlantı elemanıdır.",
+   "explanation": [
+    "Saplamanın bir ucu (gövde ucu) parçadaki kör veya boydan dişli deliğe sıkıca vidalanır ve orada kalır. Kapak, saplamanın üzerinden geçirilir; öteki uca pul ve somun takılarak sıkılır.",
+    "Cıvata sık sık sökülürse gövdedeki diş aşınır. Saplamada sökme sırasında yalnızca somun döner; gövdedeki diş korunur. Saplamalar ayrıca montajda kapağı yönlendirir.",
+    "Gövdeye giren uzunluk (bm) gövde malzemesine göre seçilir: çelik için yaklaşık 1d (DIN 938), dökme demir için 1,25d (DIN 939), alüminyum için 2d (DIN 835). Bu standartlarda anma boyu L, gövdeye giren ucu içermez.",
+    "Mini örnek: M12, alüminyum gövde, bm = 2 × 12 = 24 mm. Kapak 20 mm, pul 2,5 mm, somun 10,8 mm, somundan taşan 2 diş adımı 3,5 mm: L ≥ 36,8 mm, seçilen standart boy 40 mm."
+   ],
+   "analogy": "Duvara bir kez takılıp kalan saplamalı askı gibi: tabloyu her indirdiğinizde duvardaki deliği zorlamaz, yalnızca ucundaki somunu çözersiniz. Otomobil tekerleğindeki bijon saplaması da aynı mantıktır.",
+   "mnemonic": "SAPLAma: gövdeye SAPLAnır ve orada kalır; dönen yalnızca somundur.",
+   "etymology": "Türkçe 'saplamak' (bir şeyi batırıp yerleştirmek) fiilinden gelir. İngilizcesi 'stud', Eski İngilizce 'studu' (direk, destek) sözcüğüne dayanır. Atölyede 'gijon' ile karıştırılmamalıdır; gijon boydan boya dişli çubuktur.",
+   "example": "Inventor'da alüminyum dişli kutusu gövdesine M10 kapak bağlantısı: DIN 835 M10 saplama, gövdeye giren boy 20 mm. Delik için Hole komutunda M10×1,5 seçilir (matkap 8,5 mm), diş derinliği en az 24 mm, delik derinliği yaklaşık 30 mm verilir. Saplama, birbirine karşı sıkılmış iki somunla (kontra somun) yerine vidalanır.",
+   "confusions": [
+    {
+     "term": "Cıvata",
+     "diff": "Cıvatanın kafası vardır ve sıkarken cıvata veya somun döner; saplama başsızdır ve gövdede sabit kalır."
+    },
+    {
+     "term": "Gijon (dişli çubuk, DIN 976)",
+     "diff": "Gijon boydan boya dişli, istenen boyda kesilen çubuktur; saplamanın belirli gövde ve somun uçları vardır."
+    },
+    {
+     "term": "Setskur",
+     "diff": "Setskur tamamen deliğin içine girip uç kuvvetiyle parçayı sabitler, somunla kapak sıkmaz."
+    }
+   ],
+   "related": [
+    "Somun",
+    "Kılavuz çekme",
+    "Diş kavrama boyu",
+    "Kontra somun"
+   ],
+   "figure": {
+    "caption": "Saplamalı bağlantı kesiti: gövde ucu parçada kalır, kapak somunla sıkılır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\"><rect x=\"60\" y=\"130\" width=\"180\" height=\"90\" fill=\"#dbe7f2\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><rect x=\"60\" y=\"100\" width=\"180\" height=\"30\" fill=\"#eef1f4\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><rect x=\"135\" y=\"40\" width=\"30\" height=\"150\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"135\" y1=\"138\" x2=\"165\" y2=\"134\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"145\" x2=\"165\" y2=\"141\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"152\" x2=\"165\" y2=\"148\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"159\" x2=\"165\" y2=\"155\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"166\" x2=\"165\" y2=\"162\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"173\" x2=\"165\" y2=\"169\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"180\" x2=\"165\" y2=\"176\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"187\" x2=\"165\" y2=\"183\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"50\" x2=\"165\" y2=\"46\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"57\" x2=\"165\" y2=\"53\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"64\" x2=\"165\" y2=\"60\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"71\" x2=\"165\" y2=\"67\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"78\" x2=\"165\" y2=\"74\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"85\" x2=\"165\" y2=\"81\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"92\" x2=\"165\" y2=\"88\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"99\" x2=\"165\" y2=\"95\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"106\" x2=\"165\" y2=\"102\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"135\" y1=\"113\" x2=\"165\" y2=\"109\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><rect x=\"122\" y=\"93\" width=\"56\" height=\"7\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><rect x=\"126\" y=\"69\" width=\"48\" height=\"24\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"30\" x2=\"150\" y2=\"205\" stroke=\"#1f2a37\" stroke-width=\"0.8\" stroke-dasharray=\"8 3 2 3\"/><line x1=\"174\" y1=\"78\" x2=\"262\" y2=\"62\" stroke=\"#1f2a37\" stroke-width=\"1.5\" /><text x=\"266\" y=\"65\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Somun + pul</text><line x1=\"165\" y1=\"48\" x2=\"262\" y2=\"34\" stroke=\"#1f2a37\" stroke-width=\"1.5\" /><text x=\"266\" y=\"37\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Somun ucu (dişli)</text><line x1=\"225\" y1=\"115\" x2=\"262\" y2=\"110\" stroke=\"#1f2a37\" stroke-width=\"1.5\" /><text x=\"266\" y=\"113\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Kapak (sökülür)</text><line x1=\"165\" y1=\"123\" x2=\"262\" y2=\"138\" stroke=\"#1f2a37\" stroke-width=\"1.5\" /><text x=\"266\" y=\"141\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Dişsiz gövde</text><line x1=\"165\" y1=\"165\" x2=\"262\" y2=\"170\" stroke=\"#1f2a37\" stroke-width=\"1.5\" /><text x=\"266\" y=\"173\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Gövde ucu:</text><text x=\"266\" y=\"188\" fill=\"#e8711a\" text-anchor=\"start\" font-size=\"12\">parçada kalır</text><text x=\"66\" y=\"212\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Gövde (ör. alüminyum)</text><line x1=\"118\" y1=\"130\" x2=\"118\" y2=\"190\" stroke=\"#e8711a\" stroke-width=\"1.5\" /><line x1=\"112\" y1=\"130\" x2=\"135\" y2=\"130\" stroke=\"#e8711a\" stroke-width=\"1\" /><line x1=\"112\" y1=\"190\" x2=\"135\" y2=\"190\" stroke=\"#e8711a\" stroke-width=\"1\" /><text x=\"112\" y=\"164\" fill=\"#e8711a\" text-anchor=\"end\" font-size=\"13\">bm</text><text x=\"200\" y=\"233\" fill=\"#1f2a37\" text-anchor=\"middle\" font-size=\"12\">Başsız, iki ucu dişli: kafa yerine somun sıkar</text></svg>"
+   },
+   "quiz": {
+    "q": "Alüminyum bir pompa gövdesindeki M10 kapak bağlantısı bakım için ayda bir sökülecek. En uygun çözüm hangisi?",
+    "options": [
+     "Gövdeye her seferinde sökülen altı köşe başlı cıvata, 10 mm diş kavraması",
+     "DIN 938 saplama, gövdeye 10 mm vidalanmış",
+     "DIN 835 saplama, gövdeye 20 mm vidalanmış; bakımda yalnızca somun sökülür",
+     "Gövdeye sac vidası"
+    ],
+    "answer": 2,
+    "why": "Saplama gövdede kaldığı için alüminyum diş aşınmaz; alüminyumda yaklaşık 2d = 20 mm kavrama (DIN 835) gerekir. 1d (DIN 938) çelik gövde içindir."
+   }
+  },
+  {
+   "id": "akma-dayanimi",
+   "term": "Akma dayanımı",
+   "en": "Yield strength",
+   "category": "Mukavemet ve analiz",
+   "short": "Akma dayanımı, malzemenin belirgin kalıcı (plastik) şekil değiştirmeye başladığı gerilme değeridir.",
+   "explanation": [
+    "Bu değerin altında parça pratikte elastik davranır: yük kalkınca eski ölçüsüne döner. Üstünde ise eğilmiş, uzamış veya ezilmiş olarak kalır. Birimi MPa'dır (1 MPa = 1 N/mm²).",
+    "Yumuşak yapı çeliklerinde belirgin bir akma noktası vardır (ReH, üst akma). Alüminyum, paslanmaz ve yüksek dayanımlı çeliklerde bu nokta görülmez; %0,2 kalıcı uzamaya karşılık gelen Rp0,2 kullanılır.",
+    "Emniyet katsayısı S = Re / σ. Çekmede σ = F / A. Örnek: S235 (Re = 235 MPa, t ≤ 16 mm), 10 mm çaplı çubuk, A = 78,5 mm². Akma yükü F = 235 × 78,5 ≈ 18,5 kN. 12 kN yükte σ ≈ 153 MPa ve S ≈ 1,54.",
+    "Cıvata sınıfından da okunur: 8.8 için Rm = 800 MPa, akma oranı 0,8, yani Rp0,2 = 640 MPa."
+   ],
+   "analogy": "Ataşı hafifçe esnetirseniz geri döner; fazla bükerseniz öyle kalır. Geri dönmemeye başladığı sınır akma dayanımıdır.",
+   "mnemonic": "AKMA: gerilme sınırı aşınca malzeme bal gibi 'akmaya' başlar, geri toplanmaz.",
+   "etymology": "Türkçe 'akmak' fiilinden gelir: akma noktasında gerilme artmadan şekil değiştirme sürer, malzeme akıyormuş gibi davranır. İngilizcesi 'yield' Eski İngilizce 'gieldan' (vermek, ödemek) kökünden gelir; 'teslim olmak, boyun eğmek' anlamıyla kullanılır.",
+   "example": "Inventor Stress Analysis'te S235 bir braketin en büyük von Mises gerilmesi 180 MPa çıktı: S = 235 / 180 ≈ 1,31. Hedef S = 2 ise gerilme en fazla 235 / 2 ≈ 117 MPa olmalı; kalınlık artırılır, köşeye radyüs verilir veya S355 seçilir (S = 355 / 180 ≈ 1,97, hedefe çok yakın ama altında).",
+   "confusions": [
+    {
+     "term": "Çekme dayanımı (Rm)",
+     "diff": "Rm malzemenin taşıyabildiği en büyük mühendislik gerilmesidir; akma ise kalıcı şekil değiştirmenin başladığı daha düşük sınırdır."
+    },
+    {
+     "term": "Elastisite modülü (E)",
+     "diff": "E rijitliği gösterir; S235 ve S355'te yaklaşık aynıdır (210 GPa), yani güçlü çelik elastik bölgede daha az sehim yapmaz."
+    },
+    {
+     "term": "Sertlik",
+     "diff": "Sertlik yüzeyin batmaya karşı direncidir (HB, HRC); akma dayanımı ise çekme deneyiyle bulunan gerilmedir."
+    }
+   ],
+   "related": [
+    "Emniyet katsayısı",
+    "Von Mises gerilmesi",
+    "Çekme dayanımı",
+    "Plastik şekil değiştirme"
+   ],
+   "figure": {
+    "caption": "Gerilme-şekil değiştirme eğrisinde akma noktası, elastik ve plastik bölge.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\"><line x1=\"50\" y1=\"200\" x2=\"330\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"1.5\" /><line x1=\"50\" y1=\"200\" x2=\"50\" y2=\"25\" stroke=\"#1f2a37\" stroke-width=\"1.5\" /><polygon points=\"330,196 340,200 330,204\" fill=\"#1f2a37\"/><polygon points=\"46,25 50,15 54,25\" fill=\"#1f2a37\"/><text x=\"345\" y=\"204\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">ε</text><text x=\"58\" y=\"22\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">σ (MPa)</text><path d=\"M50 200 L100 95 L108 100 L118 96 L140 96 C175 55 220 45 250 48 C275 52 295 65 310 82\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\"/><line x1=\"50\" y1=\"96\" x2=\"140\" y2=\"96\" stroke=\"#e8711a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"104\" cy=\"98\" r=\"5\" fill=\"#e8711a\"/><text x=\"55\" y=\"88\" fill=\"#e8711a\" text-anchor=\"start\" font-size=\"13\">Re</text><text x=\"122\" y=\"115\" fill=\"#e8711a\" text-anchor=\"start\" font-size=\"12\">Akma</text><line x1=\"250\" y1=\"48\" x2=\"50\" y2=\"48\" stroke=\"#1f2a37\" stroke-width=\"0.8\" stroke-dasharray=\"3 3\"/><text x=\"55\" y=\"42\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Rm (çekme dayanımı)</text><path d=\"M308 74 l8 12 m0 -12 l-8 12\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"318\" y=\"100\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Kopma</text><text x=\"84\" y=\"165\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">Elastik:</text><text x=\"84\" y=\"180\" fill=\"#1f2a37\" text-anchor=\"start\" font-size=\"12\">yük kalkınca geri döner</text><text x=\"175\" y=\"135\" fill=\"#e8711a\" text-anchor=\"start\" font-size=\"12\">Plastik: kalıcı şekil</text><text x=\"200\" y=\"225\" fill=\"#1f2a37\" text-anchor=\"middle\" font-size=\"12\">Şematik yumuşak çelik çekme eğrisi (ölçeksiz)</text></svg>"
+   },
+   "quiz": {
+    "q": "8.8 sınıfı M10 cıvatada gerilme alanı As = 58 mm². Saf eksenel çekmede yaklaşık hangi yükten sonra cıvata kalıcı olarak uzamaya başlar?",
+    "options": [
+     "46 kN",
+     "37 kN",
+     "50 kN",
+     "64 kN"
+    ],
+    "answer": 1,
+    "why": "Rp0,2 = 640 MPa, F = 640 × 58 ≈ 37,1 kN. 46 kN çekme dayanımıyla (800 MPa) bulunan kopma yüküdür; 50 kN ise gerilme alanı yerine 78,5 mm² anma alanı kullanılınca çıkar."
+   }
+  },
+  {
+   "id": "pens-collet",
+   "term": "Pens (collet)",
+   "en": "Collet",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "Pens, konik yuvaya eksenel olarak itildiğinde yarıkları sayesinde daralıp takımı veya iş parçasını çevresinden eşit sıkan ve merkezleyen yarıklı burçtur.",
+   "explanation": [
+    "Pens, boyuna yarıklar açılmış, dışı konik, içi silindirik ince cidarlı bir sıkma elemanıdır. Somun (veya çekme çubuğu) pensi konik yuvaya doğru zorlar; koni yüzeyi bu eksenel hareketi radyal daralmaya çevirir ve pens takımın şaftını neredeyse tüm çevresinden sarar.",
+    "En yaygın tip ER pensidir (DIN 6499 / ISO 15488). Konisi eksene göre 8°'dir (tepe açısı 16°). Anma ölçüsü en büyük sıkma çapıdır ve çoğu boy yaklaşık 1 mm daralabilir: 10 mm'lik pens 9-10 mm arasını tutar. ER32 ailesi kabaca 2-20 mm çapları kapsar.",
+    "Doğru montaj: pens önce somunun içine eksantrik bileziğe 'klik' diye oturtulur, sonra somun tutucuya takılır, takım yerleştirilir ve katalog torkuyla sıkılır. Şaft, pens deliğinin boyunun en az yaklaşık 2/3'ünü (tercihen tamamını) doldurmalıdır.",
+    "Sayısal mini örnek: salgı (TIR) 0,02 mm, diş başı ilerleme fz = 0,03 mm olan 2 ağızlı frezede en kötü durumda bir ağız yaklaşık 0,03 + 0,02 = 0,05 mm, diğeri 0,03 - 0,02 = 0,01 mm talaş kaldırır. Yük dengesizleşir ve takım ömrü kısalır."
+   ],
+   "analogy": "Parmaklarınızı bir kalemin etrafına koyup elinizi dar bir huniye ittiğinizi düşünün: huni daraldıkça parmaklar her yandan aynı anda kalemi sıkar.",
+   "mnemonic": "PENS = 'pense' gibi sıkar, ama iki çeneyle değil, çepeçevre çok dilimle.",
+   "etymology": "Türkçe 'pens', Fransızca 'pince' (kıskaç, maşa) sözcüğünden gelir. İngilizce 'collet' ise Fransızca 'col' (boyun) kökünden 'küçük yaka/bilezik' demektir. ER adı, eski E tipi pensten ve onu geliştiren İsviçreli Rego-Fix firmasından gelir.",
+   "example": "CNC frezede Ø10 h6 şaftlı parmak freze, ER32 tutucuya 10 mm pensle bağlanır. Komparatörü takımın kesici olmayan silindirik kısmına dokundurup iş milini elle çevirin; 0,02 mm üzerinde salgı görürseniz somunu sökün, pensi, koniyi ve somunu temizleyip yeniden bağlayın.",
+   "confusions": [
+    {
+     "term": "Mandren",
+     "diff": "Mandrenin ayrı hareket eden birkaç çenesiyle geniş bir çap aralığı vardır; pens ise dar aralıkta, daha çok yüzeyden ve genellikle daha az salgıyla tutar."
+    },
+    {
+     "term": "Hidrolik tutucu",
+     "diff": "Hidrolik tutucu yarıklı koni yerine yağ basıncıyla ince bir burcu şişirerek sıkar."
+    },
+    {
+     "term": "Weldon tutucu",
+     "diff": "Weldon takımı şafttaki düzlüğe basan yan vidayla tutar; çekip çıkmaya karşı güvenlidir ama merkezlemesi pens kadar iyi değildir."
+    }
+   ],
+   "related": [
+    "Takım tutucu",
+    "Salgı (runout)",
+    "Parmak freze",
+    "İş mili konikliği"
+   ],
+   "figure": {
+    "caption": "ER tipi pens sisteminin şematik kesiti: somun pensi konik yuvaya iter, pens daralıp takımı sıkar.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1f2a37\"><text x=\"200\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\">Somun sıkılır, konik pens kapanır (kesit)</text>\n<polygon points=\"40,68 40,108 130,108 130,106 230,91.5 230,68\" fill=\"#cfd8e0\" stroke=\"#1f2a37\" stroke-width=\"1.2\"/>\n<polygon points=\"40,172 40,132 130,132 130,134 230,148.5 230,172\" fill=\"#cfd8e0\" stroke=\"#1f2a37\" stroke-width=\"1.2\"/>\n<polygon points=\"130,108 130,106 240,90 260,99 260,108\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"1.2\"/>\n<polygon points=\"130,132 130,134 240,150 260,141 260,132\" fill=\"#4a90c2\" stroke=\"#1f2a37\" stroke-width=\"1.2\"/>\n<rect x=\"115\" y=\"108\" width=\"235\" height=\"24\" fill=\"#f4f6f8\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<polygon points=\"195,55 285,55 285,106 262,106 260,99 240,90 240,68 195,68\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"1.2\"/>\n<polygon points=\"195,185 285,185 285,134 262,134 260,141 240,150 240,172 195,172\" fill=\"#e8711a\" stroke=\"#1f2a37\" stroke-width=\"1.2\"/>\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6 Z\" fill=\"#1f2a37\"/></marker></defs>\n<line x1=\"330\" y1=\"70\" x2=\"290\" y2=\"70\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#a)\"/>\n<text x=\"337\" y=\"66\">Eksenel</text><text x=\"337\" y=\"79\">itme</text>\n<text x=\"295\" y=\"50\">Somun</text><text x=\"40\" y=\"44\">Tutucu (8° konik yuva)</text>\n<text x=\"305\" y=\"124\" fill=\"#1f2a37\">Takım</text><text x=\"100\" y=\"188\">Yarıklı pens</text><line x1=\"150\" y1=\"177\" x2=\"180\" y2=\"140\" stroke=\"#1f2a37\"/>\n<text x=\"200\" y=\"215\" text-anchor=\"middle\">Kuvvet koni yüzeyinde radyal sıkmaya dönüşür:</text>\n<text x=\"200\" y=\"231\" text-anchor=\"middle\" fill=\"#e8711a\">takım merkezlenir ve sürtünmeyle tutulur</text></svg>"
+   },
+   "quiz": {
+    "q": "ER32 tutucuya şaft çapı 9,5 mm olan bir takım bağlayacaksınız. Standart (1 mm daralma aralıklı) penslerden hangisi uygundur?",
+    "options": [
+     "9 mm pens, biraz zorlayarak",
+     "12 mm pens, somunu fazla sıkarak",
+     "10 mm pens",
+     "11 mm pens"
+    ],
+    "answer": 2,
+    "why": "10 mm'lik pens 9-10 mm aralığını tutar. 9 mm pens 8-9, 11 mm pens 10-11, 12 mm pens 11-12 mm içindir; aralık dışı bağlama salgıya, kaymaya ve pens hasarına yol açar."
+   }
+  },
+  {
+   "id": "trapez-hareket-profili",
+   "term": "Trapez hareket profili",
+   "en": "Trapezoidal motion (velocity) profile",
+   "category": "Tahrik ve hareket",
+   "short": "Trapez hareket profili, eksenin sabit ivmeyle hızlanıp sabit hızla gittiği ve sabit ivmeyle yavaşladığı, hız-zaman grafiği yamuk şeklinde olan hareket planıdır.",
+   "explanation": [
+    "Hareket üç bölümden oluşur: hızlanma (+a), sabit hız (a = 0) ve yavaşlama (-a). Hız-zaman grafiğinin altındaki alan alınan yolu verir. Servo ve step motor sürücülerinde en sık kullanılan temel profildir.",
+    "İvmelenme ile yavaşlama eşitse ve eksen duruştan duruşa gidiyorsa: tₐ = v/a (s), sₐ = v²/(2a) (mm), toplam süre T = s/v + v/a (s). Burada s mm, v mm/s, a mm/s² alınır. s < v²/a ise eksen hedef hıza ulaşamaz, profil üçgen olur: v_tepe = √(a·s), T = 2·√(s/a).",
+    "Sayısal mini örnek: s = 300 mm, v = 500 mm/s, a = 2000 mm/s². tₐ = 0,25 s, sₐ = 62,5 mm; sabit hızda 300 - 125 = 175 mm yol 0,35 s sürer. T = 0,25 + 0,35 + 0,25 = 0,85 s.",
+    "Zayıf yanı: köşelerde ivme aniden değişir, yani jerk (ivmenin türevi) teorik olarak çok büyüktür. Bu, titreşim ve mekanik darbe yaratabilir; hassas veya esnek sistemlerde S eğrisi profili tercih edilir."
+   ],
+   "analogy": "İki trafik ışığı arasında araba sürmek gibi: gaza sabit basıp hızlanırsınız, bir süre aynı hızda gidersiniz, sonra sabit frenle tam çizgide durursunuz.",
+   "mnemonic": "Yamuk üç kenarda anlatır: ÇIK - GİT - İN.",
+   "etymology": "'Trapez' Yunanca 'trapezion' (küçük masa) sözcüğünden gelir; hız grafiği yamuk biçiminde olduğu için bu ad verilir. 'Profil' İtalyanca 'profilo' (ana hat, kontur) kökünden Fransızca yoluyla geçmiştir.",
+   "example": "Inventor'da tasarladığınız bilyalı vidalı lineer eksende taşınan kütle 20 kg, hatve 10 mm olsun. v = 500 mm/s için vida 3000 dev/dak döner. a = 2000 mm/s² = 2 m/s² için yatay eksende atalet kuvveti F = 20 × 2 = 40 N'dur; motor seçerken buna sürtünmeyi ve dönen parçaların ataletini de eklersiniz.",
+   "confusions": [
+    {
+     "term": "S eğrisi profili",
+     "diff": "S eğrisinde ivme kademeli artıp azaldığı için jerk sınırlıdır; trapezde ivme basamak şeklinde değişir."
+    },
+    {
+     "term": "Üçgen hareket profili",
+     "diff": "Üçgen profilde sabit hız bölümü yoktur; hızlanma biter bitmez yavaşlama başlar."
+    },
+    {
+     "term": "Trapez vida",
+     "diff": "Trapez vida diş kesitinin adıdır; trapez hareket profili ise hız-zaman grafiğinin şeklidir."
+    }
+   ],
+   "related": [
+    "S eğrisi",
+    "Jerk (sarsım)",
+    "Servo motor",
+    "Bilyalı vida"
+   ],
+   "figure": {
+    "caption": "Üstte yamuk biçimli hız-zaman grafiği, altta basamak biçimli ivme grafiği.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1f2a37\"><text x=\"200\" y=\"16\" text-anchor=\"middle\" font-weight=\"bold\">s = 300 mm, v = 500 mm/s, a = 2000 mm/s²</text>\n<line x1=\"50\" y1=\"130\" x2=\"385\" y2=\"130\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<line x1=\"50\" y1=\"130\" x2=\"50\" y2=\"30\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/>\n<polygon points=\"50,130 140,50 266,50 356,130\" fill=\"#fbe3cf\" stroke=\"#e8711a\" stroke-width=\"3\"/>\n<line x1=\"140\" y1=\"50\" x2=\"140\" y2=\"130\" stroke=\"#1f2a37\" stroke-dasharray=\"4 3\"/>\n<line x1=\"266\" y1=\"50\" x2=\"266\" y2=\"130\" stroke=\"#1f2a37\" stroke-dasharray=\"4 3\"/>\n<text x=\"55\" y=\"38\">Hız v</text><text x=\"375\" y=\"145\">t</text>\n<text x=\"203\" y=\"43\" text-anchor=\"middle\">500 mm/s</text>\n<text x=\"103\" y=\"115\" text-anchor=\"middle\">62,5 mm</text><text x=\"203\" y=\"95\" text-anchor=\"middle\">175 mm</text><text x=\"303\" y=\"115\" text-anchor=\"middle\">62,5 mm</text>\n<text x=\"95\" y=\"145\" text-anchor=\"middle\">0,25 s</text><text x=\"203\" y=\"145\" text-anchor=\"middle\">0,35 s</text><text x=\"311\" y=\"145\" text-anchor=\"middle\">0,25 s</text>\n<line x1=\"50\" y1=\"190\" x2=\"385\" y2=\"190\" stroke=\"#1f2a37\"/>\n<path d=\"M50 190 V170 H140 V190 H266 V210 H356 V190\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\"/>\n<text x=\"55\" y=\"163\">İvme a</text><text x=\"95\" y=\"184\" text-anchor=\"middle\">+a</text><text x=\"203\" y=\"184\" text-anchor=\"middle\">a = 0</text><text x=\"311\" y=\"205\" text-anchor=\"middle\">-a</text>\n<text x=\"200\" y=\"232\" text-anchor=\"middle\">Alan = alınan yol; ivmedeki dik basamaklar = darbe (jerk)</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir eksen duruştan duruşa 200 mm gidecek; en yüksek hız 400 mm/s, hızlanma ve yavaşlama ivmesi 1600 mm/s². Hareket ne kadar sürer?",
+    "options": [
+     "0,50 s",
+     "0,75 s",
+     "1,00 s",
+     "0,25 s"
+    ],
+    "answer": 1,
+    "why": "tₐ = 400/1600 = 0,25 s, sₐ = 50 mm. Sabit hız yolu 200 - 100 = 100 mm, süresi 0,25 s. Toplam 0,75 s. 0,50 s yalnızca s/v'dir ve hızlanma-yavaşlamayı yok sayar."
+   }
+  }
+ ]
+}
