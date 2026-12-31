@@ -1,0 +1,322 @@
+{
+ "date": "2027-01-01",
+ "generated_at": "2026-12-31T22:39:10+00:00",
+ "verified_by": "opus",
+ "words": [
+  {
+   "id": "servo-motor",
+   "term": "Servo motor",
+   "en": "Servo motor",
+   "category": "Tahrik ve hareket",
+   "short": "Servo motor, konumunu veya hızını bir geri besleme elemanıyla sürekli ölçtürüp sürücüsü aracılığıyla hatasını düzelten, kapalı çevrim kontrollü motordur.",
+   "explanation": [
+    "Servo sistem üç parçadır: motor (sanayide çoğunlukla sabit mıknatıslı AC senkron), enkoder veya resolver, ve sürücü. Kontrolör 'şu konuma git' der; sürücü istenen değerle ölçülen değeri karşılaştırır ve aradaki fark sıfıra yaklaşacak şekilde motor akımını ayarlar. Motoru 'servo' yapan yapısından çok bu kapalı çevrimdir.",
+    "Güç, tork ve devir bağıntısı: P = T·ω ve ω = 2π·n/60 (P: W, T: N·m, ω: rad/s, n: dev/dak). 400 W, 3000 dev/dak bir servoda anma torku T = 400 / 314 ≈ 1,27 N·m'dir. Kısa süreli tepe torku tipik olarak anma torkunun yaklaşık 3 katıdır; ivmelenmede kullanılır, sürekli çalışmada kullanılmaz.",
+    "Boyutlandırmada yalnız tork ve devir yetmez, atalet oranına da bakılır: yük ataletinin motor rotor ataletine oranı. Bilyalı vidayla sürülen kütlenin motor miline indirgenmiş ataleti J = m·(p/2π)² olur (m: kg, p: hatve m, J: kg·m²); vidanın kendi ataleti de eklenir. Oran çok büyürse ayar zorlaşır, titreşim ve aşma görülür; üreticinin izin verdiği sınır esas alınır.",
+    "Mini örnek: 50 kg yatay tabla, 10 mm hatveli vida: J = 50·(0,010/6,283)² ≈ 1,27·10⁻⁴ kg·m² = 1,27 kg·cm². Ø16×500 mm çelik vida yaklaşık 0,25 kg·cm² ekler; toplam ≈ 1,52 kg·cm². Rotor ataleti 0,3 kg·cm² olan motorda oran yaklaşık 5'tir."
+   ],
+   "analogy": "Arabada şeritte kalmak gibi: gözünüz (enkoder) konumu görür, beyniniz (sürücü) sapmayı hesaplar, elleriniz direksiyonu (motor) düzeltir. Gözü kapalı sürmek ise açık çevrimdir.",
+   "mnemonic": "SERVO = SERVis eden uşak: emri alır, yapar ve 'yaptım mı?' diye enkodere bakıp kontrol eder.",
+   "etymology": "Latince servus (köle, hizmetkâr) kökünden gelir. Fransız Joseph Farcot, 19. yüzyılda gemi dümeni için geliştirdiği, komutu izleyen düzeneğe 'servo-moteur' (hizmetkâr motor) adını vermiştir.",
+   "example": "Inventor'da bir lineer eksen tasarlıyorsunuz: 10 mm hatveli Ø16 vida, 50 kg tabla, 3000 dev/dak'da 500 mm/s hız, 0,1 s'de hızlanma (a = 5 m/s²). İvme kuvveti 250 N, sürtünme yaklaşık 5 N; vida verimi 0,9 ile yük torku 255·0,010/(2π·0,9) ≈ 0,45 N·m. Rotor ve vidayı hızlandırmak için (0,55·10⁻⁴ kg·m²·3140 rad/s²) ≈ 0,17 N·m eklenir: toplam ≈ 0,62 N·m, 400 W servonun 1,27 N·m anma torkunun altında. Modelde motor flanşını (ör. 60 mm kare), mil çapını ve kablo çıkış boşluğunu katalogdan alın.",
+   "confusions": [
+    {
+     "term": "Step (adım) motor",
+     "diff": "Step motor genellikle enkodersiz, açık çevrim adım sayarak çalışır ve aşırı yükte adım kaçırdığını fark etmez; servo konumu ölçüp düzeltir."
+    },
+    {
+     "term": "RC hobi servosu",
+     "diff": "Hobi servosu potansiyometreli, sınırlı açılı küçük bir DC redüktör ünitesidir; endüstriyel servo sürekli döner ve ayrı sürücüyle çalışır."
+    },
+    {
+     "term": "Frekans invertörlü asenkron motor",
+     "diff": "İnvertörlü sürüş çoğunlukla hız ayarı içindir ve hassas konumlama için tasarlanmamıştır."
+    }
+   ],
+   "related": [
+    "Enkoder",
+    "Servo sürücü",
+    "Atalet oranı",
+    "Bilyalı vida",
+    "Step motor"
+   ],
+   "figure": {
+    "caption": "Servo kapalı çevrimi: enkoder gerçek konumu sürücüye geri bildirir.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\"><defs><marker id=\"sa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#1f2a37\"/></marker></defs><defs><marker id=\"sb\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#e8711a\"/></marker></defs><text x=\"200\" y=\"20\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"14\">Kapalı çevrim: komut ver, ölç, düzelt</text><rect x=\"10\" y=\"70\" width=\"80\" height=\"46\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"50\" y=\"90\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"12\">Kontrolör</text><text x=\"50\" y=\"106\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"10\">(PLC/CNC)</text><rect x=\"130\" y=\"70\" width=\"80\" height=\"46\" rx=\"4\" fill=\"#ffffff\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"170\" y=\"97\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"12\">Sürücü</text><rect x=\"250\" y=\"62\" width=\"80\" height=\"62\" rx=\"4\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"290\" y=\"90\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"12\">Motor</text><text x=\"290\" y=\"107\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"14\">M</text><rect x=\"336\" y=\"73\" width=\"26\" height=\"40\" rx=\"4\" fill=\"#ffffff\" stroke=\"#e8711a\" stroke-width=\"2\"/><text x=\"349\" y=\"97\" text-anchor=\"middle\" fill=\"#e8711a\" font-size=\"14\">E</text><path d=\"M330 93H336\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/><path d=\"M90 93H128\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#sa)\"/><text x=\"109\" y=\"84\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"10\">komut</text><path d=\"M210 93H248\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\" marker-end=\"url(#sa)\"/><text x=\"229\" y=\"84\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"10\">akım</text><path d=\"M349 113V165H170V118\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#sb)\"/><text x=\"260\" y=\"182\" text-anchor=\"middle\" fill=\"#e8711a\" font-size=\"12\">geri besleme: gerçek konum ve hız</text><text x=\"349\" y=\"62\" text-anchor=\"middle\" fill=\"#e8711a\" font-size=\"11\">enkoder</text><text x=\"200\" y=\"214\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"12\">hata = istenen konum - ölçülen konum</text><text x=\"200\" y=\"231\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"11\">Sürücü hatayı sıfıra yaklaştıracak akımı verir</text></svg>"
+   },
+   "quiz": {
+    "q": "Bir eksen hedefe giderken parça sıkışması yüzünden geride kalıyor. Kapalı çevrim servo sistem, açık çevrim step sisteminden farklı olarak ne yapar?",
+    "options": [
+     "Komut darbelerini saydığı için konumun doğru olduğunu varsayar",
+     "Yalnızca besleme gerilimini sabit tutar, konumla ilgilenmez",
+     "Enkoderden konum hatasını görür, sınırları içinde akımı artırır; hata aşırı büyürse alarm verir",
+     "Vidanın hatvesini yüke göre değiştirir"
+    ],
+    "answer": 2,
+    "why": "Servo sürücü ölçülen konumu istenenle karşılaştırır; farkı kapatmak için torku (akımı) artırır, izleme hatası sınırı aşılırsa alarmla durur."
+   }
+  },
+  {
+   "id": "punta-kaynagi",
+   "term": "Punta kaynağı",
+   "en": "Resistance spot welding",
+   "category": "İmalat teknikleri",
+   "short": "Punta kaynağı, üst üste konan sacları iki elektrot arasında sıkıp yüksek akım geçirerek direnç ısısıyla noktasal olarak birleştiren kaynak yöntemidir.",
+   "explanation": [
+    "İki bakır alaşımı elektrot sacları sıkar ve içlerinden kiloamper mertebesinde akım geçer. En kritik direnç sacların birbirine değdiği arayüzdedir; orada metal erir ve mercimek biçimli bir 'çekirdek' (nugget) oluşur. Akım kesildikten sonra kuvvet bir süre daha tutulur, çekirdek basınç altında katılaşır. İlave tel ve koruyucu gaz kullanılmaz; ISO 4063'te işlem numarası 21'dir.",
+    "Isı: Q = I²·R·t (Q: J, I: A, R: Ω, t: s). Akımın karesi alındığı için akımdaki küçük değişiklik ısıyı belirgin etkiler. Mini örnek: I = 8000 A, R = 100 µΩ, t = 0,2 s (50 Hz'de 10 periyot) için Q = 8000²·0,0001·0,2 = 1280 J. Gerçekte R kaynak boyunca değişir; bu yaklaşık bir hesaptır.",
+    "Az karbonlu çelikte yaygın bir pratik kural, çekirdek çapının d ≈ 5·√t olmasıdır (t: tek sac kalınlığı, mm; d: mm). 1 mm sac için d ≈ 5 mm. Akım, süre ve kuvvet birlikte ayarlanır: az ısı yapışmamış 'soğuk punta', fazla ısı sıçrama ve derin elektrot izi yapar.",
+    "Alüminyum ve bakır gibi iyi iletkenler daha yüksek akım ister; galvanizli sacda çinko elektrot ucunu kirletir, uç sık sık tıraşlanır."
+   ],
+   "analogy": "İki dilim ekmek arasındaki kaşarı tost makinesinde bastırıp tek noktadan eritmek gibi: bastır, ısıt, soğurken bırakma.",
+   "mnemonic": "PUNTA = NOKTA: 'Sık, çak, tut' (sık, akımı ver, soğuyana kadar tut).",
+   "etymology": "'Punta', İtalyanca punta (sivri uç, nokta) sözcüğünden gelir. İngilizcesi 'spot welding' de nokta kaynağı demektir; kaynak tek tek noktalarda yapılır.",
+   "example": "1 + 1 mm DC01 sacdan bir pano kapağını takviye profiline punta ile bağlayacaksınız. Başlangıç değerleri yaklaşık: akım 8-10 kA, süre 0,2 s, elektrot kuvveti 2-2,5 kN, uç çapı 6 mm; kesin değerler deneme parçasını sökme (soyma) testiyle belirlenir. Inventor'da bindirme flanşını en az 14-16 mm, punta merkezini kenardan yaklaşık 7 mm, punta aralığını en az 15-20 mm bırakın; ayrıca iki elektrot kolunun noktaya ulaşabildiğini modelde kontrol edin.",
+   "confusions": [
+    {
+     "term": "Puntalama (tack welding)",
+     "diff": "Puntalama, asıl dikişten önce parçaları yerinde tutmak için atılan kısa ark kaynaklarıdır; punta kaynağı ise elektrotlarla yapılan kalıcı direnç kaynağıdır."
+    },
+    {
+     "term": "Projeksiyon (kabartı) kaynağı",
+     "diff": "Projeksiyon kaynağında akım, parçaya önceden basılmış kabartılarda yoğunlaşır; punta kaynağında yeri elektrot ucu belirler."
+    },
+    {
+     "term": "Torna puntası",
+     "diff": "Torna puntası kaynakla ilgisizdir, uzun parçayı punta deliğinden destekleyen uçtur."
+    }
+   ],
+   "related": [
+    "Direnç dikiş kaynağı",
+    "Projeksiyon kaynağı",
+    "Kaynak çekirdeği (nugget)",
+    "Elektrot (CuCrZr)",
+    "Şönt akımı"
+   ],
+   "figure": {
+    "caption": "Elektrotlar sacları sıkarken akım geçer; çekirdek sacların arayüzünde oluşur.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1f2a37\"><defs><marker id=\"pa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#e8711a\"/></marker></defs><defs><marker id=\"pb\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#4a90c2\"/></marker></defs><text x=\"200\" y=\"18\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"14\">Punta (nokta direnç) kaynağı kesiti</text><path d=\"M175 34H225V90L212 108H188L175 90Z\" fill=\"#f0c9a0\" stroke=\"#1f2a37\" stroke-width=\"2\"/><path d=\"M188 136H212L225 154V205H175V154Z\" fill=\"#f0c9a0\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"60\" y=\"108\" width=\"280\" height=\"14\" fill=\"#cfd8e3\" stroke=\"#1f2a37\"/><rect x=\"60\" y=\"122\" width=\"280\" height=\"14\" fill=\"#cfd8e3\" stroke=\"#1f2a37\"/><path d=\"M184 122Q200 110 216 122Q200 134 184 122Z\" fill=\"#e8711a\"/><path d=\"M140 40V100\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#pa)\"/><text x=\"132\" y=\"68\" text-anchor=\"end\" fill=\"#e8711a\" font-size=\"12\">Kuvvet F</text><path d=\"M140 204V144\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#pa)\"/><text x=\"132\" y=\"180\" text-anchor=\"end\" fill=\"#e8711a\" font-size=\"12\">Kuvvet F</text><path d=\"M200 44V98\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"3\" marker-end=\"url(#pb)\"/><path d=\"M200 146V196\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\"/><text x=\"236\" y=\"70\" text-anchor=\"start\" fill=\"#4a90c2\" font-size=\"12\">Akım I (kA)</text><text x=\"236\" y=\"52\" text-anchor=\"start\" fill=\"#1f2a37\" font-size=\"12\">Cu alaşımı elektrot</text><path d=\"M214 121L262 160\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\"/><text x=\"266\" y=\"166\" text-anchor=\"start\" fill=\"#1f2a37\" font-size=\"12\">çekirdek (nugget)</text><text x=\"266\" y=\"181\" text-anchor=\"start\" fill=\"#1f2a37\" font-size=\"10\">sac-sac arayüzünde</text><text x=\"64\" y=\"103\" text-anchor=\"start\" fill=\"#1f2a37\" font-size=\"11\">sac 1</text><text x=\"64\" y=\"150\" text-anchor=\"start\" fill=\"#1f2a37\" font-size=\"11\">sac 2</text><text x=\"200\" y=\"230\" text-anchor=\"middle\" fill=\"#1f2a37\" font-size=\"12\">Sık  -  akım ver  -  basılı tut (soğusun)  -  bırak</text></svg>"
+   },
+   "quiz": {
+    "q": "Ayarları uygun bir punta hattında, yeni bir puntayı öncekinin 6 mm yanına atınca çekirdek küçük çıkıyor. En olası neden nedir?",
+    "options": [
+     "Koruyucu gaz debisi yetersizdir",
+     "Akımın bir kısmı komşu eski puntadan kaçıyor (şönt etkisi)",
+     "İlave kaynak teli yanlış seçilmiştir",
+     "Saclar mıknatıslandığı için ark sapıyor"
+    ],
+    "answer": 1,
+    "why": "Yakındaki eski punta akıma düşük dirençli ikinci bir yol sunar; yeni noktadan geçen akım ve ısı azalır. Punta aralığı artırılmalı veya akım buna göre ayarlanmalıdır."
+   }
+  },
+  {
+   "id": "su-verme",
+   "term": "Su verme",
+   "en": "Quenching",
+   "category": "Malzeme ve ısıl işlem",
+   "short": "Su verme, östenitlenmiş çeliği kritik soğuma hızından daha hızlı soğutup sert ama gevrek martenzit elde etme işlemidir.",
+   "explanation": [
+    "Çelik önce östenit bölgesine ısıtılır (C45 için yaklaşık 820-860 °C) ve kesit boyunca ısınması için bekletilir. Ardından su, tuzlu su, polimer çözeltisi, yağ veya basınçlı gaz ile hızla soğutulur. Adı \"su verme\" olsa da ortam her zaman su değildir.",
+    "Hızlı soğumada karbon atomlarının yer değiştirmeye zamanı kalmaz; östenit, ferrit ve perlite ayrışamadan martenzite dönüşür. C45'te dönüşüm yaklaşık 330 °C'de (Ms) başlar. Martenzit serttir ama gevrektir ve iç gerilme taşır; bu yüzden parça bekletilmeden menevişlenir.",
+    "Ulaşılan en yüksek sertliği esas olarak karbon oranı, sertleşmenin ne kadar derine indiğini ise alaşım elemanları ve kesit kalınlığı belirler. Alaşımsız C45 kalın kesitte yalnızca dış tabakada tam sertleşir; 42CrMo4 gibi alaşımlı çelik daha yavaş soğutmayla (yağda) daha derine sertleşir.",
+    "Sayısal örnek: Ø20 x 100 mm çelik pim yaklaşık 0,25 kg'dır. 840 °C'den 40 °C'ye soğurken (ortalama c ≈ 0,65 kJ/(kg·K)) Q = 0,25 × 0,65 × 800 ≈ 130 kJ ısı verir. Bu ısı 10 L suyu yalnızca 130/(10 × 4,18) ≈ 3 °C ısıtır; küçük kapta ise su belirgin ısınır ve soğutma gücü düşer."
+   ],
+   "analogy": "Müzikli sandalye oyununda müzik aniden kesilirse herkes olduğu yerde, rahatsız bir pozisyonda donar. Su verme de karbon atomlarını yerlerine oturamadan yakalar; yapı bu yüzden gergin ve serttir.",
+   "mnemonic": "\"Su ver, sertleşsin; meneviş ver, sakinleşsin.\" Sıra değişmez: önce hızlı soğutma, hemen ardından meneviş.",
+   "etymology": "Türkçedeki \"su verme\", demircilerin kızgın çeliği suya daldırmasından gelir. İngilizce karşılığı \"quenching\", söndürmek anlamındaki \"quench\" fiilinden türemiştir (susuzluk gidermek için de kullanılır).",
+   "example": "AutoCAD'de Ø12 x 70 mm kesme zımbası çiziyorsunuz, malzeme 1.2842 (90MnCrV8). Antete \"yağda su verme (~800 °C) + 200 °C meneviş, 58-60 HRC\" yazılır. Isıl işlemde ölçü değişebileceği için çalışma çapında yaklaşık 0,2 mm taşlama payı bırakılır ve zımba sertleştikten sonra ölçüsüne taşlanır.",
+   "confusions": [
+    {
+     "term": "Menevişleme",
+     "diff": "Su verilmiş çeliği A1 sıcaklığının altında yeniden ısıtıp sertliği biraz düşürerek tokluğu artırır; su verme ise sertleştiren hızlı soğutmadır."
+    },
+    {
+     "term": "Normalizasyon",
+     "diff": "Östenitten sakin havada soğutmadır; amaç taneyi inceltip yapıyı düzgünleştirmektir, C45'te martenzit değil ferrit-perlit beklenir."
+    },
+    {
+     "term": "Sementasyon",
+     "diff": "Düşük karbonlu çeliğin yüzeyine karbon yükleme işlemidir; yüzeyin sertleşmesi için ardından yine su verilir."
+    }
+   ],
+   "related": [
+    "Martenzit",
+    "Menevişleme",
+    "Östenit",
+    "Sertleşebilirlik"
+   ],
+   "figure": {
+    "caption": "Sıcaklık-zaman çevrimi: östenitlemeden sonra hızlı soğutma (turuncu) martenzit verir; yavaş soğutma (kesikli) çeliği yumuşak bırakır.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1f2a37\"><defs><marker id=\"sv\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><line x1=\"45\" y1=\"200\" x2=\"385\" y2=\"200\" stroke=\"#1f2a37\" stroke-width=\"2\" /><line x1=\"45\" y1=\"200\" x2=\"45\" y2=\"20\" stroke=\"#1f2a37\" stroke-width=\"2\" /><text x=\"48\" y=\"15\" text-anchor=\"start\" fill=\"#1f2a37\">Sıcaklık</text><text x=\"385\" y=\"218\" text-anchor=\"end\" fill=\"#1f2a37\">Zaman</text><line x1=\"45\" y1=\"55\" x2=\"385\" y2=\"55\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"383\" y=\"49\" text-anchor=\"end\" fill=\"#4a90c2\">östenitleme ~840 °C</text><line x1=\"45\" y1=\"142\" x2=\"385\" y2=\"142\" stroke=\"#4a90c2\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"140\" y=\"157\" text-anchor=\"middle\" fill=\"#4a90c2\">Ms ~330 °C</text><path d=\"M45,195 L120,55 L200,55\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2.5\"/><path d=\"M200,55 C206,150 215,180 250,190\" fill=\"none\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#sv)\"/><path d=\"M200,55 C270,70 320,120 370,180\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/><text x=\"78\" y=\"110\" text-anchor=\"end\" fill=\"#1f2a37\">ısıt</text><text x=\"160\" y=\"47\" text-anchor=\"middle\" fill=\"#1f2a37\">beklet</text><text x=\"225\" y=\"110\" text-anchor=\"start\" fill=\"#e8711a\">SU VERME</text><text x=\"225\" y=\"123\" text-anchor=\"start\" fill=\"#e8711a\">hızlı: sert</text><text x=\"340\" y=\"176\" text-anchor=\"end\" fill=\"#1f2a37\">yavaş:</text><text x=\"340\" y=\"189\" text-anchor=\"end\" fill=\"#1f2a37\">yumuşak</text><text x=\"200\" y=\"232\" text-anchor=\"middle\" fill=\"#1f2a37\">Isıt, beklet, kritik hızdan hızlı soğut</text></svg>"
+   },
+   "quiz": {
+    "q": "Ø60 mm C45 mil suda sertleştirildi: yüzeyde yaklaşık 55 HRC ölçülürken merkez çok daha yumuşak. Kesit boyunca daha derin sertleşme istiyorsanız en doğru değişiklik hangisi?",
+    "options": [
+     "Aynı mili havada soğutmak",
+     "Meneviş sıcaklığını yükseltmek",
+     "Parçayı 600 °C'den suya vermek",
+     "Sertleşebilirliği yüksek bir çelik (örn. 42CrMo4) seçmek"
+    ],
+    "answer": 3,
+    "why": "Sertleşme derinliğini sertleşebilirlik belirler; Cr ve Mo martenzit oluşumu için gereken soğuma hızını düşürür. Havada soğutma ve 600 °C'den su verme martenziti engeller, meneviş ise sertlik derinliği kazandırmaz."
+   }
+  },
+  {
+   "id": "poisson-orani",
+   "term": "Poisson oranı",
+   "en": "Poisson's ratio",
+   "category": "Mukavemet ve analiz",
+   "short": "Poisson oranı, tek eksenli yükte yanal birim şekil değiştirmenin eksenel birim şekil değiştirmeye oranının ters işaretlisidir: ν = −ε_yanal/ε_eksenel.",
+   "explanation": [
+    "Bir parçayı çektiğinizde boyu uzarken kesiti daralır; bastırdığınızda boyu kısalırken yana doğru şişer. ν bu yan etkinin büyüklüğünü söyler. Birimsizdir ve elastik bölgede malzeme sabiti kabul edilir.",
+    "Yaklaşık değerler: çelik 0,30; alüminyum 0,33; lamel grafitli dökme demir 0,26; kauçuk 0,5'e çok yakın; mantar 0'a yakın. İzotropik malzemede teorik aralık −1 ile 0,5 arasındadır. ν 0,5'e yaklaştıkça malzeme hacmini neredeyse hiç değiştirmez.",
+    "Sayısal örnek: Ø50 x 100 mm çelik takoz (E = 210 GPa, ν = 0,30) 200 kN ile basılıyor. σ = 200000/1963 ≈ 102 MPa, ε_eksenel ≈ −4,85·10⁻⁴, boy kısalması ≈ 0,049 mm. ε_yanal = +0,30 × 4,85·10⁻⁴ ≈ 1,46·10⁻⁴, çap artışı 1,46·10⁻⁴ × 50 ≈ 0,0073 mm (7,3 µm).",
+    "FEA'da malzeme kartına E ile birlikte ν de girilir. İzotropik malzemede kayma modülü G = E/[2(1+ν)] bağıntısından bulunur; çelikte yaklaşık 81 GPa'dır. Yanal hareket engellenirse (dar bir yuvadaki parça gibi) bu etki ek gerilmeye dönüşür."
+   ],
+   "analogy": "Hamburgere üstten bastırınca malzeme yanlardan taşar. Poisson oranı, \"bu kadar bastırdım, yana ne kadar taşacak?\" sorusunun cevabıdır.",
+   "mnemonic": "\"Poisson pohaça gibidir: üstten bas, yandan şişer.\" Çelikte cevap aklınızda kalsın: boyuna 10 birim, enine ters yönde 3 birim.",
+   "etymology": "Adını Fransız matematikçi ve fizikçi Siméon Denis Poisson'dan (1781-1840) alır. Poisson Fransızcada \"balık\" demektir, ama terimin balıkla ilgisi yoktur; sembolü Yunan harfi ν (nü) olarak yazılır.",
+   "example": "Inventor'da Ø3 mm kordonlu statik bir O-ring için kanal çiziyorsunuz: derinlik 2,3 mm, genişlik 4,0 mm. Kauçukta ν ≈ 0,5 olduğundan sıkılan O-ring hacmini korur ve yana yayılır. Kordon kesiti π × 3²/4 ≈ 7,1 mm², kanal kesiti 2,3 × 4,0 = 9,2 mm²; doluluk yaklaşık %77'dir ve yayılmaya yer kalır.",
+   "confusions": [
+    {
+     "term": "Elastisite modülü (E)",
+     "diff": "E, gerilmenin eksenel birim şekil değiştirmeye oranıdır (GPa); ν iki birim şekil değiştirmenin oranıdır ve birimsizdir."
+    },
+    {
+     "term": "Kayma modülü (G)",
+     "diff": "G, kaymaya karşı rijitliktir (GPa); ν ise yanal daralma veya şişmenin ölçüsüdür."
+    },
+    {
+     "term": "Kesit daralması (Z)",
+     "diff": "Z, çekme deneyinde kopmadan sonraki kalıcı kesit küçülmesinin yüzdesidir ve sünekliği gösterir; ν elastik bölgede tanımlanır."
+    }
+   ],
+   "related": [
+    "Elastisite modülü",
+    "Kayma modülü",
+    "Hooke yasası",
+    "Birim şekil değiştirme"
+   ],
+   "figure": {
+    "caption": "Basılan parça kısalırken yana şişer (şekil değişimi abartılı çizilmiştir).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1f2a37\"><defs><marker id=\"po\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><rect x=\"140\" y=\"62\" width=\"120\" height=\"130\" fill=\"#4a90c2\" fill-opacity=\"0.3\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"152\" y=\"40\" width=\"96\" height=\"152\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"120\" y1=\"194\" x2=\"280\" y2=\"194\" stroke=\"#1f2a37\" stroke-width=\"2\" /><line x1=\"200\" y1=\"8\" x2=\"200\" y2=\"58\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#po)\"/><text x=\"212\" y=\"20\" text-anchor=\"start\" fill=\"#e8711a\">F (basma)</text><line x1=\"140\" y1=\"127\" x2=\"108\" y2=\"127\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#po)\"/><line x1=\"260\" y1=\"127\" x2=\"292\" y2=\"127\" stroke=\"#e8711a\" stroke-width=\"2\" marker-end=\"url(#po)\"/><text x=\"72\" y=\"117\" text-anchor=\"middle\" fill=\"#1f2a37\">yana şişer</text><text x=\"72\" y=\"143\" text-anchor=\"middle\" fill=\"#1f2a37\">+ε yanal</text><text x=\"330\" y=\"117\" text-anchor=\"middle\" fill=\"#1f2a37\">yana şişer</text><text x=\"330\" y=\"143\" text-anchor=\"middle\" fill=\"#1f2a37\">+ε yanal</text><line x1=\"330\" y1=\"40\" x2=\"330\" y2=\"62\" stroke=\"#4a90c2\" stroke-width=\"2\" /><text x=\"338\" y=\"55\" text-anchor=\"start\" fill=\"#4a90c2\">ΔL kısalma</text><line x1=\"262\" y1=\"40\" x2=\"340\" y2=\"40\" stroke=\"#4a90c2\" stroke-width=\"2\" /><line x1=\"262\" y1=\"62\" x2=\"340\" y2=\"62\" stroke=\"#4a90c2\" stroke-width=\"2\" /><text x=\"200\" y=\"213\" text-anchor=\"middle\" fill=\"#1f2a37\">kesikli: yüksüz hal, mavi: yük altında (abartılı)</text><text x=\"200\" y=\"231\" text-anchor=\"middle\" fill=\"#1f2a37\">ν = − ε yanal / ε eksenel  (çelik ≈ 0,30)</text></svg>"
+   },
+   "quiz": {
+    "q": "Ø40 mm çelik pim (ν = 0,30) eksenel basılıyor ve ε_eksenel = −0,0005 oluşuyor. Pim serbestçe genişleyebildiğine göre çap ne olur?",
+    "options": [
+     "0,006 mm küçülür",
+     "0,006 mm büyür",
+     "0,020 mm büyür",
+     "Değişmez, yalnızca boy kısalır"
+    ],
+    "answer": 1,
+    "why": "ε_yanal = −0,30 × (−0,0005) = +0,00015; ΔD = 0,00015 × 40 = +0,006 mm. 0,020 mm, ν hesaba katılmazsa çıkar."
+   }
+  },
+  {
+   "id": "ilerleme-hizi",
+   "term": "İlerleme hızı",
+   "en": "Feed rate",
+   "category": "Takım tezgâhları ve CNC",
+   "short": "İlerleme hızı, takımın iş parçasına göre ilerleme yönünde birim zamanda aldığı yoldur (mm/dk); frezede Vf = fz × z × n ile bulunur.",
+   "explanation": [
+    "Kesmede iki hareket vardır: talaşı kaldıran dönme (kesme hızı Vc, m/dk) ve takıma sürekli yeni malzeme besleyen ilerleme. İlerleme hızı ikincisidir. CNC programında F koduyla yazılır. İşleme merkezlerinde genellikle G94 ile mm/dk, G95 ile mm/dev okunur; tornada çoğunlukla mm/dev kullanılır (kod numarası kontrol ünitesine göre değişebilir).",
+    "Frezede formül: Vf = fz × z × n. Burada fz diş başına ilerleme (mm/diş), z ağız sayısı, n devirdir (dev/dk). Devir de kesme hızından gelir: n = 1000 × Vc / (π × D), D mm cinsinden takım çapıdır. Tornada Vf = f × n olur; f, devir başına ilerlemedir (mm/dev).",
+    "Sayısal örnek: Ø10 mm, 4 ağızlı karbür freze, Vc = 100 m/dk, fz = 0,05 mm/diş. n = 1000 × 100 / (π × 10) ≈ 3183 dev/dk. Vf = 0,05 × 4 × 3183 ≈ 637 mm/dk.",
+    "Fazla ilerleme kesme kuvvetini artırır, takımı kırabilir ve yüzeyi kabalaştırır. Çok düşük ilerlemede ise diş talaş kaldırmak yerine sürtünür, ısınır ve körlenir. Tornada teorik pürüzlülük yaklaşık Ra ≈ f² / (32 × r) ile tahmin edilir (r: uç radyüsü, f ve r mm). f = 0,2 mm/dev, r = 0,8 mm için Ra ≈ 0,0016 mm = 1,6 µm."
+   ],
+   "analogy": "Çim biçme makinesini düşün: bıçağın dönmesi devirdir, makineyi ne kadar hızlı ittiğin ilerleme hızıdır. Çok hızlı itersen motor boğulur ve çim yolunur; çok yavaş itersen bıçak aynı yeri boşuna döver.",
+   "mnemonic": "Formülü 'Fe-Ze-eN' diye say: fz × z × n. Her diş bir lokma (fz), bir turda z lokma, dakikada n tur.",
+   "etymology": "İngilizce feed 'beslemek' demektir: takım sürekli yeni malzemeyle beslenir. Feed rate 'besleme oranı/hızı' anlamındadır; CNC'deki F adresi de feed kelimesinden gelir. Türkçede 'ilerleme' takımın parça üzerinde yol almasını anlatır.",
+   "example": "CAM programında alüminyum kapak cebi için Ø8 mm, 3 ağızlı freze, S8000 ve fz = 0,04 mm seçildi. F = 0,04 × 3 × 8000 = 960 mm/dk. 120 mm boyundaki tek bir paso yaklaşık 120 / 960 × 60 = 7,5 s sürer.",
+   "confusions": [
+    {
+     "term": "Kesme hızı (Vc)",
+     "diff": "Kesme hızı takımın ya da parçanın çevresel hızıdır (m/dk); ilerleme hızı ise takımın ilerleme yönünde aldığı yoldur (mm/dk)."
+    },
+    {
+     "term": "Devir başına ilerleme (f)",
+     "diff": "f bir turda alınan yoldur (mm/dev); ilerleme hızı Vf bunun devirle çarpımıdır (mm/dk)."
+    },
+    {
+     "term": "Hızlı hareket (G00)",
+     "diff": "G00 takımı kesmeden konumlandırır; F ile verilen ilerleme G01, G02, G03 gibi kesme hareketlerinde geçerlidir."
+    }
+   ],
+   "related": [
+    "Kesme hızı",
+    "Diş başına ilerleme (fz)",
+    "Talaş derinliği",
+    "Yüzey pürüzlülüğü"
+   ],
+   "figure": {
+    "caption": "Freze dönerken (n) parça üzerinde Vf hızıyla ilerler; her diş fz kalınlığında yeni bir dilim alır (şematik).",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><rect width=\"400\" height=\"240\" fill=\"#ffffff\"/><defs><marker id=\"ih\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><text x=\"10\" y=\"18\" fill=\"#1f2a37\" font-weight=\"bold\">Üstten görünüş: 4 ağızlı parmak freze</text><rect x=\"20\" y=\"100\" width=\"360\" height=\"80\" fill=\"#4a90c2\" fill-opacity=\"0.18\" stroke=\"#1f2a37\"/><circle cx=\"130\" cy=\"100\" r=\"50\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><line x1=\"130\" y1=\"100\" x2=\"130\" y2=\"50\" stroke=\"#1f2a37\" stroke-width=\"2\" /><line x1=\"130\" y1=\"100\" x2=\"180\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"2\" /><line x1=\"130\" y1=\"100\" x2=\"130\" y2=\"150\" stroke=\"#1f2a37\" stroke-width=\"2\" /><line x1=\"130\" y1=\"100\" x2=\"80\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"2\" /><circle cx=\"130\" cy=\"100\" r=\"4\" fill=\"#1f2a37\"/><path d=\"M105 74 A36 36 0 0 1 155 74\" fill=\"none\" stroke=\"#4a90c2\" stroke-width=\"2\"/><polygon points=\"160,80 149,76 157,69\" fill=\"#4a90c2\"/><text x=\"30\" y=\"48\" fill=\"#4a90c2\" >n (dev/dk)</text><line x1=\"78\" y1=\"100\" x2=\"24\" y2=\"100\" stroke=\"#e8711a\" stroke-width=\"4\" marker-end=\"url(#ih)\"/><text x=\"8\" y=\"88\" fill=\"#e8711a\" font-weight=\"bold\">Vf (mm/dk)</text><path d=\"M240 108 q22 32 0 64\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><path d=\"M264 108 q22 32 0 64\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><path d=\"M288 108 q22 32 0 64\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><path d=\"M312 108 q22 32 0 64\" fill=\"none\" stroke=\"#1f2a37\" stroke-width=\"1.5\"/><line x1=\"262\" y1=\"192\" x2=\"286\" y2=\"192\" stroke=\"#e8711a\" stroke-width=\"2\" /><line x1=\"262\" y1=\"185\" x2=\"262\" y2=\"199\" stroke=\"#e8711a\" stroke-width=\"2\" /><line x1=\"286\" y1=\"185\" x2=\"286\" y2=\"199\" stroke=\"#e8711a\" stroke-width=\"2\" /><text x=\"295\" y=\"196\" fill=\"#e8711a\" >fz: diş başına</text><text x=\"20\" y=\"218\" fill=\"#1f2a37\" font-weight=\"bold\" font-size=\"15\">Vf = fz × z × n</text><text x=\"20\" y=\"234\" fill=\"#1f2a37\" >0,05 mm × 4 × 3183 dev/dk ≈ 637 mm/dk</text></svg>"
+   },
+   "quiz": {
+    "q": "4 ağızlı frezeyle S3000, F600 çalışan programda takım aynı çaplı 2 ağızlı frezeyle değiştiriliyor. Devir ve diş başına ilerleme aynı kalacaksa F kaç olmalı?",
+    "options": [
+     "F600, çünkü devir değişmedi",
+     "F1200, çünkü her diş daha çok iş yapmalı",
+     "F300",
+     "F150"
+    ],
+    "answer": 2,
+    "why": "fz = 600 / (4 × 3000) = 0,05 mm/diş. 2 ağızla Vf = 0,05 × 2 × 3000 = 300 mm/dk. F600'de bırakılırsa diş başı yük 0,10 mm ile iki katına çıkar."
+   }
+  },
+  {
+   "id": "salgi-runout",
+   "term": "Salgı (runout)",
+   "en": "Runout",
+   "category": "Tolerans ve mekanik tasarım",
+   "short": "Salgı, parça datum ekseni etrafında döndürülürken yüzeye değen komparatörün gösterdiği en büyük ve en küçük okuma arasındaki farktır.",
+   "explanation": [
+    "Salgı toleransı (ISO 1101, ASME Y14.5) dönen bir yüzeyin referans eksene göre ne kadar 'yalpalayabileceğini' sınırlar. Mil datum yataklarından (çoğunlukla A-B) desteklenir, bir tur çevrilir ve komparatörün toplam ibre hareketine (FIM veya TIR) bakılır.",
+    "Ölçüm yönüne göre silindirik yüzeyde radyal salgı, alın yüzeyinde eksenel salgı bulunur. Dairesel salgı (tek ok sembolü) her kesiti ayrı ayrı denetler. Toplam salgı (çift ok) komparatörü yüzey boyunca kaydırarak bütün okumaları tek tolerans bölgesinde tutar; bu yüzden daha sıkı bir şarttır.",
+    "Sayısal örnek: Yüzey kusursuz yuvarlak ama ekseni datum ekseninden e = 0,015 mm kaçık olsun. Komparatör bir turda FIM = 2 × e = 0,03 mm okur. Gerçek parçada yuvarlaklık hatası da bu okumaya karışır; salgı ikisini birlikte yakalar.",
+    "Salgı rulman yeri, keçe yüzeyi, dişli göbeği ve rulman dayama alnı gibi dönerken işlev gören yüzeylere verilir. Aynı kavram takımlarda da önemlidir: freze pensette salgılı bağlanırsa dişler eşit yük almaz ve takım ömrü düşer."
+   ],
+   "analogy": "Masada fırıl fırıl çevirdiğin bir topacın yanına parmağını sabit tut: topaç düzgün dönüyorsa aradaki boşluk hiç değişmez, yalpalıyorsa boşluk açılıp kapanır. Açılıp kapanma miktarı salgıdır.",
+   "mnemonic": "'Salgı sallanır': ibre ne kadar sallanıyorsa salgı o kadardır. Kaçıklık bir yana, salgı iki yana: e kaçıksa 2e okursun.",
+   "etymology": "İngilizce runout, run (dönmek, işlemek) ve out (dışarı) sözcüklerinden gelir: dönerken doğru yolun dışına çıkma. Türkçedeki 'salgı' atölyede dönen parçanın yalpalaması için kullanılır; biyolojideki salgıyla (salgılama) anlam olarak karıştırılmamalıdır.",
+   "example": "Inventor teknik resminde Ø30 k6 rulman yerinin dayama alnına A-B datumuna göre 0,015 mm eksenel dairesel salgı verilir. Atölyede mil puntalar arasında çevrilir (A-B yataklarıyla ilişkisi doğrulanmış olarak) ve alında komparatör 0,028 mm fark gösterirse rulman eğik oturacağından parça reddedilir.",
+   "confusions": [
+    {
+     "term": "Yuvarlaklık",
+     "diff": "Yuvarlaklık datumsuz olarak yalnızca kesitin şeklini denetler; salgı datum eksenine göre hem şekli hem konum sapmasını yakalar."
+    },
+    {
+     "term": "Eş eksenlilik (koaksiyellik)",
+     "diff": "ISO'daki eş eksenlilik çıkarılan eksenin konumunu sınırlar; salgı doğrudan yüzeyden komparatörle okunur."
+    },
+    {
+     "term": "Eksen kaçıklığı",
+     "diff": "Kaçıklık e iki eksen arasındaki mesafedir; yalnız bu hata varsa okunan radyal salgı 2e olur."
+    }
+   ],
+   "related": [
+    "Datum",
+    "Toplam salgı",
+    "Komparatör",
+    "Yuvarlaklık",
+    "Eş eksenlilik"
+   ],
+   "figure": {
+    "caption": "A-B yataklarında dönen milde silindirik yüzeyden radyal, alın yüzeyinden eksenel salgı ölçülür.",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\" font-size=\"12\"><rect width=\"400\" height=\"240\" fill=\"#ffffff\"/><defs><marker id=\"sr\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#e8711a\"/></marker></defs><text x=\"10\" y=\"18\" fill=\"#1f2a37\" font-weight=\"bold\">Mil A-B ekseninde dönerken iki ölçüm</text><rect x=\"30\" y=\"115\" width=\"60\" height=\"40\" fill=\"#4a90c2\" fill-opacity=\"0.3\" stroke=\"#1f2a37\"/><rect x=\"90\" y=\"90\" width=\"140\" height=\"90\" fill=\"#ffffff\" stroke=\"#1f2a37\" stroke-width=\"2\"/><rect x=\"230\" y=\"115\" width=\"80\" height=\"40\" fill=\"#4a90c2\" fill-opacity=\"0.3\" stroke=\"#1f2a37\"/><line x1=\"15\" y1=\"135\" x2=\"330\" y2=\"135\" stroke=\"#4a90c2\" stroke-width=\"1.5\" stroke-dasharray=\"10 3 2 3\"/><text x=\"50\" y=\"172\" fill=\"#4a90c2\" >A</text><text x=\"265\" y=\"172\" fill=\"#4a90c2\" >B</text><circle cx=\"150\" cy=\"48\" r=\"16\" fill=\"#ffffff\" stroke=\"#e8711a\" stroke-width=\"2\"/><line x1=\"150\" y1=\"48\" x2=\"160\" y2=\"40\" stroke=\"#e8711a\" stroke-width=\"2\" /><line x1=\"150\" y1=\"64\" x2=\"150\" y2=\"90\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#sr)\"/><text x=\"172\" y=\"46\" fill=\"#e8711a\" >radyal salgı</text><text x=\"172\" y=\"61\" fill=\"#e8711a\" >(silindirik yüzey)</text><circle cx=\"300\" cy=\"102\" r=\"16\" fill=\"#ffffff\" stroke=\"#e8711a\" stroke-width=\"2\"/><line x1=\"300\" y1=\"102\" x2=\"310\" y2=\"94\" stroke=\"#e8711a\" stroke-width=\"2\" /><line x1=\"284\" y1=\"102\" x2=\"231\" y2=\"102\" stroke=\"#e8711a\" stroke-width=\"3\" marker-end=\"url(#sr)\"/><text x=\"322\" y=\"98\" fill=\"#e8711a\" >eksenel</text><text x=\"322\" y=\"112\" fill=\"#e8711a\" >salgı</text><text x=\"322\" y=\"126\" fill=\"#e8711a\" >(alın)</text><line x1=\"100\" y1=\"194\" x2=\"220\" y2=\"194\" stroke=\"#1f2a37\" stroke-width=\"1.5\" marker-end=\"url(#sr)\"/><text x=\"100\" y=\"190\" fill=\"#1f2a37\" >toplam salgıda komparatör kayar</text><text x=\"20\" y=\"218\" fill=\"#1f2a37\" font-weight=\"bold\">Salgı = en büyük okuma - en küçük okuma (FIM)</text><text x=\"20\" y=\"234\" fill=\"#1f2a37\" >Yalnız kaçıklık e varsa radyal salgı = 2 × e</text></svg>"
+   },
+   "quiz": {
+    "q": "Yuvarlaklığı kusursuz bir kasnak göbeğinin ekseni datum ekseninden 0,03 mm kaçıktır. Resimde dairesel salgı toleransı 0,05 mm ise sonuç ne olur?",
+    "options": [
+     "Kabul edilir, çünkü 0,03 mm 0,05 mm'den küçüktür",
+     "Kabul edilir, çünkü yüzey yuvarlak olduğundan salgı sıfırdır",
+     "Reddedilir, çünkü komparatör yaklaşık 0,015 mm okur",
+     "Reddedilir, çünkü komparatör yaklaşık 0,06 mm okur"
+    ],
+    "answer": 3,
+    "why": "Bir turda yüzey bir yanda +0,03, karşı yanda -0,03 mm sapar; FIM = 2 × 0,03 = 0,06 mm olur ve 0,05 mm toleransı aşar."
+   }
+  }
+ ]
+}
